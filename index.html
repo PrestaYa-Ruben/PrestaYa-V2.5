@@ -26831,7 +26831,7 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
       ...(prestamo.soloInteres ? [['CRÉDITO:', (num ? '# ' + num + ', solo a intereses' : 'A solo intereses')]] : (num ? [['CRÉDITO:', '# ' + num]] : [])), // v1174: a solo interés — con varios créditos '# 2 solo a intereses'; con uno solo 'A solo intereses'
       ['FECHA DEL CRÉDITO:', fFecha],
       ['N.° DE CUOTAS:', prestamo.soloInteres ? 'Sin plazo' : String(prestamo.cuotas || (prestamo.plan || []).length || 0)],
-      [prestamo.soloInteres ? 'INTERÉS A PAGAR:' : 'VALOR POR CUOTA:', formatearPesos(cuotaRealPrestamo(prestamo))], // v1174
+      [prestamo.soloInteres ? 'INTERÉS A PAGAR:' : (esCreditoUnaCuota(prestamo) ? 'TOTAL A PAGAR:' : 'VALOR POR CUOTA:'), formatearPesos(cuotaRealPrestamo(prestamo))], // v1174 · v1303
       ['FRECUENCIA DE PAGO:', (NOMBRES_FRECUENCIA[prestamo.frecuencia] || prestamo.frecuencia || '—').toUpperCase()]
     ];
     return dibujarComprobanteTermico({
@@ -26859,7 +26859,7 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
       ['Monto del crédito', formatearPesos(prestamo.valor), 'Monto del préstamo'],
       ['Fecha del crédito', formatearFechaCorta(new Date(prestamo.fecha + 'T00:00:00'))],
       ['N.° de cuotas', String(prestamo.cuotas)],
-      ['Valor por cuota', formatearPesos(cuotaRealPrestamo(prestamo)), 'Valor de la cuota'],
+      [esCreditoUnaCuota(prestamo) ? 'Total a pagar' : 'Valor por cuota', formatearPesos(cuotaRealPrestamo(prestamo)), 'Valor de la cuota'], // v1303
       ['Frecuencia de pago', NOMBRES_FRECUENCIA[prestamo.frecuencia] || prestamo.frecuencia, 'Modalidad de pago']
       // CAMBIO (a pedido): se quitó la fila "Estado" (Activo/Finalizado) de este recibo.
     ];
@@ -27456,6 +27456,12 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
   // préstamo se editaba y ese campo no se volvía a sincronizar — mostrando
   // un número distinto al de las cuotas reales. Con este cambio ya no
   // puede pasar: solo se lee de un lugar.
+  // v1303: crédito registrado a una sola cuota → en comprobantes/térmicos la fila dice "Total a pagar" (no "Valor por cuota")
+  function esCreditoUnaCuota(prestamo){
+    if(!prestamo || prestamo.soloInteres) return false;
+    const n = (prestamo.plan && prestamo.plan.length) ? prestamo.plan.length : (Number(prestamo.cuotas) || 0);
+    return n === 1;
+  }
   function cuotaRealPrestamo(prestamo){
     if(prestamo.soloInteres) return prestamo.cuotaMostrada || 0; // NUEVO (v527): interés de la próxima cuota
     if(prestamo.plan && prestamo.plan.length > 0) return prestamo.plan[0].total;
@@ -31607,7 +31613,7 @@ function dibujarComprobanteTermico(datos){
       ['Tasa interés mensual:', (typeof prestamo.tasaBaseBloque === 'number' ? textoTasaSinCeros(prestamo.tasaBaseBloque) : '10') + '%'], // v693: fijo 10% · v747: % de la ruta al crear (7% en rutas ≠ Rubén)
       ['Número de cuotas:', prestamo.soloInteres ? 'Sin plazo' : String(plan.length || prestamo.cuotas || 0), true],
       ['Frecuencia de pago:', (nombresFrec[prestamo.frecuencia] || prestamo.frecuencia || '—').toUpperCase(), true],
-      ['Valor por cuota:', pesos(cuotaRealPrestamo(prestamo)), true],
+      [esCreditoUnaCuota(prestamo) ? 'Total a pagar:' : 'Valor por cuota:', pesos(cuotaRealPrestamo(prestamo)), true], // v1303
       ['Fecha de vencimiento:', ultimaCuota && !prestamo.soloInteres ? fGuion(ultimaCuota.fechaISO) : '—'],
       ['Interés mora por cuota:', RECIBO_INTERES_MORA_PCT + '%']
     ];
