@@ -10562,7 +10562,7 @@ html.ios body{ min-height:-webkit-fill-available; -webkit-touch-callout:none; ov
 html.ios input, html.ios textarea{ -webkit-user-select:text; user-select:text; -webkit-touch-callout:default; }
 html.ios .ios-16{ font-size:16px !important; }
 /* v1257: evita el zoom automático de iOS al enfocar campos (todo campo de texto >=16px) */
-html.ios input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not(#select-tipo-interes):not(#input-valor-prestamo):not(#input-cuotas-prestamo):not(#select-frecuencia):not(#input-tasa-interes):not(#input-cuota-deseada):not(#input-fecha-credito):not(#input-primera-cuota):not(#input-segunda-cuota):not(#input-valor-abono):not(#select-aplicar-abono):not(#select-concepto-abono):not(#select-metodo-pago):not(#input-fecha-abono):not(#sim-input-porcentaje):not(#sim-input-valor),html.ios select:not(#select-tipo-interes):not(#input-valor-prestamo):not(#input-cuotas-prestamo):not(#select-frecuencia):not(#input-tasa-interes):not(#input-cuota-deseada):not(#input-fecha-credito):not(#input-primera-cuota):not(#input-segunda-cuota):not(#input-valor-abono):not(#select-aplicar-abono):not(#select-concepto-abono):not(#select-metodo-pago):not(#input-fecha-abono):not(#sim-input-porcentaje):not(#sim-input-valor),html.ios textarea,html.ios .loan-note-textarea{ font-size:16px !important; } /* v1262: los campos que ya eran >16px (p. ej. Valor a pagar 26px) conservan su tamaño */
+html.ios input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not(#mg-input-monto):not(#mg-meta-valor):not(#select-tipo-interes):not(#input-valor-prestamo):not(#input-cuotas-prestamo):not(#select-frecuencia):not(#input-tasa-interes):not(#input-cuota-deseada):not(#input-fecha-credito):not(#input-primera-cuota):not(#input-segunda-cuota):not(#input-valor-abono):not(#select-aplicar-abono):not(#select-concepto-abono):not(#select-metodo-pago):not(#input-fecha-abono):not(#sim-input-porcentaje):not(#sim-input-valor),html.ios select:not(#select-tipo-interes):not(#input-valor-prestamo):not(#input-cuotas-prestamo):not(#select-frecuencia):not(#input-tasa-interes):not(#input-cuota-deseada):not(#input-fecha-credito):not(#input-primera-cuota):not(#input-segunda-cuota):not(#input-valor-abono):not(#select-aplicar-abono):not(#select-concepto-abono):not(#select-metodo-pago):not(#input-fecha-abono):not(#sim-input-porcentaje):not(#sim-input-valor),html.ios textarea,html.ios .loan-note-textarea{ font-size:16px !important; } /* v1262: los campos que ya eran >16px (p. ej. Valor a pagar 26px) conservan su tamaño */
 /* v1258: Inicio — 4 tarjetas de estadísticas: más separación, sombra muy sutil y borde un poco más marcado */
 html body #screen-inicio #dashboard-tarjetas-inicio{ gap:11px !important; }
 html body:not(.modo-oscuro):not(.tinte-dashboard-activo) #screen-inicio #dashboard-tarjetas-inicio .stat-card{ border-width:1.5px !important; box-shadow:0 4px 8px rgba(35,45,80,.10), 0 1px 2px rgba(35,45,80,.08), inset 0 2px 0 rgba(255,255,255,0.75), inset 0 -3px 4px rgba(0,0,0,0.06) !important; }
@@ -12034,7 +12034,10 @@ html body:not(.modo-oscuro) #screen-detalle-cliente#screen-detalle-cliente#scree
 .mg-tipo button{ flex:1; padding:12px 8px; border-radius:12px; border:1.5px solid var(--border); background:var(--surface); color:var(--text-secondary); font-size:15px; font-weight:700; font-family:inherit; cursor:pointer; }
 .mg-tipo button.activo.ingreso{ background:var(--success-light); border-color:var(--success); color:var(--success); }
 .mg-tipo button.activo.retiro{ background:var(--danger-light); border-color:var(--danger); color:var(--danger); }
-#mg-input-monto{ font-size:54px; font-weight:800; padding-top:14px; padding-bottom:14px; line-height:1.2; }
+#mg-input-monto{ font-size:20px; font-weight:800; }
+/* v1300: en iPhone la regla de 16px (v1262) pisaba estos campos; se exentan igual que "Valor a pagar" */
+html.ios body #mg-input-monto{ font-size:20px !important; }
+html.ios body #mg-meta-valor{ font-size:40px !important; }
 .mg-form-botones{ display:flex; gap:10px; margin-top:18px; }
 .mg-form-botones > *{ flex:1; margin:0; }
 
@@ -12080,6 +12083,8 @@ html body:not(.modo-oscuro) #screen-detalle-cliente#screen-detalle-cliente#scree
 .mg-meta-vacio .primary-button{ margin-top:12px; padding:11px 22px; }
 .mg-meta-nota{ font-size:12.5px; color:var(--text-secondary); margin:2px 0 4px; line-height:1.4; }
 #mg-meta-valor{ font-size:40px; font-weight:800; padding-top:12px; padding-bottom:12px; line-height:1.2; }
+/* v1302: Mis ahorros — cifras más juntas (menos espacio entre número y número) */
+.mg-saldo-valor, .mg-res-valor, .mg-item-monto, .mg-meta-fila b, .mg-vaso-pct, #mg-input-monto, #mg-meta-valor{ letter-spacing:-0.045em; }
 /* v1268 (se conserva): la página nunca se desborda en horizontal */
 /* v1274: la zona segura superior vuelve a aplicarse siempre (como antes de v1269) */
 :root{ --sat:env(safe-area-inset-top, 0px); }
@@ -22022,8 +22027,16 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
   document.getElementById('mg-tipo').addEventListener('click', (e)=>{
     const b = e.target.closest('button'); if(b) mgMarcarTipo(b.dataset.t);
   });
+  // El valor se escribe a 20px; si el número es tan largo que no cabe, se reduce lo justo para verse completo
+  function mgAjustarTamanoMonto(){
+    const el = document.getElementById('mg-input-monto');
+    el.style.removeProperty('font-size');
+    let tam = 20;
+    while(el.scrollWidth > el.clientWidth && tam > 16){ tam -= 2; el.style.setProperty('font-size', tam + 'px', 'important'); }
+  }
   document.getElementById('mg-input-monto').addEventListener('input', (e)=>{
     e.target.value = formatearMiles(e.target.value);
+    mgAjustarTamanoMonto();
   });
 
   function mgAbrirForm(tipo, id){
@@ -22036,6 +22049,7 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
     document.getElementById('mg-input-fecha').value = mgAInputFecha(m ? m.fecha : Date.now());
     mgScreen.style.display = 'none';
     mgFormScreen.style.display = 'block';
+    mgAjustarTamanoMonto();
     window.scrollTo(0, 0);
   }
   function mgCerrarForm(){
