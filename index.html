@@ -11992,6 +11992,94 @@ html body:not(.modo-oscuro) #screen-nuevo-prestamo#screen-nuevo-prestamo > .head
 html body:not(.modo-oscuro) #screen-detalle-cliente#screen-detalle-cliente#screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-pag{ background:#F7F7F4 !important; }
 /* v1293: blanco hueso neutro (#F7F7F4) con borde gris cálido; antes v1292: ámbar más suave (#FDF7E9); v1291: fondo ámbar suave que contrasta con el azul marino y el verde azulado de la tarjeta; borde en la misma gama. Antes: borde repujado PAREJO más delgado: mismo tono (2px) en los 4 lados + línea oscura fina por fuera y clara por dentro; fondo plano */
 html body:not(.modo-oscuro) #screen-detalle-cliente#screen-detalle-cliente#screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-pag{ border:2px solid #EAEAE6 !important; box-shadow:0 0 0 1px #C9C9C2, inset 0 0 0 1px #FFFFFF !important; }
+/* v1294 — Mis ganancias netas: libro propio, independiente de los datos de la app */
+.mg-saldo-card{ padding:18px 16px; margin-bottom:14px; text-align:center; }
+.mg-saldo-label{ font-size:12.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--text-secondary); margin-bottom:4px; }
+.mg-saldo-valor{ font-size:34px; font-weight:800; color:var(--success); line-height:1.15; }
+.mg-saldo-valor.neg{ color:var(--danger); }
+.mg-acciones{ display:flex; gap:10px; margin-bottom:16px; }
+.mg-btn{ flex:1; display:flex; align-items:center; justify-content:center; gap:7px; padding:13px 10px; border-radius:14px; border:none; font-size:15px; font-weight:700; font-family:inherit; cursor:pointer; color:#fff; }
+.mg-btn svg{ width:18px; height:18px; stroke:currentColor; }
+.mg-btn.ingreso{ background:var(--success); }
+.mg-btn.retiro{ background:var(--danger); }
+.mg-filtros{ display:flex; gap:8px; overflow-x:auto; padding:2px 0 10px; margin:0 -2px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.mg-filtros::-webkit-scrollbar{ display:none; }
+.mg-chip{ flex:0 0 auto; padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text-secondary); font-size:13.5px; font-weight:600; font-family:inherit; cursor:pointer; white-space:nowrap; }
+.mg-chip.activo{ background:var(--primary); border-color:var(--primary); color:#fff; }
+.mg-rango{ display:none; gap:10px; margin-bottom:12px; }
+.mg-rango.visible{ display:flex; }
+.mg-rango .form-field{ flex:1; min-width:0; margin:0; }
+.mg-rango .field-input{ min-width:0; max-width:100%; font-size:16px; }
+.mg-resumen{ display:flex; padding:12px 6px; margin-bottom:14px; }
+.mg-resumen > div{ flex:1; text-align:center; min-width:0; }
+.mg-resumen > div + div{ border-left:1px solid var(--border); }
+.mg-res-label{ font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--text-secondary); margin-bottom:3px; }
+.mg-res-valor{ font-size:15.5px; font-weight:800; color:var(--text); }
+.mg-res-valor.pos{ color:var(--success); } .mg-res-valor.neg{ color:var(--danger); }
+.mg-lista-titulo{ font-size:13px; font-weight:700; color:var(--text-secondary); margin:4px 2px 8px; }
+.mg-item{ display:flex; align-items:center; gap:12px; padding:12px 14px; margin-bottom:8px; cursor:pointer; }
+.mg-item-icono{ flex:0 0 auto; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.mg-item-icono svg{ width:18px; height:18px; stroke:currentColor; }
+.mg-item.ingreso .mg-item-icono{ background:var(--success-light); color:var(--success); }
+.mg-item.retiro .mg-item-icono{ background:var(--danger-light); color:var(--danger); }
+.mg-item-info{ flex:1; min-width:0; }
+.mg-item-nota{ font-size:14.5px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mg-item-fecha{ font-size:12.5px; color:var(--text-secondary); margin-top:2px; }
+.mg-item-monto{ flex:0 0 auto; font-size:16px; font-weight:800; }
+.mg-item.ingreso .mg-item-monto{ color:var(--success); }
+.mg-item.retiro .mg-item-monto{ color:var(--danger); }
+.mg-editado{ font-size:11px; font-weight:600; color:var(--text-secondary); margin-left:6px; }
+.mg-vacio{ text-align:center; padding:34px 16px; color:var(--text-secondary); font-size:14px; }
+.mg-tipo{ display:flex; gap:8px; margin-bottom:16px; }
+.mg-tipo button{ flex:1; padding:12px 8px; border-radius:12px; border:1.5px solid var(--border); background:var(--surface); color:var(--text-secondary); font-size:15px; font-weight:700; font-family:inherit; cursor:pointer; }
+.mg-tipo button.activo.ingreso{ background:var(--success-light); border-color:var(--success); color:var(--success); }
+.mg-tipo button.activo.retiro{ background:var(--danger-light); border-color:var(--danger); color:var(--danger); }
+#mg-input-monto{ font-size:54px; font-weight:800; padding-top:14px; padding-bottom:14px; line-height:1.2; }
+.mg-form-botones{ display:flex; gap:10px; margin-top:18px; }
+.mg-form-botones > *{ flex:1; margin:0; }
+
+.mg-saldo-card{ position:relative; }
+.mg-ojo{ position:absolute; top:8px; right:8px; width:40px; height:40px; border:none; background:transparent; display:flex; align-items:center; justify-content:center; color:var(--text-secondary); cursor:pointer; border-radius:50%; }
+.mg-ojo svg{ width:22px; height:22px; stroke:currentColor; }
+.mg-pin-cuerpo{ display:flex; flex-direction:column; align-items:center; padding-top:30px; }
+.mg-pin-titulo{ font-size:20px; font-weight:800; color:var(--text); text-align:center; }
+.mg-pin-sub{ font-size:13.5px; color:var(--text-secondary); margin-top:6px; min-height:20px; text-align:center; }
+.mg-pin-sub.error{ color:var(--danger); font-weight:600; }
+.mg-pin-puntos{ display:flex; gap:16px; margin:26px 0 30px; }
+.mg-pin-puntos span{ width:16px; height:16px; border-radius:50%; border:2px solid var(--primary); background:transparent; transition:background .12s; }
+.mg-pin-puntos span.lleno{ background:var(--primary); }
+.mg-pin-puntos.sacudir{ animation:mgSacudir .35s; }
+@keyframes mgSacudir{ 0%,100%{ transform:translateX(0); } 20%,60%{ transform:translateX(-10px); } 40%,80%{ transform:translateX(10px); } }
+.mg-pin-teclado{ display:grid; grid-template-columns:repeat(3, 76px); gap:14px 22px; justify-content:center; }
+.mg-pin-teclado button{ width:76px; height:76px; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:28px; font-weight:600; font-family:inherit; display:flex; align-items:center; justify-content:center; cursor:pointer; }
+.mg-pin-teclado button:active{ background:var(--primary-light); }
+.mg-pin-teclado button svg{ stroke:currentColor; }
+/* v1298 — Metas de Mis ahorros */
+.mg-metas{ padding:14px 14px 16px; margin-bottom:16px; }
+.mg-metas-titulo{ font-size:13px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--text-secondary); margin-bottom:10px; }
+.mg-metas-chips{ padding-bottom:12px; }
+.mg-chip.nueva{ border-style:dashed; color:var(--primary); }
+.mg-meta-vaso-fila{ display:flex; align-items:center; gap:16px; }
+.mg-vaso{ position:relative; flex:0 0 auto; width:116px; height:145px; }
+.mg-vaso svg{ width:100%; height:100%; display:block; overflow:visible; }
+.mg-vaso-pct{ position:absolute; left:0; right:0; top:46%; text-align:center; font-size:24px; font-weight:800; color:var(--text); text-shadow:0 0 6px var(--surface), 0 0 3px var(--surface); pointer-events:none; }
+.mg-agua{ transition:transform 1.5s cubic-bezier(.22,.8,.3,1); }
+.mg-onda1{ animation:mgOnda 3.2s linear infinite; }
+.mg-onda2{ animation:mgOnda 4.6s linear infinite reverse; }
+@keyframes mgOnda{ from{ transform:translateX(-60px); } to{ transform:translateX(0); } }
+@media (prefers-reduced-motion: reduce){ .mg-onda1,.mg-onda2{ animation:none; } .mg-agua{ transition:none; } }
+.mg-meta-datos{ flex:1; min-width:0; }
+.mg-meta-nombre{ font-size:16px; font-weight:800; color:var(--text); margin-bottom:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mg-meta-fila{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; padding:5px 0; border-bottom:1px solid var(--border); font-size:13.5px; color:var(--text-secondary); }
+.mg-meta-fila b{ font-size:15px; color:var(--text); font-weight:800; }
+.mg-meta-fila.llevas b{ color:var(--success); }
+.mg-meta-fila:last-of-type{ border-bottom:none; }
+.mg-meta-logro{ margin-top:8px; font-size:13.5px; font-weight:700; color:var(--success); }
+.mg-meta-editar{ margin-top:10px; padding:8px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface); color:var(--primary); font-size:13.5px; font-weight:700; font-family:inherit; cursor:pointer; }
+.mg-meta-vacio{ text-align:center; padding:14px 6px 4px; color:var(--text-secondary); font-size:14px; }
+.mg-meta-vacio .primary-button{ margin-top:12px; padding:11px 22px; }
+.mg-meta-nota{ font-size:12.5px; color:var(--text-secondary); margin:2px 0 4px; line-height:1.4; }
+#mg-meta-valor{ font-size:40px; font-weight:800; padding-top:12px; padding-bottom:12px; line-height:1.2; }
 /* v1268 (se conserva): la página nunca se desborda en horizontal */
 /* v1274: la zona segura superior vuelve a aplicarse siempre (como antes de v1269) */
 :root{ --sat:env(safe-area-inset-top, 0px); }
@@ -15485,6 +15573,18 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
       </div>
     </div>
 
+    <!-- v1294 — Mis ganancias netas (registro manual, independiente de la app) -->
+    <div class="card settings-item" id="item-mis-ganancias" role="button" tabindex="0">
+      <div class="icon-container green"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"></rect><path d="M16 12h2"></path><path d="M2 10h20"></path><path d="M6 6V4h12v2"></path></svg></div>
+      <div class="info">
+        <div class="title">Mis ahorros</div>
+        <div class="subtitle">Tu registro personal de ahorros y retiros</div>
+      </div>
+      <div class="trailing chevron">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+    </div>
+
     <!-- NUEVO: "📊 Estadísticas" — pantalla independiente con el
          rendimiento, cartera, recaudo y comportamiento de los créditos,
          calculado 100% a partir de datos ya existentes. -->
@@ -15764,6 +15864,139 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
     <button type="button" class="primary-button" id="btn-continuar-pin-gestion-password" style="display:none; width:100%; margin-bottom:10px;">Continuar</button>
     <button type="button" class="confirm-modal-btn cancelar" id="btn-cancelar-pin-gestion" style="width:100%; margin-top:14px;">Cancelar</button>
   </div>
+</div>
+
+<!-- v1294 — Mis ganancias netas: libro de movimientos propio (clave de almacenamiento aparte, sin leer ni escribir ningún dato de clientes, préstamos o pagos) -->
+<div class="app" id="screen-mis-ganancias" style="display:none;">
+  <header class="header">
+    <button class="back-btn" id="btn-cerrar-mis-ganancias" aria-label="Volver">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <h1>Mis ahorros</h1>
+    <button class="back-btn" id="mg-btn-cambiar-pin" aria-label="Cambiar PIN">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+    </button>
+  </header>
+  <section class="detail-body">
+    <div class="card mg-saldo-card">
+      <button type="button" class="mg-ojo" id="mg-btn-ojo" aria-label="Ocultar valor">
+        <svg id="mg-ojo-abierto" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <svg id="mg-ojo-cerrado" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>
+      </button>
+      <div class="mg-saldo-label">Ahorro actual</div>
+      <div class="mg-saldo-valor" id="mg-saldo">$0</div>
+    </div>
+    <div class="mg-acciones">
+      <button type="button" class="mg-btn ingreso" id="mg-btn-ingresar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>Ingresar</button>
+      <button type="button" class="mg-btn retiro" id="mg-btn-retirar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>Retirar</button>
+    </div>
+    <div class="card mg-metas" id="mg-metas">
+      <div class="mg-metas-titulo">Metas</div>
+      <div class="mg-filtros mg-metas-chips" id="mg-meta-chips"></div>
+      <div id="mg-meta-cuerpo"></div>
+    </div>
+    <div class="mg-filtros" id="mg-filtros">
+      <button type="button" class="mg-chip" data-f="hoy">Hoy</button>
+      <button type="button" class="mg-chip" data-f="semana">Esta semana</button>
+      <button type="button" class="mg-chip activo" data-f="mes">Este mes</button>
+      <button type="button" class="mg-chip" data-f="mesant">Mes anterior</button>
+      <button type="button" class="mg-chip" data-f="anio">Este año</button>
+      <button type="button" class="mg-chip" data-f="todo">Todo</button>
+      <button type="button" class="mg-chip" data-f="rango">Rango</button>
+    </div>
+    <div class="mg-rango" id="mg-rango">
+      <div class="form-field"><label class="field-label" for="mg-desde">Desde</label><input class="field-input" id="mg-desde" type="date"></div>
+      <div class="form-field"><label class="field-label" for="mg-hasta">Hasta</label><input class="field-input" id="mg-hasta" type="date"></div>
+    </div>
+    <div class="card mg-resumen">
+      <div><div class="mg-res-label">Ingresos</div><div class="mg-res-valor pos" id="mg-res-ing">$0</div></div>
+      <div><div class="mg-res-label">Retiros</div><div class="mg-res-valor neg" id="mg-res-ret">$0</div></div>
+      <div><div class="mg-res-label">Neto</div><div class="mg-res-valor" id="mg-res-neto">$0</div></div>
+    </div>
+    <div class="mg-lista-titulo" id="mg-lista-titulo">Movimientos</div>
+    <div id="mg-lista"></div>
+    <div class="mg-vacio" id="mg-vacio" style="display:none;">No hay movimientos en este periodo.</div>
+  </section>
+</div>
+
+<div class="app" id="screen-mg-pin" style="display:none;">
+  <header class="header">
+    <button class="back-btn" id="mg-pin-volver" aria-label="Volver">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <h1>Mis ahorros</h1>
+    <span class="header-spacer"></span>
+  </header>
+  <section class="detail-body mg-pin-cuerpo">
+    <div class="mg-pin-titulo" id="mg-pin-titulo">Ingresa tu PIN</div>
+    <div class="mg-pin-sub" id="mg-pin-sub">&nbsp;</div>
+    <div class="mg-pin-puntos" id="mg-pin-puntos"><span></span><span></span><span></span><span></span></div>
+    <div class="mg-pin-teclado" id="mg-pin-teclado">
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <span></span><button type="button" data-k="0">0</button>
+      <button type="button" data-k="del" aria-label="Borrar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="26" height="26"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg></button>
+    </div>
+  </section>
+</div>
+
+<div class="app" id="screen-mg-meta" style="display:none;">
+  <header class="header">
+    <button class="back-btn" id="btn-cerrar-mg-meta" aria-label="Volver">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <h1 id="mg-meta-form-titulo">Meta</h1>
+    <span class="header-spacer"></span>
+  </header>
+  <section class="detail-body" style="padding-top:16px;">
+    <div class="form-field" id="mg-meta-nombre-campo" style="margin-bottom:14px; display:none;">
+      <label class="field-label" for="mg-meta-nombre">Nombre de la meta</label>
+      <input class="field-input" id="mg-meta-nombre" type="text" placeholder="Ej. Vacaciones" autocomplete="off" style="font-size:16px;">
+    </div>
+    <div class="form-field" style="margin-bottom:6px;">
+      <label class="field-label" for="mg-meta-valor">Valor de la meta</label>
+      <input class="field-input" id="mg-meta-valor" type="text" inputmode="numeric" placeholder="$ 0" autocomplete="off">
+    </div>
+    <p class="mg-meta-nota" id="mg-meta-nota">&nbsp;</p>
+    <div class="mg-form-botones">
+      <button type="button" class="btn-outline-share" id="mg-meta-cancelar">Cancelar</button>
+      <button type="button" class="primary-button" id="mg-meta-guardar">Guardar</button>
+    </div>
+    <button type="button" class="btn-outline-share" id="mg-meta-eliminar" style="width:100%; margin-top:14px; display:none; color:var(--danger); border-color:var(--danger);">Eliminar meta</button>
+  </section>
+</div>
+
+<div class="app" id="screen-mg-form" style="display:none;">
+  <header class="header">
+    <button class="back-btn" id="btn-cerrar-mg-form" aria-label="Volver">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <h1 id="mg-form-titulo">Nuevo movimiento</h1>
+    <span class="header-spacer"></span>
+  </header>
+  <section class="detail-body" style="padding-top:16px;">
+    <div class="mg-tipo" id="mg-tipo">
+      <button type="button" class="ingreso" data-t="ingreso">Ingreso</button>
+      <button type="button" class="retiro" data-t="retiro">Retiro</button>
+    </div>
+    <div class="form-field" style="margin-bottom:14px;">
+      <label class="field-label" for="mg-input-monto">Valor</label>
+      <input class="field-input" id="mg-input-monto" type="text" inputmode="numeric" placeholder="$ 0" autocomplete="off">
+    </div>
+    <div class="form-field" style="margin-bottom:14px;">
+      <label class="field-label" for="mg-input-nota">Nota (opcional)</label>
+      <input class="field-input" id="mg-input-nota" type="text" placeholder="Ej. Ahorro de la semana" autocomplete="off" style="font-size:16px;">
+    </div>
+    <div class="form-field" style="margin-bottom:6px;">
+      <label class="field-label" for="mg-input-fecha">Fecha y hora</label>
+      <input class="field-input" id="mg-input-fecha" type="datetime-local" style="font-size:16px; min-width:0; max-width:100%;">
+    </div>
+    <div class="mg-form-botones">
+      <button type="button" class="btn-outline-share" id="mg-btn-cancelar">Cancelar</button>
+      <button type="button" class="primary-button" id="mg-btn-guardar">Guardar</button>
+    </div>
+  </section>
 </div>
 
 <div class="app" id="screen-copia-seguridad" style="display:none;">
@@ -19035,7 +19268,10 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
     'prestapp_ocultar_codigo_recibo',
     'prestapp_presupuestos_ruta',
     'prestapp_orden_ajustes',
-    'prestapp_documentos_libres'
+    'prestapp_documentos_libres',
+    'prestapp_mis_ganancias',
+    'prestapp_mis_ahorros_pin',
+    'prestapp_mis_ahorros_metas'
   ];
 
   const screenCopiaSeguridad = document.getElementById('screen-copia-seguridad');
@@ -21402,6 +21638,436 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
   // relación con clientes/préstamos/datos financieros existentes. Su
   // propia llave de localStorage, totalmente aparte.
   // ==========================================================
+
+  // ==========================================================
+  // v1294 — MIS GANANCIAS NETAS: libro de movimientos manual y totalmente
+  // independiente. Su propia clave de almacenamiento; no lee ni escribe
+  // ningún dato de clientes, préstamos, pagos ni caja, y ninguna parte
+  // de la app lee estos datos. Entra en la copia de seguridad.
+  // ==========================================================
+  const MG_KEY = 'prestapp_mis_ganancias';
+  let mgMemoria = [];
+  function mgCargar(){
+    try{
+      const g = JSON.parse(localStorage.getItem(MG_KEY) || '[]');
+      return Array.isArray(g) ? g : [];
+    }catch(err){ return mgMemoria; }
+  }
+  function mgGuardar(lista){
+    mgMemoria = lista;
+    try{ localStorage.setItem(MG_KEY, JSON.stringify(lista)); }
+    catch(err){ console.warn('No se pudo guardar Mis ganancias.', err); }
+  }
+  let mgLista = mgCargar();
+  let mgFiltro = 'mes';
+  let mgEditandoId = null;
+  let mgTipoForm = 'ingreso';
+
+  const mgScreen = document.getElementById('screen-mis-ganancias');
+  const mgFormScreen = document.getElementById('screen-mg-form');
+
+  function mgPad(n){ return String(n).padStart(2, '0'); }
+  function mgAInputFecha(ts){ const d = new Date(ts); return d.getFullYear() + '-' + mgPad(d.getMonth()+1) + '-' + mgPad(d.getDate()) + 'T' + mgPad(d.getHours()) + ':' + mgPad(d.getMinutes()); }
+  function mgAInputDia(ts){ const d = new Date(ts); return d.getFullYear() + '-' + mgPad(d.getMonth()+1) + '-' + mgPad(d.getDate()); }
+  function mgDiaALocalMs(texto, finDelDia){
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(texto || '');
+    if(!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), finDelDia ? 23 : 0, finDelDia ? 59 : 0, finDelDia ? 59 : 0, finDelDia ? 999 : 0).getTime();
+  }
+
+  // Devuelve [inicio, fin] en ms (local) del periodo elegido; null = sin límite
+  function mgRango(){
+    const ahora = new Date();
+    const inicioDia = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+    if(mgFiltro === 'hoy') return [inicioDia.getTime(), inicioDia.getTime() + 86400000 - 1];
+    if(mgFiltro === 'semana'){
+      const dow = (inicioDia.getDay() + 6) % 7; // lunes = 0
+      const ini = new Date(inicioDia.getFullYear(), inicioDia.getMonth(), inicioDia.getDate() - dow);
+      const fin = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + 7);
+      return [ini.getTime(), fin.getTime() - 1];
+    }
+    if(mgFiltro === 'mes') return [new Date(ahora.getFullYear(), ahora.getMonth(), 1).getTime(), new Date(ahora.getFullYear(), ahora.getMonth() + 1, 1).getTime() - 1];
+    if(mgFiltro === 'mesant') return [new Date(ahora.getFullYear(), ahora.getMonth() - 1, 1).getTime(), new Date(ahora.getFullYear(), ahora.getMonth(), 1).getTime() - 1];
+    if(mgFiltro === 'anio') return [new Date(ahora.getFullYear(), 0, 1).getTime(), new Date(ahora.getFullYear() + 1, 0, 1).getTime() - 1];
+    if(mgFiltro === 'rango'){
+      return [mgDiaALocalMs(document.getElementById('mg-desde').value, false), mgDiaALocalMs(document.getElementById('mg-hasta').value, true)];
+    }
+    return [null, null];
+  }
+
+  function mgRender(){
+    const saldo = mgLista.reduce((t, m) => t + (m.tipo === 'retiro' ? -1 : 1) * (Number(m.monto) || 0), 0);
+    const elSaldo = document.getElementById('mg-saldo');
+    elSaldo.textContent = mgOculto ? '$ ••••••' : formatearPesosConSigno(saldo);
+    elSaldo.classList.toggle('neg', saldo < 0);
+
+    const [ini, fin] = mgRango();
+    const enPeriodo = mgLista.filter(m => (ini === null || m.fecha >= ini) && (fin === null || m.fecha <= fin)).sort((a, b) => b.fecha - a.fecha);
+    const ing = enPeriodo.filter(m => m.tipo !== 'retiro').reduce((t, m) => t + (Number(m.monto) || 0), 0);
+    const ret = enPeriodo.filter(m => m.tipo === 'retiro').reduce((t, m) => t + (Number(m.monto) || 0), 0);
+    const neto = ing - ret;
+    document.getElementById('mg-res-ing').textContent = formatearPesos(ing);
+    document.getElementById('mg-res-ret').textContent = formatearPesos(ret);
+    const elNeto = document.getElementById('mg-res-neto');
+    elNeto.textContent = formatearPesosConSigno(neto);
+    elNeto.classList.toggle('pos', neto > 0);
+    elNeto.classList.toggle('neg', neto < 0);
+
+    mgMetasRender();
+    document.getElementById('mg-lista-titulo').textContent = 'Movimientos (' + enPeriodo.length + ')';
+    const cont = document.getElementById('mg-lista');
+    cont.innerHTML = '';
+    document.getElementById('mg-vacio').style.display = enPeriodo.length ? 'none' : 'block';
+    enPeriodo.forEach(m=>{
+      const esRet = m.tipo === 'retiro';
+      const el = document.createElement('div');
+      el.className = 'card mg-item ' + (esRet ? 'retiro' : 'ingreso');
+      el.innerHTML =
+        '<div class="mg-item-icono"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + (esRet ? '<line x1="5" y1="12" x2="19" y2="12"></line>' : '<line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>') + '</svg></div>' +
+        '<div class="mg-item-info"><div class="mg-item-nota">' + escaparHtml(m.nota || (esRet ? 'Retiro' : 'Ingreso')) + '</div>' +
+        '<div class="mg-item-fecha">' + escaparHtml(formatearFechaHoraCorta(m.fecha)) + (m.editado ? '<span class="mg-editado">· editado</span>' : '') + '</div></div>' +
+        '<div class="mg-item-monto">' + (esRet ? '-' : '+') + escaparHtml(formatearPesos(Number(m.monto) || 0)) + '</div>';
+      el.addEventListener('click', ()=> mgAbrirForm(m.tipo, m.id));
+      cont.appendChild(el);
+    });
+  }
+
+  // ---------- Metas (mes, año y libres): cuentan SOLO los ingresos; los retiros no las afectan ----------
+  const MG_METAS_KEY = 'prestapp_mis_ahorros_metas';
+  const MESES_META = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function mgMetasCargar(){
+    try{
+      const o = JSON.parse(localStorage.getItem(MG_METAS_KEY) || 'null');
+      if(o && typeof o === 'object') return { mes: o.mes || null, anio: o.anio || null, libres: Array.isArray(o.libres) ? o.libres : [] };
+    }catch(err){}
+    return { mes: null, anio: null, libres: [] };
+  }
+  function mgMetasGuardar(m){
+    try{ localStorage.setItem(MG_METAS_KEY, JSON.stringify(m)); }catch(err){ console.warn('No se pudieron guardar las metas.', err); }
+  }
+  let mgMetas = mgMetasCargar();
+  let mgMetaSel = 'mes';
+  let mgMetaEditando = null; // { tipo:'mes'|'anio'|'libre', id? }
+  let mgAguaClave = null;
+
+  function mgMetaMonto(v){ return mgOculto ? '$ ••••••' : formatearPesos(v); }
+  function mgIngresosEntre(ini, fin){
+    return mgLista.filter(m => m.tipo !== 'retiro' && (ini === null || m.fecha >= ini) && (fin === null || m.fecha <= fin)).reduce((t, m) => t + (Number(m.monto) || 0), 0);
+  }
+  function mgMetaActual(){
+    if(mgMetaSel === 'mes') return mgMetas.mes ? { tipo:'mes', valor: mgMetas.mes.valor } : null;
+    if(mgMetaSel === 'anio') return mgMetas.anio ? { tipo:'anio', valor: mgMetas.anio.valor } : null;
+    const l = mgMetas.libres.find(x => x.id === mgMetaSel);
+    return l ? { tipo:'libre', id: l.id, nombre: l.nombre, valor: l.valor } : null;
+  }
+  function mgMetaLlevas(meta){
+    const ahora = new Date();
+    if(meta.tipo === 'mes') return mgIngresosEntre(new Date(ahora.getFullYear(), ahora.getMonth(), 1).getTime(), new Date(ahora.getFullYear(), ahora.getMonth() + 1, 1).getTime() - 1);
+    if(meta.tipo === 'anio') return mgIngresosEntre(new Date(ahora.getFullYear(), 0, 1).getTime(), new Date(ahora.getFullYear() + 1, 0, 1).getTime() - 1);
+    return mgIngresosEntre(null, null);
+  }
+  function mgVasoSVG(){
+    const onda = 'M0 6 Q15 -2 30 6 T60 6 T90 6 T120 6 T150 6 T180 6 T210 6 T240 6 V220 H0 Z';
+    return '<svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="mgVasoClip"><path d="M16 8 H104 L95 136 Q94.4 144 86 144 H34 Q25.6 144 25 136 Z"></path></clipPath></defs>' +
+      '<path d="M16 8 H104 L95 136 Q94.4 144 86 144 H34 Q25.6 144 25 136 Z" fill="rgba(120,140,170,.10)"></path>' +
+      '<g clip-path="url(#mgVasoClip)"><g class="mg-agua" id="mg-agua" style="transform:translateY(150px);">' +
+      '<path class="mg-onda2" d="' + onda + '" fill="#18C968" opacity=".35" style="transform:translateX(-30px);"></path>' +
+      '<path class="mg-onda1" d="' + onda + '" fill="#18C968" opacity=".88"></path></g></g>' +
+      '<path d="M16 8 H104 L95 136 Q94.4 144 86 144 H34 Q25.6 144 25 136 Z" fill="none" stroke="#9AA7BD" stroke-width="3" stroke-linejoin="round"></path></svg>';
+  }
+  function mgMetasRender(){
+    const chips = document.getElementById('mg-meta-chips');
+    chips.innerHTML = '';
+    const agregarChip = (clave, texto, nueva)=>{
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'mg-chip' + (nueva ? ' nueva' : '') + (!nueva && mgMetaSel === clave ? ' activo' : '');
+      b.dataset.m = clave; b.textContent = texto;
+      chips.appendChild(b);
+    };
+    agregarChip('mes', 'Mes'); agregarChip('anio', 'Año');
+    mgMetas.libres.forEach(l => agregarChip(l.id, l.nombre || 'Libre'));
+    agregarChip('__nueva', '+ Meta libre', true);
+
+    const cuerpo = document.getElementById('mg-meta-cuerpo');
+    const meta = mgMetaActual();
+    if(!meta){
+      const ahora = new Date();
+      const txt = mgMetaSel === 'anio' ? 'Aún no defines tu meta de ' + ahora.getFullYear() : 'Aún no defines tu meta de ' + MESES_META[ahora.getMonth()];
+      cuerpo.innerHTML = '<div class="mg-meta-vacio">' + escaparHtml(txt) + '<br><button type="button" class="primary-button" id="mg-meta-definir">Definir meta</button></div>';
+      mgAguaClave = null;
+      return;
+    }
+    const llevas = mgMetaLlevas(meta);
+    const valor = Number(meta.valor) || 0;
+    const frac = valor > 0 ? Math.min(1, llevas / valor) : 0;
+    const pct = Math.min(100, Math.floor(frac * 100));
+    const falta = Math.max(0, valor - llevas);
+    const ahora = new Date();
+    const titulo = meta.tipo === 'mes' ? 'Meta de ' + MESES_META[ahora.getMonth()] : meta.tipo === 'anio' ? 'Meta de ' + ahora.getFullYear() : (meta.nombre || 'Meta libre');
+    let logro = '';
+    if(valor > 0 && llevas >= valor) logro = '<div class="mg-meta-logro">¡Meta cumplida!' + (llevas > valor ? ' Superaste la meta por ' + escaparHtml(mgMetaMonto(llevas - valor)) : '') + '</div>';
+    cuerpo.innerHTML =
+      '<div class="mg-meta-vaso-fila"><div class="mg-vaso">' + mgVasoSVG() + '<div class="mg-vaso-pct">' + pct + '%</div></div>' +
+      '<div class="mg-meta-datos"><div class="mg-meta-nombre">' + escaparHtml(titulo) + '</div>' +
+      '<div class="mg-meta-fila"><span>Meta</span><b>' + escaparHtml(mgMetaMonto(valor)) + '</b></div>' +
+      '<div class="mg-meta-fila llevas"><span>Llevas</span><b>' + escaparHtml(mgMetaMonto(llevas)) + '</b></div>' +
+      '<div class="mg-meta-fila"><span>Falta</span><b>' + escaparHtml(mgMetaMonto(falta)) + '</b></div>' + logro +
+      '<button type="button" class="mg-meta-editar" id="mg-meta-editar">Editar meta</button></div></div>';
+    // Animación: el agua sube hasta el nivel (arranca desde abajo al cambiar de meta o al abrir la pantalla)
+    const agua = document.getElementById('mg-agua');
+    const y = 144 - 134 * frac;
+    const clave = mgMetaSel;
+    if(mgAguaClave !== clave){
+      mgAguaClave = clave;
+      requestAnimationFrame(()=> requestAnimationFrame(()=>{ agua.style.transform = 'translateY(' + y + 'px)'; }));
+    }else{
+      agua.style.transition = 'none'; agua.style.transform = 'translateY(' + y + 'px)';
+    }
+  }
+
+  function mgMetaAbrirForm(tipo, id){
+    mgMetaEditando = { tipo, id: id || null };
+    const campoNombre = document.getElementById('mg-meta-nombre-campo');
+    let existente = null;
+    if(tipo === 'mes') existente = mgMetas.mes;
+    else if(tipo === 'anio') existente = mgMetas.anio;
+    else if(id) existente = mgMetas.libres.find(x => x.id === id) || null;
+    campoNombre.style.display = tipo === 'libre' ? 'block' : 'none';
+    document.getElementById('mg-meta-nombre').value = existente && existente.nombre ? existente.nombre : '';
+    document.getElementById('mg-meta-valor').value = existente ? formatearMiles(existente.valor) : '';
+    const ahora = new Date();
+    document.getElementById('mg-meta-form-titulo').textContent = (existente ? 'Editar meta' : 'Nueva meta') + (tipo === 'mes' ? ' del mes' : tipo === 'anio' ? ' del año' : ' libre');
+    document.getElementById('mg-meta-nota').textContent = tipo === 'mes' ? 'Cuenta lo que ingresas en ' + MESES_META[ahora.getMonth()] + '. Los retiros no la afectan.' : tipo === 'anio' ? 'Cuenta lo que ingresas en ' + ahora.getFullYear() + '. Los retiros no la afectan.' : 'Cuenta todo lo que has ingresado a Mis ahorros. Los retiros no la afectan.';
+    document.getElementById('mg-meta-eliminar').style.display = existente ? 'block' : 'none';
+    mgScreen.style.display = 'none';
+    document.getElementById('screen-mg-meta').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  function mgMetaCerrarForm(){
+    document.getElementById('screen-mg-meta').style.display = 'none';
+    mgScreen.style.display = 'block';
+    mgRender();
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('mg-meta-valor').addEventListener('input', (e)=>{ e.target.value = formatearMiles(e.target.value); });
+  document.getElementById('btn-cerrar-mg-meta').addEventListener('click', mgMetaCerrarForm);
+  document.getElementById('mg-meta-cancelar').addEventListener('click', mgMetaCerrarForm);
+  document.getElementById('mg-meta-guardar').addEventListener('click', ()=>{
+    const valor = numeroDesdeCampo(document.getElementById('mg-meta-valor').value);
+    if(!(valor > 0)){ mostrarMensajeToast('Escribe un valor mayor a 0'); return; }
+    const e = mgMetaEditando; if(!e) return;
+    mgMetas = mgMetasCargar();
+    if(e.tipo === 'mes'){ mgMetas.mes = { valor }; mgMetaSel = 'mes'; }
+    else if(e.tipo === 'anio'){ mgMetas.anio = { valor }; mgMetaSel = 'anio'; }
+    else{
+      const nombre = document.getElementById('mg-meta-nombre').value.trim() || 'Meta libre';
+      if(e.id){ const l = mgMetas.libres.find(x => x.id === e.id); if(l){ l.nombre = nombre; l.valor = valor; } mgMetaSel = e.id; }
+      else{ const nuevo = { id: 'ml' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), nombre, valor }; mgMetas.libres.push(nuevo); mgMetaSel = nuevo.id; }
+    }
+    mgMetasGuardar(mgMetas);
+    mgAguaClave = null;
+    mostrarMensajeToast('Meta guardada');
+    mgMetaCerrarForm();
+  });
+  document.getElementById('mg-meta-eliminar').addEventListener('click', ()=>{
+    const e = mgMetaEditando; if(!e) return;
+    mostrarConfirmacion('Eliminar meta', '¿Seguro que quieres eliminar esta meta? Tus ahorros no se tocan.', 'Eliminar', ()=>{
+      mgMetas = mgMetasCargar();
+      if(e.tipo === 'mes') mgMetas.mes = null;
+      else if(e.tipo === 'anio') mgMetas.anio = null;
+      else mgMetas.libres = mgMetas.libres.filter(x => x.id !== e.id);
+      mgMetasGuardar(mgMetas);
+      mgMetaSel = 'mes'; mgAguaClave = null;
+      mostrarMensajeToast('Meta eliminada');
+      mgMetaCerrarForm();
+    });
+  });
+  document.getElementById('mg-metas').addEventListener('click', (ev)=>{
+    const chip = ev.target.closest('.mg-chip');
+    if(chip){
+      if(chip.dataset.m === '__nueva'){ mgMetaAbrirForm('libre'); return; }
+      mgMetaSel = chip.dataset.m; mgMetasRender(); return;
+    }
+    if(ev.target.closest('#mg-meta-definir')){ mgMetaAbrirForm(mgMetaSel === 'anio' ? 'anio' : 'mes'); return; }
+    if(ev.target.closest('#mg-meta-editar')){
+      const m = mgMetaActual(); if(m) mgMetaAbrirForm(m.tipo, m.id);
+    }
+  });
+
+  function mgSetFiltro(f){
+    mgFiltro = f;
+    document.querySelectorAll('#mg-filtros .mg-chip').forEach(c => c.classList.toggle('activo', c.dataset.f === f));
+    document.getElementById('mg-rango').classList.toggle('visible', f === 'rango');
+    if(f === 'rango'){
+      const d = document.getElementById('mg-desde'), h = document.getElementById('mg-hasta');
+      if(!d.value) d.value = mgAInputDia(Date.now() - 6 * 86400000);
+      if(!h.value) h.value = mgAInputDia(Date.now());
+    }
+    mgRender();
+  }
+  document.getElementById('mg-filtros').addEventListener('click', (e)=>{
+    const chip = e.target.closest('.mg-chip');
+    if(chip) mgSetFiltro(chip.dataset.f);
+  });
+  document.getElementById('mg-desde').addEventListener('change', mgRender);
+  document.getElementById('mg-hasta').addEventListener('change', mgRender);
+
+  function mgAbrirPantalla(){
+    mgLista = mgCargar();
+    mgMetas = mgMetasCargar();
+    mgAguaClave = null;
+    document.querySelectorAll('.app').forEach(a=>{ if(a !== mgScreen && a.style.display !== 'none') a.style.display = 'none'; });
+    mgScreen.style.display = 'block';
+    mgAplicarOjo();
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- Ojito: ocultar / mostrar el ahorro actual (se recuerda en este teléfono) ----------
+  const MG_OCULTO_KEY = 'prestapp_mis_ahorros_oculto';
+  let mgOculto = false;
+  try{ mgOculto = localStorage.getItem(MG_OCULTO_KEY) === '1'; }catch(err){}
+  function mgAplicarOjo(){
+    document.getElementById('mg-ojo-abierto').style.display = mgOculto ? 'none' : 'block';
+    document.getElementById('mg-ojo-cerrado').style.display = mgOculto ? 'block' : 'none';
+    document.getElementById('mg-btn-ojo').setAttribute('aria-label', mgOculto ? 'Mostrar valor' : 'Ocultar valor');
+    mgRender();
+  }
+  document.getElementById('mg-btn-ojo').addEventListener('click', ()=>{
+    mgOculto = !mgOculto;
+    try{ localStorage.setItem(MG_OCULTO_KEY, mgOculto ? '1' : '0'); }catch(err){}
+    mgAplicarOjo();
+  });
+
+  // ---------- PIN propio de Mis ahorros (4 dígitos; independiente del código de acceso de la app) ----------
+  const MG_PIN_KEY = 'prestapp_mis_ahorros_pin';
+  const mgPinScreen = document.getElementById('screen-mg-pin');
+  let mgPinBuf = '', mgPinNuevo = '', mgPinEtapa = 'verificar', mgPinContexto = 'abrir';
+  function mgPinGuardadoHash(){ try{ return localStorage.getItem(MG_PIN_KEY) || ''; }catch(err){ return ''; } }
+  function mgPinPintar(){
+    document.querySelectorAll('#mg-pin-puntos span').forEach((d, i)=> d.classList.toggle('lleno', i < mgPinBuf.length));
+  }
+  function mgPinTextos(titulo, sub, esError){
+    document.getElementById('mg-pin-titulo').textContent = titulo;
+    const el = document.getElementById('mg-pin-sub');
+    el.innerHTML = sub ? escaparHtml(sub) : '&nbsp;';
+    el.classList.toggle('error', !!esError);
+  }
+  function mgPinEtapaTextos(){
+    if(mgPinEtapa === 'verificar') mgPinTextos('Ingresa tu PIN', mgPinContexto === 'cambiar' ? 'Primero confirma tu PIN actual' : '');
+    else if(mgPinEtapa === 'nuevo') mgPinTextos(mgPinContexto === 'cambiar' ? 'Escribe tu nuevo PIN' : 'Crea un PIN de 4 dígitos', mgPinContexto === 'cambiar' ? '' : 'Lo pedirá cada vez que entres a Mis ahorros');
+    else mgPinTextos('Confirma tu PIN', 'Escríbelo otra vez');
+  }
+  function mgPinMostrar(contexto){
+    mgPinContexto = contexto;
+    mgPinBuf = ''; mgPinNuevo = '';
+    mgPinEtapa = mgPinGuardadoHash() ? 'verificar' : 'nuevo';
+    mgPinPintar(); mgPinEtapaTextos();
+    document.querySelectorAll('.app').forEach(a=>{ if(a !== mgPinScreen && a.style.display !== 'none') a.style.display = 'none'; });
+    mgPinScreen.style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  function mgPinError(msg){
+    const pts = document.getElementById('mg-pin-puntos');
+    pts.classList.remove('sacudir'); void pts.offsetWidth; pts.classList.add('sacudir');
+    mgPinBuf = ''; mgPinPintar();
+    mgPinTextos(document.getElementById('mg-pin-titulo').textContent, msg, true);
+  }
+  function mgPinCompleto(){
+    const hash = hashPin(mgPinBuf);
+    if(mgPinEtapa === 'verificar'){
+      if(hash === mgPinGuardadoHash()){
+        if(mgPinContexto === 'cambiar'){ mgPinEtapa = 'nuevo'; mgPinBuf = ''; mgPinPintar(); mgPinEtapaTextos(); }
+        else mgAbrirPantalla();
+      }else mgPinError('PIN incorrecto');
+    }else if(mgPinEtapa === 'nuevo'){
+      mgPinNuevo = mgPinBuf; mgPinBuf = ''; mgPinEtapa = 'confirmar'; mgPinPintar(); mgPinEtapaTextos();
+    }else{
+      if(mgPinBuf === mgPinNuevo){
+        try{ localStorage.setItem(MG_PIN_KEY, hashPin(mgPinNuevo)); }catch(err){ console.warn('No se pudo guardar el PIN.', err); }
+        if(mgPinContexto === 'cambiar') mostrarMensajeToast('PIN actualizado');
+        mgAbrirPantalla();
+      }else{
+        mgPinNuevo = ''; mgPinEtapa = 'nuevo'; mgPinError('Los PIN no coinciden. Intenta de nuevo');
+      }
+    }
+  }
+  document.getElementById('mg-pin-teclado').addEventListener('click', (e)=>{
+    const b = e.target.closest('button'); if(!b) return;
+    const k = b.dataset.k;
+    if(k === 'del'){ mgPinBuf = mgPinBuf.slice(0, -1); mgPinPintar(); return; }
+    if(mgPinBuf.length >= 4) return;
+    mgPinBuf += k; mgPinPintar();
+    if(mgPinBuf.length === 4) setTimeout(mgPinCompleto, 140);
+  });
+  document.getElementById('mg-pin-volver').addEventListener('click', ()=>{
+    mgPinScreen.style.display = 'none';
+    mgPinBuf = '';
+    if(mgPinContexto === 'cambiar') mgScreen.style.display = 'block';
+    else screenAjustes.style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+  document.getElementById('mg-btn-cambiar-pin').addEventListener('click', ()=> mgPinMostrar('cambiar'));
+  document.getElementById('item-mis-ganancias').addEventListener('click', ()=> mgPinMostrar('abrir'));
+  document.getElementById('btn-cerrar-mis-ganancias').addEventListener('click', ()=>{
+    mgScreen.style.display = 'none';
+    screenAjustes.style.display = 'block';
+    window.scrollTo(0, 0);
+  });
+
+  function mgMarcarTipo(t){
+    mgTipoForm = t;
+    document.querySelectorAll('#mg-tipo button').forEach(b => b.classList.toggle('activo', b.dataset.t === t));
+  }
+  document.getElementById('mg-tipo').addEventListener('click', (e)=>{
+    const b = e.target.closest('button'); if(b) mgMarcarTipo(b.dataset.t);
+  });
+  document.getElementById('mg-input-monto').addEventListener('input', (e)=>{
+    e.target.value = formatearMiles(e.target.value);
+  });
+
+  function mgAbrirForm(tipo, id){
+    mgEditandoId = id || null;
+    const m = id ? mgLista.find(x => x.id === id) : null;
+    mgMarcarTipo(m ? m.tipo : tipo);
+    document.getElementById('mg-form-titulo').textContent = m ? 'Editar movimiento' : (tipo === 'retiro' ? 'Retirar' : 'Ingresar ahorro');
+    document.getElementById('mg-input-monto').value = m ? formatearMiles(m.monto) : '';
+    document.getElementById('mg-input-nota').value = m ? (m.nota || '') : '';
+    document.getElementById('mg-input-fecha').value = mgAInputFecha(m ? m.fecha : Date.now());
+    mgScreen.style.display = 'none';
+    mgFormScreen.style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  function mgCerrarForm(){
+    mgFormScreen.style.display = 'none';
+    mgRender();
+    mgScreen.style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('mg-btn-ingresar').addEventListener('click', ()=> mgAbrirForm('ingreso'));
+  document.getElementById('mg-btn-retirar').addEventListener('click', ()=> mgAbrirForm('retiro'));
+  document.getElementById('btn-cerrar-mg-form').addEventListener('click', mgCerrarForm);
+  document.getElementById('mg-btn-cancelar').addEventListener('click', mgCerrarForm);
+
+  document.getElementById('mg-btn-guardar').addEventListener('click', ()=>{
+    const monto = numeroDesdeCampo(document.getElementById('mg-input-monto').value);
+    if(!(monto > 0)){ mostrarMensajeToast('Escribe un valor mayor a 0'); return; }
+    const nota = document.getElementById('mg-input-nota').value.trim();
+    const textoFecha = document.getElementById('mg-input-fecha').value;
+    let fecha = textoFecha ? new Date(textoFecha).getTime() : Date.now();
+    if(isNaN(fecha)) fecha = Date.now();
+    mgLista = mgCargar();
+    if(mgEditandoId){
+      const m = mgLista.find(x => x.id === mgEditandoId);
+      if(m){ m.tipo = mgTipoForm; m.monto = monto; m.nota = nota; m.fecha = fecha; m.editado = Date.now(); }
+    }else{
+      mgLista.push({ id: 'mg' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), tipo: mgTipoForm, monto, nota, fecha, creado: Date.now(), editado: null });
+    }
+    mgGuardar(mgLista);
+    mostrarMensajeToast(mgEditandoId ? 'Movimiento actualizado' : (mgTipoForm === 'retiro' ? 'Retiro registrado' : 'Ingreso registrado'));
+    mgEditandoId = null;
+    mgCerrarForm();
+  });
 
   const screenDocumentos = document.getElementById('screen-documentos');
   const DOCUMENTOS_LIBRES_KEY = 'prestapp_documentos_libres';
