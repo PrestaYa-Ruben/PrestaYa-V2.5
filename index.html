@@ -12085,6 +12085,29 @@ html.ios body #mg-meta-valor{ font-size:40px !important; }
 #mg-meta-valor{ font-size:40px; font-weight:800; padding-top:12px; padding-bottom:12px; line-height:1.2; }
 /* v1302: Mis ahorros — cifras más juntas (menos espacio entre número y número) */
 .mg-saldo-valor, .mg-res-valor, .mg-item-monto, .mg-meta-fila b, .mg-vaso-pct, #mg-input-monto, #mg-meta-valor{ letter-spacing:-0.045em; }
+/* v1304: los parpadeos rojos de cuotas vencidas solo corren en las tarjetas que se ven en pantalla (antes corrían en todas y el box-shadow animado saturaba el teléfono) */
+html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente:not(.pulso-vivo) .crn-tile-roja,
+html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente:not(.pulso-vivo) .crn-tile-roja .crn-warn,
+html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente:not(.pulso-vivo) .client-alerta-mora svg,
+html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente:not(.pulso-vivo) .client-alerta-mora .cam-titulo,
+html body #screen-busqueda#screen-busqueda .card.client-row.client-row-cliente:not(.pulso-vivo) .crn-tile-roja,
+html body #screen-busqueda#screen-busqueda .card.client-row.client-row-cliente:not(.pulso-vivo) .crn-tile-roja .crn-warn,
+html body #screen-busqueda#screen-busqueda .card.client-row.client-row-cliente:not(.pulso-vivo) .client-alerta-mora svg,
+html body #screen-busqueda#screen-busqueda .card.client-row.client-row-cliente:not(.pulso-vivo) .client-alerta-mora .cam-titulo{ animation:none; }
+/* v1304: el aro rojo ahora pulsa con opacidad (barato) en vez de animar box-shadow (repintaba toda la pantalla en cada cuadro) */
+@keyframes vencPulsoOp{ 0%,100%{ opacity:0; } 50%{ opacity:1; } }
+html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente .crn-tile-roja{ position:relative; }
+html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente .crn-tile-roja::after{ content:''; position:absolute; inset:0; border-radius:14px; pointer-events:none; box-shadow:inset 0 0 0 3px rgba(217,45,32,.28); opacity:0; }
+html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente.pulso-vivo .crn-tile-roja{ animation:none; }
+html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente.pulso-vivo .crn-tile-roja::after{ animation:vencPulsoOp 2.4s ease-in-out 1.8s infinite; will-change:opacity; }
+html body #screen-busqueda#screen-busqueda .card.client-row.client-row-cliente .crn-tile-roja{ position:relative; }
+html body #screen-busqueda#screen-busqueda .card.client-row.client-row-cliente .crn-tile-roja::after{ content:''; position:absolute; inset:0; border-radius:14px; pointer-events:none; box-shadow:inset 0 0 0 3px rgba(217,45,32,.28); opacity:0; }
+html body #screen-busqueda#screen-busqueda .card.client-row.client-row-cliente.pulso-vivo .crn-tile-roja{ animation:none; }
+html body #screen-busqueda#screen-busqueda .card.client-row.client-row-cliente.pulso-vivo .crn-tile-roja::after{ animation:vencPulsoOp 2.4s ease-in-out 1.8s infinite; will-change:opacity; }
+@media (prefers-reduced-motion:reduce){ .crn-tile-roja::after{ animation:none !important; } }
+/* v1305: retirado a pedido el parpadeo y el aro rojo de las cuotas vencidas en Clientes y Búsqueda */
+html body .crn-tile-roja, html body .crn-tile-roja .crn-warn, html body .client-alerta-mora svg, html body .client-alerta-mora .cam-titulo{ animation:none !important; }
+html body .crn-tile-roja::after{ display:none !important; animation:none !important; }
 /* v1268 (se conserva): la página nunca se desborda en horizontal */
 /* v1274: la zona segura superior vuelve a aplicarse siempre (como antes de v1269) */
 :root{ --sat:env(safe-area-inset-top, 0px); }
@@ -17495,14 +17518,14 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
     <div class="diseno-tarjeta-opciones" id="diseno-tarjeta-opciones" role="radiogroup">
       <button type="button" class="dt-opcion" data-diseno="actual" role="radio"><div class="dtp dtp-actual"><i class="dtp-franja"></i><i class="dtp-l w40"></i><i class="dtp-pill"></i><i class="dtp-l big rojo w55"></i><i class="dtp-hr"></i><i class="dtp-l w80"></i><i class="dtp-l w70"></i><i class="dtp-barra"></i><i class="dtp-nota"></i></div><span class="dt-nombre">Actual</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button type="button" class="dt-opcion" data-diseno="paneles" role="radio" style="display:none;" aria-hidden="true" tabindex="-1"><div class="dtp dtp-paneles"><i class="dtp-franja"></i><i class="dtp-cab"></i><i class="dtp-pill"></i><div class="dtp-2"><div><i class="dtp-caja"><i class="dtp-l big rojo w80"></i></i><i class="dtp-caja"><i class="dtp-l azul w60"></i></i></div><div><i class="dtp-fila"></i><i class="dtp-fila"></i><i class="dtp-fila"></i><i class="dtp-fila"></i></div></div><div class="dtp-2 dtp-pie"><i class="dtp-anillo"></i><i class="dtp-nota"></i></div></div><span class="dt-nombre">Paneles</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-      <button type="button" class="dt-opcion" data-diseno="resumen" role="radio"><div class="dtp dtp-resumen"><i class="dtp-franja"></i><i class="dtp-l w55"></i><i class="dtp-pill"></i><div class="dtp-2 dtp-div"><div><i class="dtp-l big rojo w80"></i><i class="dtp-l big rojo w80"></i></div><div><i class="dtp-l w90"></i><i class="dtp-l w90"></i><i class="dtp-l w90"></i><i class="dtp-l w90"></i></div></div><div class="dtp-2"><i class="dtp-l azul w40"></i><i class="dtp-l oro w70"></i></div><div class="dtp-2 dtp-pie"><i class="dtp-anillo"></i><i class="dtp-nota"></i></div></div><span class="dt-nombre">Resumen</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button type="button" class="dt-opcion" data-diseno="resumen" role="radio" style="display:none;" aria-hidden="true" tabindex="-1"><div class="dtp dtp-resumen"><i class="dtp-franja"></i><i class="dtp-l w55"></i><i class="dtp-pill"></i><div class="dtp-2 dtp-div"><div><i class="dtp-l big rojo w80"></i><i class="dtp-l big rojo w80"></i></div><div><i class="dtp-l w90"></i><i class="dtp-l w90"></i><i class="dtp-l w90"></i><i class="dtp-l w90"></i></div></div><div class="dtp-2"><i class="dtp-l azul w40"></i><i class="dtp-l oro w70"></i></div><div class="dtp-2 dtp-pie"><i class="dtp-anillo"></i><i class="dtp-nota"></i></div></div><span class="dt-nombre">Resumen</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button type="button" class="dt-opcion" data-diseno="destacada" role="radio" style="display:none;" aria-hidden="true" tabindex="-1"><div class="dtp dtp-destacada"><i class="dtp-franja"></i><i class="dtp-l w55"></i><i class="dtp-pill"></i><i class="dtp-hero"><i class="dtp-l blanco w40"></i><i class="dtp-l big blanco w70"></i></i><div class="dtp-2"><i class="dtp-caja"><i class="dtp-l w60"></i></i><i class="dtp-caja"><i class="dtp-l w70"></i></i><i class="dtp-caja"><i class="dtp-l w55"></i></i><i class="dtp-caja"><i class="dtp-l oro w70"></i></i></div><div class="dtp-2 dtp-pie"><i class="dtp-anillo"></i><i class="dtp-nota"></i></div></div><span class="dt-nombre">Destacada</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button type="button" class="dt-opcion" data-diseno="minimal" role="radio" style="display:none;" aria-hidden="true" tabindex="-1"><div class="dtp dtp-minimal"><i class="dtp-franja"></i><i class="dtp-l w55"></i><i class="dtp-pill"></i><div class="dtp-2" style="margin-top:4px;"><div><i class="dtp-l w40"></i><i class="dtp-l big rojo w80"></i></div><div style="align-items:flex-end;"><i class="dtp-l w55"></i><i class="dtp-l big oro w70"></i></div></div><i class="dtp-barra dtp-barra-seg"></i><div class="dtp-chips"><i></i><i></i><i></i></div><i class="dtp-nota"></i></div><span class="dt-nombre">Minimal</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button type="button" class="dt-opcion" style="display:none;" aria-hidden="true" tabindex="-1" data-diseno="premium" role="radio"><div class="dtp dtp-premium"><i class="dtp-l blanco w55"></i><i class="dtp-pill"></i><div class="dtp-2" style="grid-template-columns:1fr auto; align-items:center; margin-top:4px;"><div><i class="dtp-l w40"></i><i class="dtp-l big oro w80"></i><i class="dtp-l w60"></i></div><i class="dtp-anillo dtp-anillo-oro"></i></div><div class="dtp-chips dtp-chips-glass"><i></i><i></i><i></i></div><i class="dtp-nota"></i></div><span class="dt-nombre">Premium</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button type="button" class="dt-opcion" data-diseno="tabla" role="radio" style="display:none;" aria-hidden="true" tabindex="-1"><div class="dtp dtp-tabla"><i class="dtp-franja"></i><i class="dtp-pill dtp-pill-osc"></i><i class="dtp-l big verde w60"></i><i class="dtp-l big w80"></i><div class="dtp-4"><i></i><i></i><i></i><i></i></div><i class="dtp-barra dtp-barra-num"></i><i class="dtp-l azul w40"></i><i class="dtp-l rojo w55"></i><i class="dtp-nota"></i></div><span class="dt-nombre">Clásica</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button type="button" class="dt-opcion" data-diseno="moderna" role="radio" style="display:none;" aria-hidden="true" tabindex="-1"><div class="dtp dtp-moderna"><i class="dtp-franja"></i><i class="dtp-l w55" style="background:#1B2A4E;"></i><i class="dtp-pill"></i><div class="dtp-2"><i class="dtp-caja dtp-caja-verde"><i class="dtp-l big rojo w80"></i></i><div><i class="dtp-l w90"></i><i class="dtp-l w90"></i><i class="dtp-l w90"></i></div></div><i class="dtp-pasos"><i></i><i></i><i></i><i></i></i><div class="dtp-3"><i class="dtp-l w70" style="background:#1B2A4E;"></i><i class="dtp-l azul w40"></i><i class="dtp-l rojo w70"></i></div><i class="dtp-nota"></i></div><span class="dt-nombre">Moderna</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-      <button type="button" class="dt-opcion" data-diseno="cristal" role="radio"><div class="dtp dtp-cristal"><i class="dtp-l w40" style="background:#1F3556;"></i><i class="dtp-l big verde w60"></i><div class="dtp-3"><i class="dtp-l w70"></i><i class="dtp-l w70"></i><i class="dtp-l w70"></i></div><i class="dtp-segs"><i></i><i></i><i></i><i></i></i><div class="dtp-3"><i class="dtp-l w70" style="background:#1B2A4E;"></i><i class="dtp-l azul w40"></i><i class="dtp-l rojo w70"></i></div><i class="dtp-nota"></i></div><span class="dt-nombre">Cristal</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
-      <button type="button" class="dt-opcion" data-diseno="acero" role="radio"><div class="dtp dtp-acero"><i class="dtp-l w40" style="background:#14305F;"></i><i class="dtp-l big w60" style="background:#14305F;"></i><div class="dtp-3"><i class="dtp-l w70"></i><i class="dtp-l w70"></i><i class="dtp-l w70"></i></div><i class="dtp-segs"><i></i><i></i><i></i><i></i></i><div class="dtp-3 dtp-acero-res"><i></i><i></i><i></i></div><i class="dtp-nota"></i></div><span class="dt-nombre">Acero</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button type="button" class="dt-opcion" data-diseno="cristal" role="radio" style="display:none;" aria-hidden="true" tabindex="-1"><div class="dtp dtp-cristal"><i class="dtp-l w40" style="background:#1F3556;"></i><i class="dtp-l big verde w60"></i><div class="dtp-3"><i class="dtp-l w70"></i><i class="dtp-l w70"></i><i class="dtp-l w70"></i></div><i class="dtp-segs"><i></i><i></i><i></i><i></i></i><div class="dtp-3"><i class="dtp-l w70" style="background:#1B2A4E;"></i><i class="dtp-l azul w40"></i><i class="dtp-l rojo w70"></i></div><i class="dtp-nota"></i></div><span class="dt-nombre">Cristal</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button type="button" class="dt-opcion" data-diseno="acero" role="radio" style="display:none;" aria-hidden="true" tabindex="-1"><div class="dtp dtp-acero"><i class="dtp-l w40" style="background:#14305F;"></i><i class="dtp-l big w60" style="background:#14305F;"></i><div class="dtp-3"><i class="dtp-l w70"></i><i class="dtp-l w70"></i><i class="dtp-l w70"></i></div><i class="dtp-segs"><i></i><i></i><i></i><i></i></i><div class="dtp-3 dtp-acero-res"><i></i><i></i><i></i></div><i class="dtp-nota"></i></div><span class="dt-nombre">Acero</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button type="button" class="dt-opcion" data-diseno="oceano" role="radio"><div class="dtp dtp-oceano"><div class="dtp-oc-cab"><i></i><i></i></div><div class="dtp-oc-fil"><i class="a"></i><i class="b"></i></div><div class="dtp-oc-fil"><i class="c"></i><i class="b"></i></div><div class="dtp-oc-tot"><i></i><i></i></div><i class="dtp-oc-pag"></i><i class="dtp-oc-nota"></i></div><span class="dt-nombre">Océano</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
     </div>
     <button type="button" class="btn-outline-share" id="btn-cerrar-diseno-tarjeta" style="width:100%; margin:14px 0 0;">Listo</button>
@@ -29973,15 +29996,15 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
   const DISENOS_TARJETA_CREDITO = [
     { clave:'actual',  nombre:'Actual',  detalle:'La tarjeta de siempre' },
     // v599: "Paneles" retirado a pedido (código conservado)
-    { clave:'resumen', nombre:'Resumen', detalle:'Resumen financiero y de pagos, más limpio' },
+    // v1305: retirado a pedido (código conservado) { clave:'resumen', nombre:'Resumen', detalle:'Resumen financiero y de pagos, más limpio' },
     // v599: "Destacada" retirado a pedido (código conservado)
     // v776: "Minimal" retirado de la lista a pedido (su código queda, sin uso)
     // v592: "Premium" retirado de la lista a pedido (su código queda, oculto)
     // v907: "Clásica" y "Moderna" retiradas de la lista a pedido (su código queda, sin uso)
     // { clave:'tabla', nombre:'Clásica', detalle:'Deuda total, datos en columnas, progreso numerado y tabla Pagado / Saldo' }, // v592
     // { clave:'moderna', nombre:'Moderna', detalle:'Saldo destacado, datos con íconos, pasos de cuotas y resumen en 3 columnas' }, // v599
-    { clave:'cristal', nombre:'Cristal', detalle:'Monto en verde, datos con íconos, barra de cuotas numerada y resumen en 3 columnas' }, // v749
-    { clave:'acero', nombre:'Acero', detalle:'Placa metálica con tornillos dorados, barra de cuotas con ranuras y panel de notas' }, // v776
+    // v1305: retirado a pedido (código conservado) { clave:'cristal', nombre:'Cristal', detalle:'Monto en verde, datos con íconos, barra de cuotas numerada y resumen en 3 columnas' }, // v749
+    // v1305: retirado a pedido (código conservado) { clave:'acero', nombre:'Acero', detalle:'Placa metálica con tornillos dorados, barra de cuotas con ranuras y panel de notas' }, // v776
     { clave:'oceano', nombre:'Océano', detalle:'Cabecera con ola, datos en bloques de color, total y saldo, barra de pagado y cajón de notas' } // v908
   ];
   function obtenerDisenoTarjetaCredito(){
@@ -43173,6 +43196,26 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
   }).observe(nav, { subtree:true, attributes:true, attributeFilter:['class','style'] });
   window.addEventListener('resize', () => { cristal.classList.add('sin-transicion'); alActivo(); requestAnimationFrame(() => cristal.classList.remove('sin-transicion')); });
   requestAnimationFrame(alActivo);
+})();
+</script>
+
+<script>
+// v1304: marca con .pulso-vivo solo las tarjetas de cliente que están a la vista (los parpadeos de cuota vencida solo corren en ellas)
+(function(){
+  if(!('IntersectionObserver' in window)) { document.documentElement.classList.add('pulso-todos'); return; }
+  const io = new IntersectionObserver(es=>{ es.forEach(e=> e.target.classList.toggle('pulso-vivo', e.isIntersecting)); }, { rootMargin:'40px 0px' });
+  let pend = false;
+  function observar(){
+    pend = false;
+    io.disconnect();
+    document.querySelectorAll('#screen-clientes .client-row-cliente, #screen-busqueda .client-row-cliente').forEach(el=> io.observe(el));
+  }
+  function programar(){ if(!pend){ pend = true; requestAnimationFrame(observar); } }
+  ['screen-clientes','screen-busqueda'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) new MutationObserver(programar).observe(el, { childList:true, subtree:true });
+  });
+  programar();
 })();
 </script>
 
