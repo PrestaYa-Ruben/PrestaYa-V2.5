@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <script>
 /* v882: apertura suave tipo iOS — la app arranca transparente y se funde sobre la pantalla de arranque */
-(function(){ try{ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.documentElement.classList.add('arrancando'); setTimeout(function(){ document.documentElement.classList.remove('arrancando'); }, 2500); } }catch(e){} })();
+(function(){ try{ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.documentElement.classList.add('arrancando'); setTimeout(function(){ document.documentElement.classList.remove('arrancando'); }, 900); } }catch(e){} })();
 </script>
 <title>PrestaApp — Sistema de Préstamos</title>
 
@@ -12108,6 +12108,16 @@ html body #screen-busqueda#screen-busqueda .card.client-row.client-row-cliente.p
 /* v1305: retirado a pedido el parpadeo y el aro rojo de las cuotas vencidas en Clientes y Búsqueda */
 html body .crn-tile-roja, html body .crn-tile-roja .crn-warn, html body .client-alerta-mora svg, html body .client-alerta-mora .cam-titulo{ animation:none !important; }
 html body .crn-tile-roja::after{ display:none !important; animation:none !important; }
+/* v1305: sin desenfoque de pantalla completa detrás de ventanas y menús (muy pesado en iPhone; el oscurecimiento se conserva) */
+html body .confirm-modal-overlay, html body .action-sheet-overlay, html body .menu-lateral-overlay,
+html body #modal-resumen-credito-cliente, html body #modal-resumen-credito-cliente.abierto,
+html body #img-comp-cuota-overlay, html body #vista-previa-abono-overlay{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+/* v1306b (v1307): retirados a pedido el vidrio desenfocado de la barra inferior y las animaciones de entrada de pantallas y hojas */
+html body .bottom-nav .nav-cristal, html body .bottom-nav .nav-cristal *{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+html body .bottom-nav .nav-cristal{ background-color:#EEF2FB !important; }
+html body.modo-oscuro .bottom-nav .nav-cristal{ background-color:#232A3A !important; }
+html body .v700-entra, html body .v700-funde, html body .pantalla-transicion{ animation:none !important; }
+html body #screen-nuevo-prestamo.screen-anim, html body #screen-agregar-abono.screen-anim{ animation:none !important; }
 /* v1268 (se conserva): la página nunca se desborda en horizontal */
 /* v1274: la zona segura superior vuelve a aplicarse siempre (como antes de v1269) */
 :root{ --sat:env(safe-area-inset-top, 0px); }
@@ -18091,7 +18101,7 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
   window.addEventListener('load', ()=> window.scrollTo(0, 0));
 
   // v882: cuando todo está listo, se quita 'arrancando' en dos cuadros para que el fundido arranque limpio
-  (function(){ const ir = ()=> requestAnimationFrame(()=> requestAnimationFrame(()=> document.documentElement.classList.remove('arrancando'))); if(document.readyState === 'complete') ir(); else window.addEventListener('load', ir); })();
+  (function(){ const ir = ()=> requestAnimationFrame(()=> requestAnimationFrame(()=> document.documentElement.classList.remove('arrancando'))); if(document.readyState !== 'loading') ir(); else document.addEventListener('DOMContentLoaded', ir); })(); // v1305: ya no espera al evento load (fuentes/red lentas dejaban la app invisible hasta 2,5 s)
 
   // ==========================================================
   // NUEVO — Búsqueda por voz (ícono de micrófono) en todos los
@@ -23394,7 +23404,27 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
             esp.style.width = choque + 'px';
           }
         };
-        Promise.resolve().then(ajustarNombreRuta); // v705: antes de pintar (evita que el nombre "salte")
+        // v1305: se mide todo junto (primero lecturas de todas las tarjetas, luego escrituras) para no forzar un recálculo de diseño por cada tarjeta
+        const medirRuta = ()=>{
+          const nombreEl = info.querySelector('.name');
+          if(!nombreEl || !rutaEnInfo.isConnected || !rutaEnInfo.offsetWidth || nombreEl.querySelector('.nombre-espacio-ruta') || nombreEl.classList.contains('nombre-con-ruta-arriba')) return null;
+          const rr = rutaEnInfo.getBoundingClientRect(), rn = nombreEl.getBoundingClientRect();
+          return { nombreEl, choque: rn.right - rr.left + 8 };
+        };
+        (window.__colaRuta = window.__colaRuta || []).push({ medir: medirRuta, viejo: ajustarNombreRuta });
+        if(window.__colaRuta.length === 1) Promise.resolve().then(()=>{
+          const items = window.__colaRuta.splice(0);
+          const med = items.map(it => it.medir());
+          med.forEach((r, i)=>{
+            if(!r){ items[i].viejo(); return; }
+            if(r.choque > 0){
+              r.nombreEl.classList.add('nombre-con-ruta-arriba');
+              const esp = document.createElement('span'); esp.className = 'nombre-espacio-ruta'; esp.setAttribute('aria-hidden', 'true');
+              r.nombreEl.insertBefore(esp, r.nombreEl.firstChild);
+              esp.style.width = r.choque + 'px';
+            }
+          });
+        }); // v705: antes de pintar (evita que el nombre "salte")
       }
       else info.appendChild(filaRutaSaldo);
       filaRutaSaldo.appendChild(grupoChips);
