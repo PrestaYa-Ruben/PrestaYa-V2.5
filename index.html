@@ -43296,6 +43296,17 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
       t0 = performance.now(); JSON.stringify(pr); L.push('Guardar créditos (convertir): ' + ms(performance.now() - t0));
     }catch(e){ L.push('No se pudo leer el almacenamiento'); }
     L.push('Elementos en pantalla (DOM): ' + document.getElementsByTagName('*').length);
+    try{
+      const gr = []; document.querySelectorAll('.app').forEach(e => { const n = e.getElementsByTagName('*').length; if(n > 800) gr.push([e.id || '?', n]); });
+      gr.sort((a, b) => b[1] - a[1]).slice(0, 4).forEach(g => L.push('  ' + g[0] + ': ' + g[1]));
+      L.push('Tarjetas de clientes dibujadas: ' + document.querySelectorAll('#clientes-lista > .client-row').length);
+    }catch(e){}
+    try{
+      let libre = 0; const paso = 250000; const marca = '__diag_q';
+      try{ while(libre < 2000000){ localStorage.setItem(marca, 'x'.repeat(libre + paso)); libre += paso; } }catch(e){}
+      try{ localStorage.removeItem(marca); }catch(e){}
+      L.push('Espacio libre para guardar: ' + (libre >= 2000000 ? 'más de 2 MB' : (libre ? 'unos ' + kb(libre * 2) : 'CASI LLENO')));
+    }catch(e){}
     let t1 = performance.now(); for(let i = 0; i < 5; i++){ document.body.style.setProperty('--diag', String(i)); void document.body.offsetHeight; } L.push('Recalcular diseño x5: ' + ms(performance.now() - t1));
     const f = await frames();
     L.push('Fluidez en reposo: ' + f.fps.toFixed(0) + ' fps (peor cuadro ' + ms(f.peor) + ')');
@@ -43303,10 +43314,40 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
     L.push('Modo ahorro/oscuro: ' + (document.body.classList.contains('modo-oscuro') ? 'oscuro' : 'claro') + ' · texto: ' + (document.body.classList.contains('texto-grande') ? 'grande' : document.body.classList.contains('texto-pequeno') ? 'pequeño' : 'normal'));
     L.push('Instalada (pantalla de inicio): ' + ((navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) ? 'sí' : 'no'));
     L.push('Trabajador offline: ' + ((navigator.serviceWorker && navigator.serviceWorker.controller) ? 'activo' : 'no activo'));
-    L.push('Versión: ' + ((document.querySelector('meta[name="app-version"]') || {}).content || 'v1308'));
+    L.push('Versión: ' + ((document.querySelector('meta[name="app-version"]') || {}).content || 'v1309'));
     pintar(L.join('\n'));
   }
   it.addEventListener('click', correr);
+})();
+</script>
+
+<script>
+// v1309: al salir de Clientes (sin ir al detalle de un cliente) la lista vuelve a las primeras 24 tarjetas.
+// Antes se quedaban dibujadas todas las que se habían desplazado (con cientos de clientes pasaban de 80.000 elementos y dejaban la app pesada).
+(function(){
+  const pant = document.getElementById('screen-clientes'), lista = document.getElementById('clientes-lista');
+  if(!pant || !lista) return;
+  let t = null, visibleAntes = pant.style.display === 'block';
+  new MutationObserver(()=>{
+    const v = pant.style.display === 'block';
+    if(visibleAntes && !v){
+      clearTimeout(t);
+      t = setTimeout(()=>{
+        try{
+          const det = document.getElementById('screen-detalle-cliente');
+          const viendoDetalle = det && det.style.display === 'block';
+          const bus = document.getElementById('screen-busqueda');
+          const enBusqueda = bus && bus.style.display === 'block';
+          if(pant.style.display === 'block' || viendoDetalle || enBusqueda) return;
+          if(lista.querySelectorAll(':scope > .client-row').length > 30 && typeof renderizarClientes === 'function' && typeof clientesFiltrados === 'function'){
+            window.__clientesRestaurarN = 0;
+            renderizarClientes(clientesFiltrados());
+          }
+        }catch(e){}
+      }, 700);
+    }
+    visibleAntes = v;
+  }).observe(pant, { attributes:true, attributeFilter:['style'] });
 })();
 </script>
 
