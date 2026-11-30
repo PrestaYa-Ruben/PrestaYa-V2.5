@@ -15671,6 +15671,16 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
       </div>
     </div>
 
+    <div class="card settings-item" id="item-diagnostico" role="button" tabindex="0">
+      <div class="icon-container blue"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg></div>
+      <div class="info">
+        <div class="title">Diagnóstico de rendimiento</div>
+        <div class="subtitle">Mide qué tan rápido va la app en este teléfono</div>
+      </div>
+      <div class="trailing chevron">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+    </div>
     <div class="card settings-item" id="item-acerca-de" role="button" tabindex="0">
       <div class="icon-container blue"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg></div>
       <div class="info">
@@ -43246,6 +43256,57 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
     if(el) new MutationObserver(programar).observe(el, { childList:true, subtree:true });
   });
   programar();
+})();
+</script>
+
+<script>
+// v1308: Diagnóstico de rendimiento (Ajustes). Solo mide y muestra números; no cambia ni guarda nada.
+(function(){
+  const it = document.getElementById('item-diagnostico'); if(!it) return;
+  function kb(n){ return (n/1024).toFixed(0) + ' KB'; }
+  function ms(n){ return n.toFixed(0) + ' ms'; }
+  function frames(){ return new Promise(res=>{ let n = 0, t0 = performance.now(), peor = 0, ult = t0; function f(t){ n++; peor = Math.max(peor, t - ult); ult = t; if(t - t0 < 1500) requestAnimationFrame(f); else res({ fps: n / ((t - t0) / 1000), peor }); } requestAnimationFrame(f); }); }
+  function pintar(txt){
+    let ov = document.getElementById('diag-overlay');
+    if(!ov){
+      ov = document.createElement('div'); ov.id = 'diag-overlay';
+      ov.style.cssText = 'position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px;';
+      ov.innerHTML = '<div style="background:var(--surface);color:var(--text);border-radius:14px;padding:16px;max-width:420px;width:100%;max-height:85vh;overflow:auto;"><div style="font-weight:800;font-size:17px;margin-bottom:8px;">Diagnóstico de rendimiento</div><pre id="diag-txt" style="white-space:pre-wrap;font:12.5px/1.45 ui-monospace,Menlo,monospace;margin:0 0 12px;"></pre><button type="button" id="diag-cerrar" class="btn-outline-share" style="width:100%;">Cerrar</button></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('#diag-cerrar').addEventListener('click', ()=>{ ov.style.display = 'none'; });
+    }
+    ov.style.display = 'flex'; ov.querySelector('#diag-txt').textContent = txt;
+  }
+  async function correr(){
+    pintar('Midiendo… no toque la pantalla (unos 3 segundos)');
+    await new Promise(r=>setTimeout(r, 300));
+    const L = [];
+    try{
+      const filas = []; let total = 0;
+      for(let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); const v = localStorage.getItem(k) || ''; total += (k.length + v.length) * 2; filas.push([k, v.length * 2]); }
+      filas.sort((a, b) => b[1] - a[1]);
+      L.push('Datos guardados: ' + kb(total));
+      filas.slice(0, 4).forEach(f => L.push('  ' + f[0] + ': ' + kb(f[1])));
+      let cl = [], pr = [];
+      let t0 = performance.now(); try{ cl = JSON.parse(localStorage.getItem('prestapp_clientes') || '[]'); }catch(e){} const tC = performance.now() - t0;
+      t0 = performance.now(); try{ pr = JSON.parse(localStorage.getItem('prestapp_prestamos') || '[]'); }catch(e){} const tP = performance.now() - t0;
+      const pagos = pr.reduce((s, p) => s + ((p.pagos || []).length), 0);
+      L.push('Clientes: ' + cl.length + ' · Créditos: ' + pr.length + ' · Pagos: ' + pagos);
+      L.push('Leer clientes: ' + ms(tC) + ' · créditos: ' + ms(tP));
+      t0 = performance.now(); JSON.stringify(pr); L.push('Guardar créditos (convertir): ' + ms(performance.now() - t0));
+    }catch(e){ L.push('No se pudo leer el almacenamiento'); }
+    L.push('Elementos en pantalla (DOM): ' + document.getElementsByTagName('*').length);
+    let t1 = performance.now(); for(let i = 0; i < 5; i++){ document.body.style.setProperty('--diag', String(i)); void document.body.offsetHeight; } L.push('Recalcular diseño x5: ' + ms(performance.now() - t1));
+    const f = await frames();
+    L.push('Fluidez en reposo: ' + f.fps.toFixed(0) + ' fps (peor cuadro ' + ms(f.peor) + ')');
+    L.push('Animaciones activas: ' + document.getAnimations().length);
+    L.push('Modo ahorro/oscuro: ' + (document.body.classList.contains('modo-oscuro') ? 'oscuro' : 'claro') + ' · texto: ' + (document.body.classList.contains('texto-grande') ? 'grande' : document.body.classList.contains('texto-pequeno') ? 'pequeño' : 'normal'));
+    L.push('Instalada (pantalla de inicio): ' + ((navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) ? 'sí' : 'no'));
+    L.push('Trabajador offline: ' + ((navigator.serviceWorker && navigator.serviceWorker.controller) ? 'activo' : 'no activo'));
+    L.push('Versión: ' + ((document.querySelector('meta[name="app-version"]') || {}).content || 'v1308'));
+    pintar(L.join('\n'));
+  }
+  it.addEventListener('click', correr);
 })();
 </script>
 
