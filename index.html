@@ -9,7 +9,104 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <script>
 /* v882: apertura suave tipo iOS — la app arranca transparente y se funde sobre la pantalla de arranque */
-(function(){ try{ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.documentElement.classList.add('arrancando'); setTimeout(function(){ document.documentElement.classList.remove('arrancando'); }, 900); } }catch(e){} })();
+(function(){ try{ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.documentElement.classList.add('arrancando'); setTimeout(function(){ document.documentElement.classList.remove('arrancando'); }, 4000); } }catch(e){} })();
+</script>
+<script>
+/* v1311: almacenamiento ampliado para los créditos.
+   localStorage en iPhone se llena a ~5 MB; los créditos (prestapp_prestamos) pasan a IndexedDB, que admite cientos de MB.
+   El resto de la app no cambia: sigue pidiendo y guardando 'prestapp_prestamos' con localStorage.getItem/setItem y aquí se desvía esa única clave.
+   Los demás scripts se ejecutan DESPUÉS de cargar los datos (ver el cargador al final de la página). */
+(function(){
+  var K = 'prestapp_prestamos', FLAG = 'prestapp_prestamos_en_idb', DBN = 'prestaya_db', ST = 'kv';
+  var gi = Storage.prototype.getItem, si = Storage.prototype.setItem, ri = Storage.prototype.removeItem, ci = Storage.prototype.clear;
+  var LS = window.localStorage, cache = null, db = null, escribiendo = false, sucio = false, esperas = [], fallos = 0, avisado = false;
+  function leerLS(k){ try{ return gi.call(LS, k); }catch(e){ return null; } }
+  function marcar(){ try{ si.call(LS, FLAG, '1'); }catch(e){} }
+  function bloquear(msg){
+    window.__idbBloqueo = true;
+    function pintar(){
+      var d = document.createElement('div');
+      d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#fff;color:#18202F;font:16px -apple-system,sans-serif;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;';
+      d.textContent = msg; (document.body || document.documentElement).appendChild(d);
+      document.documentElement.classList.remove('arrancando');
+    }
+    if(document.body) pintar(); else document.addEventListener('DOMContentLoaded', pintar);
+  }
+  function vaciado(){ if(!escribiendo && !sucio){ var e = esperas; esperas = []; e.forEach(function(f){ f(); }); } }
+  window.__idbVaciar = function(){ return new Promise(function(res){ if(!window.__idbActivo || (!escribiendo && !sucio)) res(); else esperas.push(res); }); };
+  function escribir(){
+    if(!db) return;
+    if(escribiendo){ sucio = true; return; }
+    escribiendo = true; sucio = false;
+    var valor = cache, tx;
+    try{
+      tx = db.transaction(ST, 'readwrite');
+      if(valor === null) tx.objectStore(ST).delete(K); else tx.objectStore(ST).put(valor, K);
+    }catch(e){ fallar(valor); return; }
+    tx.oncomplete = function(){ escribiendo = false; fallos = 0; if(sucio){ escribir(); } else vaciado(); };
+    tx.onerror = tx.onabort = function(){ fallar(valor); };
+  }
+  function fallar(valor){
+    escribiendo = false; fallos++;
+    if(fallos <= 3){ setTimeout(function(){ sucio = false; escribir(); }, 400 * fallos); return; }
+    try{ si.call(LS, K, valor === null ? '' : valor); }catch(e){}
+    if(!avisado){ avisado = true; try{ alert('No se pudo guardar en el almacenamiento ampliado. Haga una copia de seguridad desde Ajustes y reinicie la app.'); }catch(e){} }
+    vaciado();
+  }
+  function activar(){
+    window.__idbActivo = true;
+    Storage.prototype.getItem = function(k){ return (this === LS && k === K) ? cache : gi.apply(this, arguments); };
+    Storage.prototype.setItem = function(k, v){ if(this === LS && k === K){ cache = String(v); escribir(); return; } return si.apply(this, arguments); };
+    Storage.prototype.removeItem = function(k){ if(this === LS && k === K){ cache = null; escribir(); return; } return ri.apply(this, arguments); };
+    Storage.prototype.clear = function(){ ci.apply(this, arguments); if(this === LS){ cache = null; escribir(); } };
+  }
+  window.__idbListo = new Promise(function(resolve){
+    var migrado = leerLS(FLAG) === '1';
+    if(!window.indexedDB){ if(migrado) bloquear('Este navegador no permite abrir los datos de PrestaYa. Ábrala desde Safari o la pantalla de inicio.'); resolve(false); return; }
+    var intentos = 0;
+    function abrir(){
+      var rq;
+      try{ rq = indexedDB.open(DBN, 1); }catch(e){ return error(); }
+      rq.onupgradeneeded = function(){ try{ rq.result.createObjectStore(ST); }catch(e){} };
+      rq.onerror = rq.onblocked = function(){ error(); };
+      rq.onsuccess = function(){ db = rq.result; db.onversionchange = function(){ try{ db.close(); }catch(e){} }; cargar(); };
+    }
+    function error(){
+      intentos++;
+      if(intentos < 4){ setTimeout(abrir, 300); return; }
+      if(migrado) bloquear('No se pudieron abrir los datos de PrestaYa. Sus datos siguen guardados. Cierre la app por completo y vuelva a abrirla.');
+      resolve(false);
+    }
+    function cargar(){
+      var g;
+      try{ g = db.transaction(ST, 'readonly').objectStore(ST).get(K); }catch(e){ return error(); }
+      g.onerror = function(){ error(); };
+      g.onsuccess = function(){
+        var enIdb = (g.result === undefined) ? null : g.result;
+        var enLS = leerLS(K);
+        if(migrado && enIdb !== null){ cache = enIdb; fin(); return; }      // ya migrado: manda IndexedDB
+        if(enLS !== null){                                                    // migración pendiente (o interrumpida): manda localStorage
+          var tx;
+          try{ tx = db.transaction(ST, 'readwrite'); tx.objectStore(ST).put(enLS, K); }catch(e){ return error(); }
+          tx.onerror = tx.onabort = function(){ cache = null; db = null; resolve(false); };   // no se pudo: se sigue como antes, sin tocar localStorage
+          tx.oncomplete = function(){
+            var v;
+            try{ v = db.transaction(ST, 'readonly').objectStore(ST).get(K); }catch(e){ cache = null; db = null; resolve(false); return; }
+            v.onerror = function(){ cache = null; db = null; resolve(false); };
+            v.onsuccess = function(){
+              if(v.result === enLS){ cache = enLS; try{ ri.call(LS, K); }catch(e){} fin(); }   // verificado igual: recién ahí se libera localStorage
+              else { cache = null; db = null; resolve(false); }
+            };
+          };
+          return;
+        }
+        cache = enIdb; fin();                                                 // instalación nueva o ya migrada sin copia en localStorage
+      };
+    }
+    function fin(){ marcar(); activar(); resolve(true); }
+    abrir();
+  });
+})();
 </script>
 <title>PrestaApp — Sistema de Préstamos</title>
 
@@ -18096,7 +18193,7 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
      Etapa 1: solo interacción visual (tabs, nav, fecha).
      Sin lógica de datos, cálculos ni persistencia todavía.
      ========================================================== -->
-<script>
+<script type="text/plain" data-diferido>
   // ---------- NUEVO: la app siempre arranca mostrando la parte de arriba ----------
   // CORREGIDO: al reabrir la app (sobre todo instalada como PWA), el
   // navegador a veces "recuerda" en qué parte de la pantalla de Inicio te
@@ -19851,7 +19948,7 @@ html body #screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-grid 
     try{
       clavesEncontradas.forEach(clave=> localStorage.setItem(clave, respaldo.datos[clave]));
       alert(mensajeExito);
-      location.reload();
+      (window.__idbVaciar ? window.__idbVaciar() : Promise.resolve()).then(()=> location.reload()); // v1311: espera a que los créditos queden escritos
     }catch(err){
       console.warn('No se pudo restaurar la copia de seguridad:', err);
       alert('No se pudo restaurar la copia de seguridad. Intenta de nuevo.');
@@ -43186,7 +43283,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
 </script>
 
 
-<script>
+<script type="text/plain" data-diferido>
 /* v566: pastilla de cristal deslizante para la barra inferior (solo visual) */
 (function(){
   const nav = document.querySelector('.bottom-nav');
@@ -43284,7 +43381,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
 })();
 </script>
 
-<script>
+<script type="text/plain" data-diferido>
 // v1304: marca con .pulso-vivo solo las tarjetas de cliente que están a la vista (los parpadeos de cuota vencida solo corren en ellas)
 (function(){
   if(!('IntersectionObserver' in window)) { document.documentElement.classList.add('pulso-todos'); return; }
@@ -43304,7 +43401,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
 })();
 </script>
 
-<script>
+<script type="text/plain" data-diferido>
 // v1308: Diagnóstico de rendimiento (Ajustes). Solo mide y muestra números; no cambia ni guarda nada.
 (function(){
   const it = document.getElementById('item-diagnostico'); if(!it) return;
@@ -43332,6 +43429,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
       filas.sort((a, b) => b[1] - a[1]);
       L.push('Datos guardados: ' + kb(total));
       filas.slice(0, 4).forEach(f => L.push('  ' + f[0] + ': ' + kb(f[1])));
+      if(window.__idbActivo){ const vl = localStorage.getItem('prestapp_prestamos') || ''; L.push('Créditos en almacenamiento ampliado: ' + kb(vl.length * 2)); }
       let cl = [], pr = [];
       let t0 = performance.now(); try{ cl = JSON.parse(localStorage.getItem('prestapp_clientes') || '[]'); }catch(e){} const tC = performance.now() - t0;
       t0 = performance.now(); try{ pr = JSON.parse(localStorage.getItem('prestapp_prestamos') || '[]'); }catch(e){} const tP = performance.now() - t0;
@@ -43359,14 +43457,14 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
     L.push('Modo ahorro/oscuro: ' + (document.body.classList.contains('modo-oscuro') ? 'oscuro' : 'claro') + ' · texto: ' + (document.body.classList.contains('texto-grande') ? 'grande' : document.body.classList.contains('texto-pequeno') ? 'pequeño' : 'normal'));
     L.push('Instalada (pantalla de inicio): ' + ((navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) ? 'sí' : 'no'));
     L.push('Trabajador offline: ' + ((navigator.serviceWorker && navigator.serviceWorker.controller) ? 'activo' : 'no activo'));
-    L.push('Versión: ' + ((document.querySelector('meta[name="app-version"]') || {}).content || 'v1310'));
+    L.push('Versión: ' + ((document.querySelector('meta[name="app-version"]') || {}).content || 'v1311'));
     pintar(L.join('\n'));
   }
   it.addEventListener('click', correr);
 })();
 </script>
 
-<script>
+<script type="text/plain" data-diferido>
 // v1309: al salir de Clientes (sin ir al detalle de un cliente) la lista vuelve a las primeras 24 tarjetas.
 // Antes se quedaban dibujadas todas las que se habían desplazado (con cientos de clientes pasaban de 80.000 elementos y dejaban la app pesada).
 (function(){
@@ -43396,7 +43494,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
 })();
 </script>
 
-<script>
+<script type="text/plain" data-diferido>
 // v695: efecto de goma en las 4 mini tarjetas de Inicio (no cambia lo que hace cada tarjeta al tocarla)
 (function(){
   const cont = document.getElementById('dashboard-tarjetas-inicio');
@@ -43410,7 +43508,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
 })();
 </script>
 
-<script>
+<script type="text/plain" data-diferido>
 // v700: cada vez que una pantalla pasa de oculta a visible, su contenido entra con una transición suave.
 // Se anima a los hijos de la pantalla (no a la pantalla) para no mover los botones flotantes fijos.
 (function(){
@@ -43445,7 +43543,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
 </script>
 
 
-<script>
+<script type="text/plain" data-diferido>
 // v711: tocar el avatar en el detalle del cliente abre el selector para cambiarlo
 (function(){
   const av = document.getElementById('detalle-avatar');
@@ -43516,7 +43614,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
     </div>
   </div>
 </div>
-<script>
+<script type="text/plain" data-diferido>
   // ==========================================================
   // v714: "Descargar copia" (menú lateral) — tabla de préstamos activos
   // con datos reales, en Excel (.xlsx) o PDF, con fecha y hora de
@@ -43894,7 +43992,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
 </script>
 
 
-<script>
+<script type="text/plain" data-diferido>
   // ==========================================================
   // v743: Acciones Rápidas → "Préstamo": se elige el cliente y se abre exactamente
   // el mismo formulario "Nuevo crédito" de su ficha (con todos sus bloqueos y
@@ -43951,7 +44049,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
   })();
 </script>
 
-<script>
+<script type="text/plain" data-diferido>
   // ==========================================================
   // v745: memoria de posición en Inicio. Al salir de Inicio (Acciones Rápidas,
   // Préstamo, Finanzas, etc.) y volver, la pantalla regresa al mismo punto
@@ -43978,9 +44076,24 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
     }).observe(inicio, { attributes:true, attributeFilter:['style','class'] });
   })();
 </script>
-<script>
+<script type="text/plain" data-diferido>
 // v898: si algo corre la página horizontalmente (rebote, animación), se devuelve a 0
 (function(){ let t; window.addEventListener('scroll', function(){ if(window.scrollX !== 0){ clearTimeout(t); t = setTimeout(function(){ window.scrollTo(0, window.scrollY); }, 30); } }, { passive:true }); })();
+</script>
+<script>
+// v1311: ejecuta, en orden, los scripts de la app una vez cargados los datos (créditos) del almacenamiento ampliado
+(function(){
+  function arrancar(){
+    var lista = document.querySelectorAll('script[data-diferido]');
+    for(var i = 0; i < lista.length; i++){
+      var o = lista[i], n = document.createElement('script');
+      n.textContent = o.textContent;
+      o.parentNode.replaceChild(n, o);
+    }
+    if(document.readyState === 'complete'){ try{ window.dispatchEvent(new Event('load')); }catch(e){} }
+  }
+  (window.__idbListo || Promise.resolve()).then(function(){ if(!window.__idbBloqueo) arrancar(); }, function(){ arrancar(); });
+})();
 </script>
 </body>
 </html>
