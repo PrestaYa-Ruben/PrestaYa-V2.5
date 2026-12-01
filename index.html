@@ -18240,10 +18240,50 @@ btnEliminarCliente.addEventListener("click", () => {
   });
 });
 
+const CLAVES_CUOTA_PLAN = "numero,capital,interes,total,fechaISO,fechaTexto";
+
+function compactarCuotaPlan(c) {
+  if (!c || typeof c !== "object" || Array.isArray(c)) return c;
+  if (Object.keys(c).join() !== CLAVES_CUOTA_PLAN) return c;
+  if (typeof c.numero !== "number" || typeof c.capital !== "number" || typeof c.interes !== "number" || typeof c.total !== "number" || typeof c.fechaISO !== "string") return c;
+  if (!isFinite(c.capital) || !isFinite(c.interes) || !isFinite(c.total) || !isFinite(c.numero)) return c;
+  if (typeof c.fechaTexto !== "string") return c;
+  if (c.fechaTexto !== formatearFechaCorta(c.fechaISO) || c.fechaTexto === "--") return [ c.numero, c.capital, c.interes, c.total, c.fechaISO, c.fechaTexto ];
+  return [ c.numero, c.capital, c.interes, c.total, c.fechaISO ];
+}
+
+function expandirCuotaPlan(a) {
+  if (!Array.isArray(a) || a.length !== 5 && a.length !== 6) return a;
+  return {
+    numero: a[0],
+    capital: a[1],
+    interes: a[2],
+    total: a[3],
+    fechaISO: a[4],
+    fechaTexto: a.length === 6 ? a[5] : formatearFechaCorta(a[4])
+  };
+}
+
+function prestamosParaGuardar(lista) {
+  return lista.map(p => p && Array.isArray(p.plan) ? Object.assign({}, p, {
+    plan: p.plan.map(compactarCuotaPlan)
+  }) : p);
+}
+
+function prestamosAlCargar(lista) {
+  if (!Array.isArray(lista)) return lista;
+  lista.forEach(p => {
+    if (p && Array.isArray(p.plan)) {
+      for (let i = 0; i < p.plan.length; i++) if (Array.isArray(p.plan[i])) p.plan[i] = expandirCuotaPlan(p.plan[i]);
+    }
+  });
+  return lista;
+}
+
 function cargarPrestamos() {
   try {
     const guardado = localStorage.getItem(PRESTAMOS_KEY);
-    return guardado ? JSON.parse(guardado) : [];
+    return guardado ? prestamosAlCargar(JSON.parse(guardado)) : [];
   } catch (err) {
     console.warn("Almacenamiento local no disponible para préstamos; se usará memoria temporal.", err);
     return prestamosEnMemoria;
@@ -18257,7 +18297,7 @@ function guardarPrestamos(lista) {
     console.warn("No se pudo sincronizar los préstamos a solo intereses.", err);
   }
   try {
-    localStorage.setItem(PRESTAMOS_KEY, JSON.stringify(lista));
+    localStorage.setItem(PRESTAMOS_KEY, JSON.stringify(prestamosParaGuardar(lista)));
   } catch (err) {
     console.warn("No se pudo guardar préstamos en localStorage; se usará memoria temporal.", err);
     prestamosEnMemoria = lista;
@@ -34806,12 +34846,23 @@ if ("serviceWorker" in navigator) {
       const tC = performance.now() - t0;
       t0 = performance.now();
       try {
-        pr = JSON.parse(localStorage.getItem("prestapp_prestamos") || "[]");
+        pr = prestamosAlCargar(JSON.parse(localStorage.getItem("prestapp_prestamos") || "[]"));
       } catch (e) {}
       const tP = performance.now() - t0;
       const pagos = pr.reduce((s, p) => s + (p.pagos || []).length, 0);
       L.push("Clientes: " + cl.length + " · Créditos: " + pr.length + " · Pagos: " + pagos);
       L.push("Leer clientes: " + ms(tC) + " · créditos: " + ms(tP));
+      try {
+        let bPlan = 0, bPagos = 0, nCuotas = 0, mayor = 0;
+        pr.forEach(p => {
+          const lp = JSON.stringify(p.plan || []).length, lg = JSON.stringify(p.pagos || []).length, lt = JSON.stringify(p).length;
+          bPlan += lp;
+          bPagos += lg;
+          nCuotas += (p.plan || []).length;
+          if (lt > mayor) mayor = lt;
+        });
+        L.push("Créditos → plan: " + kb(bPlan) + " (" + nCuotas + " cuotas) · pagos: " + kb(bPagos) + " · mayor: " + kb(mayor));
+      } catch (e) {}
       t0 = performance.now();
       JSON.stringify(pr);
       L.push("Guardar créditos (convertir): " + ms(performance.now() - t0));
@@ -34855,7 +34906,7 @@ if ("serviceWorker" in navigator) {
     L.push("Modo ahorro/oscuro: " + (document.body.classList.contains("modo-oscuro") ? "oscuro" : "claro") + " · texto: " + (document.body.classList.contains("texto-grande") ? "grande" : document.body.classList.contains("texto-pequeno") ? "pequeño" : "normal"));
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1316"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1317"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
