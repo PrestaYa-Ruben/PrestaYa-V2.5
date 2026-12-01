@@ -18953,6 +18953,10 @@ function tieneAlgunPagoAtadoSoloInteres(prestamo, numero) {
   return pagosDe(prestamo).some(p => p.cuota === numero);
 }
 
+const SI_FECHA_MINIMA = "2015-01-01";
+
+const SI_MAX_CUOTAS = 4e3;
+
 function sincronizarPrestamoSoloInteres(prestamo) {
   if (!esPrestamoSoloInteres(prestamo) || prestamo.estado === "finalizado") return false;
   const antes = JSON.stringify([ prestamo.plan, prestamo.cuotas, prestamo.totalAPagar, prestamo.cuotaMostrada ]);
@@ -18967,9 +18971,10 @@ function sincronizarPrestamoSoloInteres(prestamo) {
     c.total = interes;
   });
   const capital = capitalPendienteSoloInteres(prestamo);
-  if (capital > SI_TOLERANCIA) {
+  const fechaAbsurda = !!(prestamo.fecha && String(prestamo.fecha) < SI_FECHA_MINIMA) || !!(prestamo.fechaPrimeraCuota && String(prestamo.fechaPrimeraCuota) < SI_FECHA_MINIMA);
+  if (capital > SI_TOLERANCIA && !fechaAbsurda) {
     let guardia = 0;
-    while (guardia++ < 3e3) {
+    while (guardia++ < 3e3 && plan.length < SI_MAX_CUOTAS) {
       const ultima = plan[plan.length - 1];
       if (!(estaCuotaPagada(prestamo, ultima.numero) || diasDeAtraso(ultima) > 0)) break;
       const n = ultima.numero + 1;
@@ -19434,6 +19439,11 @@ function validarDatosPrestamo(datos) {
   }
   if (!datos.fecha) {
     alert("Selecciona la fecha del crédito.");
+    inputFechaCredito.focus();
+    return false;
+  }
+  if (String(datos.fecha) < SI_FECHA_MINIMA || String(datos.fecha) > claveFechaConOffset(366)) {
+    alert("La fecha del crédito (" + datos.fecha + ") parece incorrecta. Revisa el año y vuelve a elegirla.");
     inputFechaCredito.focus();
     return false;
   }
@@ -34917,6 +34927,11 @@ if ("serviceWorker" in navigator) {
           if (lt > mayor) mayor = lt;
         });
         L.push("Créditos → plan: " + kb(bPlan) + " (" + nCuotas + " cuotas) · pagos: " + kb(bPagos) + " · mayor: " + kb(mayor));
+        const gordo = pr.slice().sort((a, b) => (b.plan || []).length - (a.plan || []).length)[0];
+        if (gordo && (gordo.plan || []).length > 200) {
+          const cli = (clientesGuardados || []).find(c => c.id === gordo.clienteId);
+          L.push("Crédito con más cuotas: " + (cli ? cli.nombre : "cliente " + gordo.clienteId) + " · " + gordo.codigo + " · inicio " + gordo.fecha + " · " + gordo.frecuencia + (gordo.soloInteres ? " · solo interés" : "") + " · " + gordo.plan.length + " cuotas");
+        }
       } catch (e) {}
       t0 = performance.now();
       JSON.stringify(pr);
@@ -34961,7 +34976,7 @@ if ("serviceWorker" in navigator) {
     L.push("Modo ahorro/oscuro: " + (document.body.classList.contains("modo-oscuro") ? "oscuro" : "claro") + " · texto: " + (document.body.classList.contains("texto-grande") ? "grande" : document.body.classList.contains("texto-pequeno") ? "pequeño" : "normal"));
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1318"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1319"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
