@@ -74,6 +74,30 @@ window.__deb = function(fn, ms){ var t = null; return function(){ var a = argume
       if (!window.__idbActivo || !escribiendo && !sucio) res(); else esperas.push(res);
     });
   };
+  try {
+    if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(function(e) {
+      window.__diagCuota = "Almacenamiento del teléfono: usado " + Math.round(e.usage / 1048576) + " MB de " + Math.round(e.quota / 1048576) + " MB";
+    });
+  } catch (e) {}
+  window.__idbVerificar = function() {
+    return new Promise(function(res) {
+      if (!window.__idbActivo || !db) {
+        res(true);
+        return;
+      }
+      try {
+        var g = db.transaction(ST, "readonly").objectStore(ST).get(K);
+        g.onsuccess = function() {
+          res((g.result === undefined ? null : g.result) === cache);
+        };
+        g.onerror = function() {
+          res(false);
+        };
+      } catch (e) {
+        res(false);
+      }
+    });
+  };
   function escribir() {
     if (!db) return;
     if (escribiendo) {
@@ -15025,6 +15049,19 @@ async function guardarArchivoRespaldoLocal(nombre, contenidoTexto) {
   });
 }
 
+async function podarRespaldosLocales(maximo) {
+  if (usaPuenteNativoRespaldos()) return;
+  const lista = (await listarArchivosRespaldoLocal()).slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  const sobran = lista.slice(maximo);
+  if (!sobran.length) return;
+  const db = await abrirRespaldosDB();
+  await new Promise(resolve => {
+    const tx = db.transaction(RESPALDOS_STORE, "readwrite");
+    sobran.forEach(a => tx.objectStore(RESPALDOS_STORE).delete(a.nombre));
+    tx.oncomplete = tx.onerror = tx.onabort = () => resolve();
+  });
+}
+
 async function listarArchivosRespaldoLocal() {
   if (usaPuenteNativoRespaldos()) {
     return window.PrestaYaFilesystemBridge.listar();
@@ -15066,14 +15103,28 @@ async function nombreArchivoRespaldoLocalUnico(prefijo) {
 async function aplicarRespaldoYRecargar(respaldo, clavesEncontradas, mensajeExito) {
   try {
     const nombreSnapshot = await nombreArchivoRespaldoLocalUnico("PrestaYa_Backup_previo-a-restaurar_");
-    await guardarArchivoRespaldoLocal(nombreSnapshot, JSON.stringify(construirRespaldoObjeto(), null, 2));
+    await guardarArchivoRespaldoLocal(nombreSnapshot, JSON.stringify(construirRespaldoObjeto()));
+    await podarRespaldosLocales(3);
   } catch (err) {
     console.warn("No se pudo guardar la copia previa a la restauración.", err);
   }
   try {
     clavesEncontradas.forEach(clave => localStorage.setItem(clave, respaldo.datos[clave]));
+    if (window.__idbVaciar) await window.__idbVaciar();
+    let guardadoOk = window.__idbVerificar ? await window.__idbVerificar() : true;
+    if (guardadoOk) guardadoOk = clavesEncontradas.every(clave => {
+      try {
+        return localStorage.getItem(clave) === respaldo.datos[clave];
+      } catch (e) {
+        return false;
+      }
+    });
+    if (!guardadoOk) {
+      alert("La copia se leyó, pero NO quedó guardada de forma permanente en este teléfono. No cierres la app todavía: libera espacio en el teléfono y vuelve a intentarlo. Tus datos anteriores no se han borrado.");
+      return;
+    }
     alert(mensajeExito);
-    (window.__idbVaciar ? window.__idbVaciar() : Promise.resolve()).then(() => location.reload());
+    location.reload();
   } catch (err) {
     console.warn("No se pudo restaurar la copia de seguridad:", err);
     alert("No se pudo restaurar la copia de seguridad. Intenta de nuevo.");
@@ -15124,6 +15175,9 @@ btnExportarRespaldo.addEventListener("click", async () => {
       }
     }
     await guardarArchivoRespaldoLocal(nombreArchivo, contenidoTexto);
+    try {
+      await podarRespaldosLocales(3);
+    } catch (e) {}
     let compartidoOk = guardadoConSelectorCarpeta;
     const archivo = new File([ blob ], nombreArchivo, {
       type: "application/json"
@@ -34852,6 +34906,7 @@ if ("serviceWorker" in navigator) {
       const pagos = pr.reduce((s, p) => s + (p.pagos || []).length, 0);
       L.push("Clientes: " + cl.length + " · Créditos: " + pr.length + " · Pagos: " + pagos);
       L.push("Leer clientes: " + ms(tC) + " · créditos: " + ms(tP));
+      if (window.__diagCuota) L.push(window.__diagCuota);
       try {
         let bPlan = 0, bPagos = 0, nCuotas = 0, mayor = 0;
         pr.forEach(p => {
@@ -34906,7 +34961,7 @@ if ("serviceWorker" in navigator) {
     L.push("Modo ahorro/oscuro: " + (document.body.classList.contains("modo-oscuro") ? "oscuro" : "claro") + " · texto: " + (document.body.classList.contains("texto-grande") ? "grande" : document.body.classList.contains("texto-pequeno") ? "pequeño" : "normal"));
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1317"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1318"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
