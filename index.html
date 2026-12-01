@@ -11,6 +11,12 @@
 /* v882: apertura suave tipo iOS — la app arranca transparente y se funde sobre la pantalla de arranque */
 (function(){ try{ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){ document.documentElement.classList.add('arrancando'); setTimeout(function(){ document.documentElement.classList.remove('arrancando'); }, 4000); } }catch(e){} })();
 </script>
+<style>
+/* v1312: pantalla de arranque propia (misma imagen que la de iOS) para que no quede en blanco mientras carga la app */
+html{ background:#F7F8FC; }
+html::before{ content:''; position:fixed; left:50%; top:50%; width:30vw; max-width:150px; min-width:96px; aspect-ratio:1; transform:translate(-50%,-50%); background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2221%22 fill=%22%231E2A5C%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2230.5%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%223.4%22/%3E%3Ctext x=%2250%22 y=%2265%22 text-anchor=%22middle%22 font-family=%22Helvetica%2CArial%2Csans-serif%22 font-weight=%22800%22 font-size=%2246%22 fill=%22%23fff%22%3EP%3C/text%3E%3C/svg%3E") center/contain no-repeat; z-index:2147483000; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .25s ease, visibility 0s linear .25s; }
+html.arrancando::before{ opacity:1; visibility:visible; transition:none; }
+</style>
 <script>
 /* v1311: almacenamiento ampliado para los créditos.
    localStorage en iPhone se llena a ~5 MB; los créditos (prestapp_prestamos) pasan a IndexedDB, que admite cientos de MB.
@@ -43457,7 +43463,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
     L.push('Modo ahorro/oscuro: ' + (document.body.classList.contains('modo-oscuro') ? 'oscuro' : 'claro') + ' · texto: ' + (document.body.classList.contains('texto-grande') ? 'grande' : document.body.classList.contains('texto-pequeno') ? 'pequeño' : 'normal'));
     L.push('Instalada (pantalla de inicio): ' + ((navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) ? 'sí' : 'no'));
     L.push('Trabajador offline: ' + ((navigator.serviceWorker && navigator.serviceWorker.controller) ? 'activo' : 'no activo'));
-    L.push('Versión: ' + ((document.querySelector('meta[name="app-version"]') || {}).content || 'v1311'));
+    L.push('Versión: ' + ((document.querySelector('meta[name="app-version"]') || {}).content || 'v1312'));
     pintar(L.join('\n'));
   }
   it.addEventListener('click', correr);
