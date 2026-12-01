@@ -157,6 +157,7 @@ window.__deb = function(fn, ms){ var t = null; return function(){ var a = argume
         escribir();
         return;
       }
+      if (this === LS) pedirEspejo();
       return si.apply(this, arguments);
     };
     Storage.prototype.removeItem = function(k) {
@@ -165,6 +166,7 @@ window.__deb = function(fn, ms){ var t = null; return function(){ var a = argume
         escribir();
         return;
       }
+      if (this === LS) pedirEspejo();
       return ri.apply(this, arguments);
     };
     Storage.prototype.clear = function() {
@@ -175,6 +177,48 @@ window.__deb = function(fn, ms){ var t = null; return function(){ var a = argume
       }
     };
   }
+  var ESP = "espejo", ESP_CLAVES = ["prestapp_clientes","prestapp_rutas","prestapp_rutas_colores","prestaya_pagan_aplazadas_v1","prestaya_pagan_cobradas_v1","prestapp_movimientos_caja","prestapp_recordatorios","prestapp_presupuestos_ruta","prestapp_cortes_caja","prestapp_nombre_negocio"], espT = null;
+  function espejar() {
+    espT = null;
+    if (!db) return;
+    var d = {}, n = 0;
+    ESP_CLAVES.forEach(function(k) {
+      var v = leerLS(k);
+      if (v !== null) { d[k] = v; n++; }
+    });
+    try {
+      db.transaction(ST, "readwrite").objectStore(ST).put({ t: Date.now(), d: d }, ESP);
+    } catch (e) {}
+  }
+  function pedirEspejo() {
+    if (espT === null) espT = setTimeout(espejar, 2500);
+  }
+  function restaurarEspejo(listo) {
+    var g;
+    try {
+      g = db.transaction(ST, "readonly").objectStore(ST).get(ESP);
+    } catch (e) { listo(); return; }
+    g.onerror = function() { listo(); };
+    g.onsuccess = function() {
+      var r = g.result, rest = [];
+      try {
+        if (r && r.d) ESP_CLAVES.forEach(function(k) {
+          if (r.d[k] !== undefined && leerLS(k) === null) {
+            si.call(LS, k, r.d[k]);
+            rest.push(k.replace("prestapp_", ""));
+          }
+        });
+      } catch (e) {}
+      var lc = leerLS("prestapp_clientes");
+      window.__espejoInfo = "Copia interna: " + (r ? new Date(r.t).toLocaleString() : "ninguna") + " · Recuperado al abrir: " + (rest.length ? rest.join(", ") : "nada");
+      window.__espejoRestauradas = rest;
+      listo();
+    };
+  }
+  document.addEventListener("visibilitychange", function() {
+    if (document.visibilityState === "hidden" && window.__idbActivo) { clearTimeout(espT); espejar(); }
+  });
+  window.addEventListener("pagehide", function() { if (window.__idbActivo) { clearTimeout(espT); espejar(); } });
   window.__idbListo = new Promise(function(resolve) {
     var migrado = leerLS(FLAG) === "1";
     if (!window.indexedDB) {
@@ -286,7 +330,10 @@ window.__deb = function(fn, ms){ var t = null; return function(){ var a = argume
     function fin() {
       marcar();
       activar();
-      resolve(true);
+      restaurarEspejo(function() {
+        pedirEspejo();
+        resolve(true);
+      });
     }
     abrir();
   });
@@ -34976,7 +35023,8 @@ if ("serviceWorker" in navigator) {
     L.push("Modo ahorro/oscuro: " + (document.body.classList.contains("modo-oscuro") ? "oscuro" : "claro") + " · texto: " + (document.body.classList.contains("texto-grande") ? "grande" : document.body.classList.contains("texto-pequeno") ? "pequeño" : "normal"));
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1319"));
+    L.push(window.__espejoInfo || "Copia interna: no disponible");
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1320"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
