@@ -32,6 +32,7 @@ html::before{ content:''; position:fixed; left:50%; top:50%; width:30vw; max-wid
 html.arrancando::before{ opacity:1; visibility:visible; transition:none; }
 </style>
 <script>
+window.__deb = function(fn, ms){ var t = null; return function(){ var a = arguments, th = this; clearTimeout(t); t = setTimeout(function(){ t = null; fn.apply(th, a); }, ms || 160); }; };
 (function() {
   var K = "prestapp_prestamos", FLAG = "prestapp_prestamos_en_idb", DBN = "prestaya_db", ST = "kv";
   var gi = Storage.prototype.getItem, si = Storage.prototype.setItem, ri = Storage.prototype.removeItem, ci = Storage.prototype.clear;
@@ -17507,7 +17508,7 @@ function renderizarResultadosBusqueda() {
     resultadosBusqueda.appendChild(vacio);
     return;
   }
-  resultados.forEach(cliente => resultadosBusqueda.appendChild(crearTarjetaCliente(cliente)));
+  dibujarPorLotes(resultadosBusqueda, resultados, crearTarjetaCliente, 12);
 }
 
 let busquedaOrigen = screenInicio;
@@ -17541,7 +17542,7 @@ document.getElementById("btn-cerrar-busqueda").addEventListener("click", () => {
   window.scrollTo(0, 0);
 });
 
-inputBusquedaGlobal.addEventListener("input", renderizarResultadosBusqueda);
+inputBusquedaGlobal.addEventListener("input", __deb(renderizarResultadosBusqueda, 200));
 
 const PRESTAMOS_KEY = "prestapp_prestamos";
 
@@ -17644,7 +17645,7 @@ let clientesGuardados = cargarClientes();
 renderizarClientes(clientesGuardados);
 
 if (buscadorClientes) {
-  buscadorClientes.addEventListener("input", () => {
+  buscadorClientes.addEventListener("input", __deb(() => {
     const lista = clientesFiltrados();
     const filas = Array.from(listaClientes.querySelectorAll(":scope > .client-row[data-id]"));
     const dibujados = new Set(filas.map(f => String(f.dataset.id)));
@@ -17681,7 +17682,7 @@ if (buscadorClientes) {
       return;
     }
     renderizarClientes(lista);
-  });
+  }, 160));
 }
 
 function cerrarNuevoCliente() {
@@ -29176,7 +29177,7 @@ document.getElementById("btn-nuevo-recordatorio-manual").addEventListener("click
   selectorClienteRecordatorioOverlay.style.display = "flex";
 });
 
-selectorClienteRecordatorioBuscador.addEventListener("input", renderizarSelectorClienteRecordatorio);
+selectorClienteRecordatorioBuscador.addEventListener("input", __deb(renderizarSelectorClienteRecordatorio, 160));
 
 document.getElementById("btn-cerrar-selector-cliente-recordatorio").addEventListener("click", () => {
   selectorClienteRecordatorioOverlay.style.display = "none";
@@ -29349,10 +29350,10 @@ const cobrosDiasStrip = document.getElementById("cobros-dias-strip");
 
 const cobrosFechaTitulo = document.getElementById("cobros-fecha-titulo");
 
-document.getElementById("cobros-buscador").addEventListener("input", function() {
+document.getElementById("cobros-buscador").addEventListener("input", __deb(function() {
   textoBusquedaCobros = this.value;
   renderizarCobrosLista();
-});
+}, 160));
 
 function claveFechaConOffset(offsetDias) {
   const d = new Date;
@@ -30653,7 +30654,7 @@ function dibujarPorLotes(contenedor, items, crear, tam) {
 }
 
 if (buscadorPrestamos) {
-  buscadorPrestamos.addEventListener("input", renderizarListaPrestamos);
+  buscadorPrestamos.addEventListener("input", __deb(renderizarListaPrestamos, 180));
 }
 
 podarListaAlSalir("screen-prestamos", listaTodosPrestamos, () => renderizarListaPrestamos());
@@ -32099,7 +32100,7 @@ function renderizarMovimientosNegocio() {
     listaMovimientosNegocio.appendChild(vacio);
     return;
   }
-  lista.forEach(mov => listaMovimientosNegocio.appendChild(crearTarjetaMovimientoNegocio(mov)));
+  dibujarPorLotes(listaMovimientosNegocio, lista, crearTarjetaMovimientoNegocio, 20);
 }
 
 const screenMovimientosNegocio = document.getElementById("screen-movimientos-negocio");
@@ -32136,7 +32137,7 @@ document.getElementById("tabs-movimientos-negocio-tipo").querySelectorAll(".tab-
   });
 });
 
-buscadorMovimientosNegocio.addEventListener("input", renderizarMovimientosNegocio);
+buscadorMovimientosNegocio.addEventListener("input", __deb(renderizarMovimientosNegocio, 180));
 
 const CORTES_CAJA_KEY = "prestapp_cortes_caja";
 
@@ -32641,7 +32642,7 @@ function renderizarBaseDatos(lista) {
   lista.slice().reverse().forEach(entrada => listaBaseDatosEl.appendChild(crearFilaBaseDatos(entrada)));
 }
 
-buscadorBaseDatos.addEventListener("input", () => renderizarBaseDatos(baseDatosFiltrada()));
+buscadorBaseDatos.addEventListener("input", __deb(() => renderizarBaseDatos(baseDatosFiltrada()), 180));
 
 const formBaseDatos = document.getElementById("form-base-datos");
 
@@ -34823,7 +34824,7 @@ if ("serviceWorker" in navigator) {
     L.push("Modo ahorro/oscuro: " + (document.body.classList.contains("modo-oscuro") ? "oscuro" : "claro") + " · texto: " + (document.body.classList.contains("texto-grande") ? "grande" : document.body.classList.contains("texto-pequeno") ? "pequeño" : "normal"));
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1313"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1314"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
@@ -35595,7 +35596,7 @@ if ("serviceWorker" in navigator) {
     pintar();
     ov.style.display = "flex";
   });
-  buscador.addEventListener("input", pintar);
+  buscador.addEventListener("input", __deb(pintar, 160));
   document.getElementById("btn-cerrar-selector-cliente-prestamo").addEventListener("click", () => {
     ov.style.display = "none";
   });
