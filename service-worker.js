@@ -9,7 +9,7 @@
 // (ej. 'prestaya-v2', 'prestaya-v3'...). Eso obliga a los teléfonos
 // que ya instalaron la app a bajar los archivos nuevos en vez de
 // seguir usando la copia vieja guardada en caché.
-const CACHE_NAME = 'prestaya-v1314';
+const CACHE_NAME = 'prestaya-v1315';
 const CACHE_FUENTES = 'prestaya-fuentes'; // v833: tipografias de Google, se guardan para verse igual sin internet
 
 const ARCHIVOS_APP_SHELL = [
@@ -27,7 +27,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       // v833: cada archivo se guarda por separado; si uno falla, los demas igual quedan disponibles sin internet
-      .then((cache) => Promise.all(ARCHIVOS_APP_SHELL.map((f) => cache.add(f).catch(() => {}))))
+      .then((cache) => Promise.all(ARCHIVOS_APP_SHELL.map((f) => cache.add(new Request(f, { cache: 'reload' })).catch(() => {}))))
   );
 });
 
@@ -83,25 +83,17 @@ self.addEventListener('fetch', (event) => {
   // responde en 4 segundos (senal debil) o no hay internet, abre al instante la copia guardada.
   const esPagina = event.request.mode === 'navigate' || (url.origin === self.location.origin && /(^|\/)(index\.html)?$/.test(url.pathname));
   if (esPagina) {
+    // v1315: la página abre AL INSTANTE desde la copia guardada (sin esperar a la red) y se actualiza en segundo plano.
+    let terminar; event.waitUntil(new Promise((r) => { terminar = r; }));
     event.respondWith((async () => {
-      // v841: sin conexion declarada por el telefono no se espera a la red: abre al instante la copia guardada
-      if (self.navigator && self.navigator.onLine === false) {
-        const guardadaYa = (await caches.match('./index.html', { ignoreSearch: true })) || (await caches.match(event.request, { ignoreSearch: true }));
-        if (guardadaYa) return guardadaYa;
-      }
-      const red = fetch(event.request, { cache: 'no-cache' }).then((respuestaRed) => {
-        if (respuestaRed && respuestaRed.status === 200) {
-          const copia = respuestaRed.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copia));
-        }
-        return respuestaRed;
+      const cache = await caches.open(CACHE_NAME);
+      const guardada = (await cache.match('./index.html', { ignoreSearch: true })) || (await caches.match(event.request, { ignoreSearch: true }));
+      const red = fetch(event.request, { cache: 'no-cache' }).then((r) => {
+        if (r && r.status === 200) return cache.put('./index.html', r.clone()).then(() => r);
+        return r;
       });
-      const limite = new Promise((resolver) => setTimeout(() => resolver(null), 1500));
-      const rapida = await Promise.race([red.catch(() => null), limite]);
-      if (rapida) return rapida;
-      const guardada = (await caches.match('./index.html', { ignoreSearch: true })) || (await caches.match(event.request, { ignoreSearch: true }));
-      if (guardada) return guardada;
-      return red.catch(() => Response.error());
+      if (guardada) { red.catch(() => {}).then(terminar); return guardada; }
+      try { return await red; } catch (e) { return Response.error(); } finally { terminar(); }
     })());
     return;
   }

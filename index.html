@@ -34824,7 +34824,7 @@ if ("serviceWorker" in navigator) {
     L.push("Modo ahorro/oscuro: " + (document.body.classList.contains("modo-oscuro") ? "oscuro" : "claro") + " · texto: " + (document.body.classList.contains("texto-grande") ? "grande" : document.body.classList.contains("texto-pequeno") ? "pequeño" : "normal"));
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1314"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1315"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
