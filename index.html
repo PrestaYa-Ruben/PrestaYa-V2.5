@@ -30609,19 +30609,29 @@ function podarListaAlSalir(idPantalla, contenedor, redibujar) {
 }
 
 function dibujarPorLotes(contenedor, items, crear, tam) {
-  if (contenedor.__ioMas) {
+  if (contenedor.__desmontarLotes) {
     try {
-      contenedor.__ioMas.disconnect();
+      contenedor.__desmontarLotes();
     } catch (e) {}
-    contenedor.__ioMas = null;
+    contenedor.__desmontarLotes = null;
   }
-  let idx = 0;
+  tam = Math.max(tam || 12, 14);
+  const TOPE_AUTO = 90, TAM_MAS = 30;
+  let idx = 0, activo = true, raf = 0;
   const centinela = document.createElement("div");
   centinela.setAttribute("aria-hidden", "true");
   centinela.style.cssText = "height:1px;width:100%;pointer-events:none;";
-  function lote() {
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "tab-button";
+  boton.style.cssText = "display:block;width:100%;margin:12px 0 4px;padding:12px;text-align:center;";
+  function quitarMarcas() {
     if (centinela.parentNode) centinela.parentNode.removeChild(centinela);
-    const fin = Math.min(idx + tam, items.length);
+    if (boton.parentNode) boton.parentNode.removeChild(boton);
+  }
+  function dibujar(n) {
+    quitarMarcas();
+    const fin = Math.min(idx + n, items.length);
     for (;idx < fin; idx++) {
       try {
         contenedor.appendChild(crear(items[idx]));
@@ -30629,28 +30639,49 @@ function dibujarPorLotes(contenedor, items, crear, tam) {
         console.error("No se pudo dibujar un elemento de la lista", err);
       }
     }
-    if (idx < items.length) {
+    if (idx >= items.length) {
+      desmontar();
+      return;
+    }
+    if (idx >= TOPE_AUTO) {
+      boton.textContent = "Mostrar más (" + (items.length - idx) + " restantes)";
+      contenedor.appendChild(boton);
+    } else {
       contenedor.appendChild(centinela);
-      if (contenedor.__ioMas) {
-        contenedor.__ioMas.observe(centinela);
-      }
-    } else if (contenedor.__ioMas) {
-      try {
-        contenedor.__ioMas.disconnect();
-      } catch (e) {}
-      contenedor.__ioMas = null;
     }
   }
-  if (items.length > tam && "IntersectionObserver" in window) {
-    contenedor.__ioMas = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) lote();
-    }, {
-      rootMargin: "900px 0px"
-    });
-  } else {
-    tam = items.length;
+  function visible() {
+    return centinela.parentNode && centinela.getClientRects().length > 0;
   }
-  lote();
+  function revisar() {
+    raf = 0;
+    if (!activo || idx >= TOPE_AUTO || !visible()) return;
+    const r = centinela.getBoundingClientRect();
+    if (r.top < window.innerHeight + 700) dibujar(tam);
+  }
+  function alScroll() {
+    if (!raf) raf = requestAnimationFrame(revisar);
+  }
+  function desmontar() {
+    activo = false;
+    quitarMarcas();
+    window.removeEventListener("scroll", alScroll);
+    window.removeEventListener("resize", alScroll);
+  }
+  boton.addEventListener("click", e => {
+    e.stopPropagation();
+    dibujar(TAM_MAS);
+  });
+  contenedor.__desmontarLotes = desmontar;
+  if (items.length > tam) {
+    window.addEventListener("scroll", alScroll, {
+      passive: true
+    });
+    window.addEventListener("resize", alScroll);
+    dibujar(tam);
+  } else {
+    dibujar(items.length);
+  }
 }
 
 if (buscadorPrestamos) {
@@ -34824,7 +34855,7 @@ if ("serviceWorker" in navigator) {
     L.push("Modo ahorro/oscuro: " + (document.body.classList.contains("modo-oscuro") ? "oscuro" : "claro") + " · texto: " + (document.body.classList.contains("texto-grande") ? "grande" : document.body.classList.contains("texto-pequeno") ? "pequeño" : "normal"));
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1315"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1316"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
