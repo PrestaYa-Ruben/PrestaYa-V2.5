@@ -17649,6 +17649,8 @@ const PRESTAMOS_KEY = "prestapp_prestamos";
 
 let prestamosEnMemoria = [];
 
+let cargaPrestamosFallida = false;
+
 let prestamosGuardados = cargarPrestamos();
 
 const TASA_RUTAS_KEY = "prestaya_tasa_rutas";
@@ -18341,6 +18343,12 @@ btnEliminarCliente.addEventListener("click", () => {
   });
 });
 
+function fechaTextoPlan(f) {
+  const d = new Date(f);
+  if (isNaN(d)) return "--";
+  return d.getDate() + " " + [ "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Agos", "Sep", "Oct", "Nov", "Dic" ][d.getMonth()] + " " + d.getFullYear();
+}
+
 const CLAVES_CUOTA_PLAN = "numero,capital,interes,total,fechaISO,fechaTexto";
 
 function compactarCuotaPlan(c) {
@@ -18349,7 +18357,7 @@ function compactarCuotaPlan(c) {
   if (typeof c.numero !== "number" || typeof c.capital !== "number" || typeof c.interes !== "number" || typeof c.total !== "number" || typeof c.fechaISO !== "string") return c;
   if (!isFinite(c.capital) || !isFinite(c.interes) || !isFinite(c.total) || !isFinite(c.numero)) return c;
   if (typeof c.fechaTexto !== "string") return c;
-  if (c.fechaTexto !== formatearFechaCorta(c.fechaISO) || c.fechaTexto === "--") return [ c.numero, c.capital, c.interes, c.total, c.fechaISO, c.fechaTexto ];
+  if (c.fechaTexto !== fechaTextoPlan(c.fechaISO) || c.fechaTexto === "--") return [ c.numero, c.capital, c.interes, c.total, c.fechaISO, c.fechaTexto ];
   return [ c.numero, c.capital, c.interes, c.total, c.fechaISO ];
 }
 
@@ -18361,7 +18369,7 @@ function expandirCuotaPlan(a) {
     interes: a[2],
     total: a[3],
     fechaISO: a[4],
-    fechaTexto: a.length === 6 ? a[5] : formatearFechaCorta(a[4])
+    fechaTexto: a.length === 6 ? a[5] : fechaTextoPlan(a[4])
   };
 }
 
@@ -18387,6 +18395,7 @@ function cargarPrestamos() {
     return guardado ? prestamosAlCargar(JSON.parse(guardado)) : [];
   } catch (err) {
     console.warn("Almacenamiento local no disponible para préstamos; se usará memoria temporal.", err);
+    cargaPrestamosFallida = true;
     return prestamosEnMemoria;
   }
 }
@@ -18397,6 +18406,7 @@ function guardarPrestamos(lista) {
   } catch (err) {
     console.warn("No se pudo sincronizar los préstamos a solo intereses.", err);
   }
+  if (cargaPrestamosFallida && !lista.length) return;
   try {
     localStorage.setItem(PRESTAMOS_KEY, JSON.stringify(prestamosParaGuardar(lista)));
   } catch (err) {
@@ -35024,7 +35034,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1320"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1321"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
