@@ -38889,17 +38889,62 @@ function dibujarComprobanteTermico(datos){
       return;
     }
 
-    lista.slice().reverse().forEach(prestamo=>{
+    // v1310: se dibuja por lotes (antes se dibujaban TODOS los créditos de una vez: con cientos de créditos eran más de 38.000 elementos)
+    dibujarPorLotes(listaTodosPrestamos, lista.slice().reverse(), prestamo=>{
       const card = crearTarjetaPrestamo(prestamo, true); // true = mostrar nombre del cliente
       card.classList.add('loan-card-clickable');
       card.addEventListener('click', ()=> abrirDetallePrestamo(prestamo, 'prestamos'));
-      listaTodosPrestamos.appendChild(card);
-    });
+      return card;
+    }, 12);
+  }
+
+  // v1310: al salir de Préstamos o de Pagos (sin ir a un detalle) la lista vuelve a su primer lote, para no dejar miles de elementos dibujados
+  function podarListaAlSalir(idPantalla, contenedor, redibujar){
+    const pant = document.getElementById(idPantalla); if(!pant) return;
+    let t = null, vis = pant.style.display === 'block';
+    new MutationObserver(()=>{
+      const v = pant.style.display === 'block';
+      if(vis && !v){
+        clearTimeout(t);
+        t = setTimeout(()=>{
+          try{
+            if(pant.style.display === 'block') return;
+            const enDetalle = Array.from(document.querySelectorAll('.app')).some(a => a !== pant && a.style.display === 'block' && /detalle|abono|agregar|nuevo|comprobante/.test(a.id || ''));
+            if(enDetalle) return;
+            if(contenedor.children.length > 40) redibujar();
+          }catch(e){}
+        }, 700);
+      }
+      vis = v;
+    }).observe(pant, { attributes:true, attributeFilter:['style'] });
+  }
+  // v1310: dibuja una lista larga por lotes; al acercarse al final del contenedor dibuja el siguiente lote
+  function dibujarPorLotes(contenedor, items, crear, tam){
+    if(contenedor.__ioMas){ try{ contenedor.__ioMas.disconnect(); }catch(e){} contenedor.__ioMas = null; }
+    let idx = 0;
+    const centinela = document.createElement('div');
+    centinela.setAttribute('aria-hidden', 'true');
+    centinela.style.cssText = 'height:1px;width:100%;pointer-events:none;';
+    function lote(){
+      if(centinela.parentNode) centinela.parentNode.removeChild(centinela);
+      const fin = Math.min(idx + tam, items.length);
+      for(; idx < fin; idx++){ try{ contenedor.appendChild(crear(items[idx])); }catch(err){ console.error('No se pudo dibujar un elemento de la lista', err); } }
+      if(idx < items.length){
+        contenedor.appendChild(centinela);
+        if(contenedor.__ioMas){ contenedor.__ioMas.observe(centinela); }
+      }else if(contenedor.__ioMas){ try{ contenedor.__ioMas.disconnect(); }catch(e){} contenedor.__ioMas = null; }
+    }
+    if(items.length > tam && 'IntersectionObserver' in window){
+      contenedor.__ioMas = new IntersectionObserver(es=>{ if(es.some(e => e.isIntersecting)) lote(); }, { rootMargin:'900px 0px' });
+    }else{ tam = items.length; }
+    lote();
   }
 
   if(buscadorPrestamos){
     buscadorPrestamos.addEventListener('input', renderizarListaPrestamos);
   }
+  podarListaAlSalir('screen-prestamos', listaTodosPrestamos, ()=> renderizarListaPrestamos());
+  setTimeout(()=> podarListaAlSalir('screen-pagos', listaTodosPagos, ()=> renderizarListaPagosGlobal()), 0);
 
   document.getElementById('tabs-prestamos-estado').querySelectorAll('.tab-button').forEach(btn=>{
     btn.addEventListener('click', ()=>{
@@ -39046,7 +39091,7 @@ function dibujarComprobanteTermico(datos){
       return;
     }
 
-    lista.forEach(item => listaTodosPagos.appendChild(crearTarjetaPagoGlobal(item)));
+    dibujarPorLotes(listaTodosPagos, lista, item => crearTarjetaPagoGlobal(item), 25); // v1310: por lotes
   }
 
   // ---------- "Filtrar por fecha" (colapsable) ----------
@@ -43314,7 +43359,7 @@ label[for=fDate]{color:var(--navy) !important;font-weight:800 !important;font-si
     L.push('Modo ahorro/oscuro: ' + (document.body.classList.contains('modo-oscuro') ? 'oscuro' : 'claro') + ' · texto: ' + (document.body.classList.contains('texto-grande') ? 'grande' : document.body.classList.contains('texto-pequeno') ? 'pequeño' : 'normal'));
     L.push('Instalada (pantalla de inicio): ' + ((navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) ? 'sí' : 'no'));
     L.push('Trabajador offline: ' + ((navigator.serviceWorker && navigator.serviceWorker.controller) ? 'activo' : 'no activo'));
-    L.push('Versión: ' + ((document.querySelector('meta[name="app-version"]') || {}).content || 'v1309'));
+    L.push('Versión: ' + ((document.querySelector('meta[name="app-version"]') || {}).content || 'v1310'));
     pintar(L.join('\n'));
   }
   it.addEventListener('click', correr);
