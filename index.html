@@ -7880,6 +7880,21 @@ html body #screen-nuevo-prestamo#screen-nuevo-prestamo *:not(:focus):not(:focus)
 .dtp-real{ position:relative; width:100%; height:300px; max-height:420px; overflow:hidden; border-radius:8px; pointer-events:none; background:var(--background); }
 .dtp-real-in{ position:absolute; left:0; top:0; width:390px; transform-origin:0 0; }
 .dtp-real-in .card{ margin:0 !important; }
+
+.ph-mover-todos{ display:block; width:100%; margin:0 0 10px; padding:12px 14px; border-radius:14px; border:1.5px solid #F2A93B; background:#FFF6E5; color:#9A5B00; font:700 14.5px/1.2 inherit; font-family:inherit; cursor:pointer; }
+.ph-mover-todos:active{ transform:scale(.99); }
+
+/* v1330: contador en pastilla con texto */
+#pagan-hoy-dias-strip .dia-cobros{ display:inline-block; margin-top:5px; padding:3px 10px; border-radius:12px; background:#FFF1D6; color:#9A5B00; font-size:12.5px; font-weight:800; line-height:1.3; white-space:nowrap; }
+#pagan-hoy-dias-strip .dia-cobros.vacio{ background:transparent; color:transparent; }
+#pagan-hoy-dias-strip .dia-card.active .dia-cobros:not(.vacio){ background:#F2A93B; color:#000; }
+html body .bottom-nav #pagan-hoy-badge{ background:#F2A93B !important; color:#fff !important; min-width:0; padding:0 6px; height:20px; top:-14px; right:-18px; font-size:11.5px; border-radius:10px; white-space:nowrap; }
+/* v1333: texto del contador limpio y crédito destacado */
+#pagan-hoy-dias-strip .dia-cobros{ font-weight:500 !important; letter-spacing:.1px; -webkit-font-smoothing:antialiased; background:#FFF6E3; }
+#pagan-hoy-dias-strip .dia-card.active .dia-cobros:not(.vacio){ font-weight:500 !important; color:#000 !important; }
+html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spacing:.1px; -webkit-font-smoothing:antialiased; }
+@keyframes phDestacada{ 0%,60%{ outline:3px solid #F2A93B; outline-offset:2px; } 100%{ outline:3px solid rgba(242,169,59,0); outline-offset:2px; } }
+.ph-destacada{ animation:phDestacada 1.8s ease-out 1; }
 </style>
 
 </head>
@@ -17029,9 +17044,38 @@ function abrirDetalleCliente(cliente) {
   window.scrollTo(0, 0);
 }
 
+let volverAPaganHoyDesdeCliente = false;
+
+function abrirCreditoDesdePaganHoy(cliente, prestamo) {
+  const cli = clientesGuardados.find(c => c.id === prestamo.clienteId) || cliente;
+  if (!cli) return abrirDetallePrestamo(prestamo, "pagan-hoy");
+  filtroEstadoHistorialCreditos = prestamo.estado === "finalizado" ? "finalizado" : "activo";
+  screenPaganHoy.style.display = "none";
+  abrirDetalleCliente(cli);
+  volverAPaganHoyDesdeCliente = true;
+  const ir = () => {
+    const t = document.querySelector('#lista-prestamos-cliente [data-prestamo-id="' + prestamo.id + '"]');
+    if (!t) return;
+    t.scrollIntoView({ block: "center" });
+    t.classList.remove("ph-destacada");
+    void t.offsetWidth;
+    t.classList.add("ph-destacada");
+  };
+  requestAnimationFrame(() => { ir(); setTimeout(ir, 250); });
+}
+
 function cerrarDetalleCliente() {
   window.__cierreDetalleCliente = performance.now();
   screenDetalleCliente.style.display = "none";
+  if (volverAPaganHoyDesdeCliente) {
+    volverAPaganHoyDesdeCliente = false;
+    clienteIdParaRestaurarScroll = null;
+    posicionListaClientes = null;
+    screenPaganHoy.style.display = "block";
+    bottomNav.style.display = "none";
+    try { renderizarPaganHoy(); generarDiasStripPaganHoy(paganHoyFechaSeleccionada); requestAnimationFrame(centrarDiaSeleccionadoPaganHoy); actualizarBadgePaganHoy(); } catch (e) {}
+    return;
+  }
   if (entroDetalleClienteDesdeBusqueda) {
     inputBusquedaGlobal.value = "";
     renderizarResultadosBusqueda();
@@ -23870,6 +23914,7 @@ function renderizarPrestamosCliente(clienteId) {
       const card = disenoTarjeta === "actual" ? crearTarjetaPrestamo(prestamo) : crearTarjetaPrestamoDiseno(prestamo, disenoTarjeta);
       habilitarNotaEditableTarjeta(card, prestamo);
       card.classList.add("loan-card-clickable");
+      card.dataset.prestamoId = prestamo.id;
       card.addEventListener("click", () => abrirDetallePrestamo(prestamo));
       listaContenedor.appendChild(card);
     });
@@ -28801,9 +28846,7 @@ function generarDiasStripPaganHoy(fechaBase) {
   const base = new Date(fechaBase + "T00:00:00");
   const conteos = contarClientesPaganHoyPorFecha();
   strip.innerHTML = "";
-  for (let i = -COBROS_DIAS_ANTES; i <= COBROS_DIAS_DESPUES; i++) {
-    const d = new Date(base);
-    d.setDate(d.getDate() + i);
+  const crearBtn = d => {
     const anio = d.getFullYear();
     const mes = String(d.getMonth() + 1).padStart(2, "0");
     const dia = String(d.getDate()).padStart(2, "0");
@@ -28813,7 +28856,7 @@ function generarDiasStripPaganHoy(fechaBase) {
     btn.type = "button";
     btn.className = "dia-card" + (clave === paganHoyFechaSeleccionada ? " active" : "");
     btn.dataset.fecha = clave;
-    btn.innerHTML = `\n        <span class="dia-mes">${MESES_ABREV_MIN[d.getMonth()]}</span>\n        <span class="dia-numero">${d.getDate()}</span>\n        <span class="dia-semana">${DIAS_ABREV_COBROS[d.getDay()]}</span>\n        <span class="dia-monto${cantidad > 0 ? "" : " vacio"}">${cantidad > 0 ? montoCompactoPaganHoy(montosPaganHoyPorFecha.get(clave) || 0) : "—"}</span>\x3c!-- v668: valor real por cobrar ese día --\x3e\n        ${cantidad > 0 ? `<span class="dia-card-badge">${cantidad > 99 ? "99+" : cantidad}</span>` : ""}\n      `;
+    btn.innerHTML = `\n        <span class="dia-mes">${MESES_ABREV_MIN[d.getMonth()]}</span>\n        <span class="dia-numero">${d.getDate()}</span>\n        <span class="dia-semana">${DIAS_ABREV_COBROS[d.getDay()]}</span>\n        <span class="dia-monto${cantidad > 0 ? "" : " vacio"}">${cantidad > 0 ? montoCompactoPaganHoy(montosPaganHoyPorFecha.get(clave) || 0) : "—"}</span>\x3c!-- v668: valor real por cobrar ese día --\x3e\n        <span class="dia-cobros${cantidad > 0 ? "" : " vacio"}">${cantidad > 0 ? (cantidad > 99 ? "99+" : cantidad) + (cantidad === 1 ? " cobro" : " cobros") : "·"}</span>\n      `;
     btn.addEventListener("click", () => {
       if (clave === paganHoyFechaSeleccionada) return;
       paganHoyFechaSeleccionada = clave;
@@ -28822,8 +28865,40 @@ function generarDiasStripPaganHoy(fechaBase) {
       actualizarTituloFechaPaganHoy();
       renderizarPaganHoy();
     });
-    strip.appendChild(btn);
-  }
+    return btn;
+  };
+  const sumar = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  let ini = -COBROS_DIAS_ANTES, fin = COBROS_DIAS_DESPUES;
+  for (let i = ini; i <= fin; i++) strip.appendChild(crearBtn(sumar(base, i)));
+  // v1332: tira infinita, se amplía al acercarse a los bordes
+  if (strip._extender) strip.removeEventListener("scroll", strip._extender);
+  let ocupado = false;
+  strip._listo = false;
+  setTimeout(() => { strip._listo = true; }, 700);
+  strip._extender = function () {
+    if (ocupado || !strip._listo) return;
+    const margen = 600;
+    if (strip.scrollLeft < margen) {
+      ocupado = true;
+      const antes = strip.scrollWidth;
+      strip.style.scrollSnapType = "none";
+      const frag = document.createDocumentFragment();
+      for (let k = 0; k < 60; k++) frag.insertBefore(crearBtn(sumar(base, ini - 1 - k)), frag.firstChild);
+      ini -= 60;
+      strip.insertBefore(frag, strip.firstChild);
+      strip.scrollLeft += strip.scrollWidth - antes;
+      requestAnimationFrame(() => { strip.style.scrollSnapType = ""; });
+      ocupado = false;
+    } else if (strip.scrollWidth - strip.clientWidth - strip.scrollLeft < margen) {
+      ocupado = true;
+      const frag = document.createDocumentFragment();
+      for (let k = 1; k <= 60; k++) frag.appendChild(crearBtn(sumar(base, fin + k)));
+      fin += 60;
+      strip.appendChild(frag);
+      ocupado = false;
+    }
+  };
+  strip.addEventListener("scroll", strip._extender, { passive: true });
 }
 
 function centrarDiaSeleccionadoPaganHoy() {
@@ -28840,7 +28915,7 @@ function actualizarBadgePaganHoy() {
   const cobBadge = leerCobradasPH();
   const cantidad = clientesPaganHoyEfectivo(claveFechaConOffset(0)).filter(i => !(cobBadge[claveAplazadaPH(i.prestamo, i.cuota)] && cobBadge[claveAplazadaPH(i.prestamo, i.cuota)].d === claveFechaConOffset(0))).length;
   const badge = document.getElementById("pagan-hoy-badge");
-  badge.textContent = cantidad > 99 ? "99+" : String(cantidad);
+  badge.textContent = (cantidad > 99 ? "99+" : String(cantidad)) + (cantidad === 1 ? " cobro" : " cobros");
   badge.style.display = cantidad > 0 ? "flex" : "none";
 }
 
@@ -28900,8 +28975,9 @@ function crearTarjetaPaganHoy(item) {
     guardarCobradasPH(co);
     generarDiasStripPaganHoy(paganHoyFechaSeleccionada);
     actualizarBadgePaganHoy();
+    actualizarBotonMoverPH();
   });
-  card.addEventListener("click", () => abrirDetallePrestamo(prestamo, "pagan-hoy"));
+  card.addEventListener("click", () => abrirCreditoDesdePaganHoy(cliente, prestamo));
   return card;
 }
 
@@ -28916,7 +28992,60 @@ function renderizarPaganHoy() {
     listaPaganHoy.appendChild(vacio);
   } else {
     items.forEach(item => listaPaganHoy.appendChild(crearTarjetaPaganHoy(item)));
+    actualizarBotonMoverPH();
   }
+}
+
+function pendientesPH() {
+  const co = leerCobradasPH();
+  return clientesPaganHoyEfectivo(paganHoyFechaSeleccionada).filter(i => {
+    const m = co[claveAplazadaPH(i.prestamo, i.cuota)];
+    return !(m && m.d === paganHoyFechaSeleccionada);
+  });
+}
+
+function actualizarBotonMoverPH() {
+  let btn = listaPaganHoy.querySelector(".ph-mover-todos");
+  const n = pendientesPH().length;
+  if (!n) {
+    if (btn) btn.remove();
+    return;
+  }
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ph-mover-todos";
+    btn.addEventListener("click", () => moverPendientesPH(pendientesPH()));
+    listaPaganHoy.insertBefore(btn, listaPaganHoy.firstChild);
+  }
+  btn.textContent = "Mover " + n + (n === 1 ? " pendiente" : " pendientes") + " al día siguiente";
+}
+
+function moverPendientesPH(pendientes) {
+  const manana = claveFechaConOffset(1);
+  const vista = new Date(paganHoyFechaSeleccionada + "T00:00:00");
+  vista.setDate(vista.getDate() + 1);
+  const sig = claveFechaLocal(vista) < manana ? manana : claveFechaLocal(vista);
+  const d = new Date(sig + "T00:00:00");
+  const txt = [ "domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado" ][d.getDay()] + " " + d.getDate();
+  mostrarConfirmacion("Mover pendientes", "Se mueven " + pendientes.length + " cobros no marcados como cobrados al " + txt + ". La fecha real de cada crédito y la mora no cambian.", "Mover", () => {
+    const ap = leerAplazadasPH();
+    const co = leerCobradasPH();
+    pendientes.forEach(i => {
+      const k = claveAplazadaPH(i.prestamo, i.cuota);
+      ap[k] = {
+        d: sig,
+        o: claveFechaLocal(new Date(i.cuota.fechaISO))
+      };
+      delete co[k];
+    });
+    guardarAplazadasPH(ap);
+    guardarCobradasPH(co);
+    generarDiasStripPaganHoy(paganHoyFechaSeleccionada);
+    renderizarPaganHoy();
+    actualizarBadgePaganHoy();
+    mostrarMensajeToast(pendientes.length + (pendientes.length === 1 ? " cobro movido" : " cobros movidos") + " al " + txt);
+  });
 }
 
 let pantallaDebajoDePaganHoy = null;
@@ -33771,7 +33900,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1328"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1333"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
