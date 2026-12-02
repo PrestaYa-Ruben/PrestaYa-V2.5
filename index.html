@@ -29172,6 +29172,8 @@ function moverPendientesPH(pendientes) {
 
 let pantallaDebajoDePaganHoy = null;
 
+let memoriaAntesDePaganHoy = null;
+
 document.getElementById("nav-item-pagan-hoy").addEventListener("click", () => {
   const normalizar = s => (s || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const rutaRubenReal = rutasGuardadas.find(r => normalizar(r) === "ruben");
@@ -29182,6 +29184,11 @@ document.getElementById("nav-item-pagan-hoy").addEventListener("click", () => {
   actualizarTituloFechaPaganHoy();
   renderizarPaganHoy();
   pantallaDebajoDePaganHoy = Array.from(document.querySelectorAll(".app")).find(el => el !== screenPaganHoy && getComputedStyle(el).display !== "none") || null;
+  memoriaAntesDePaganHoy = {
+    y: window.scrollY || window.pageYOffset || 0,
+    nav: getComputedStyle(bottomNav).display !== "none",
+    navActivo: (document.querySelector(".nav-item.active") || {}).dataset ? document.querySelector(".nav-item.active").dataset.nav : null
+  };
   document.querySelectorAll(".app").forEach(el => el.style.display = "none");
   screenPaganHoy.style.display = "block";
   bottomNav.style.display = "none";
@@ -29226,14 +29233,22 @@ document.getElementById("btn-aplicar-pagan-hoy-fecha").addEventListener("click",
 
 document.getElementById("btn-cerrar-pagan-hoy").addEventListener("click", () => {
   screenPaganHoy.style.display = "none";
+  const mem = memoriaAntesDePaganHoy;
+  memoriaAntesDePaganHoy = null;
   const pantallaDestino = pantallaDebajoDePaganHoy || screenInicio;
   pantallaDestino.style.display = "block";
   pantallaDebajoDePaganHoy = null;
-  bottomNav.style.display = "flex";
+  bottomNav.style.display = !mem || mem.nav ? "flex" : "none";
   document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-  const navDestino = document.querySelector('.nav-item[data-nav="' + pantallaDestino.id.replace("screen-", "") + '"]');
+  const claveNav = mem && mem.navActivo ? mem.navActivo : pantallaDestino.id.replace("screen-", "");
+  const navDestino = document.querySelector('.nav-item[data-nav="' + claveNav + '"]');
   if (navDestino) navDestino.classList.add("active");
-  window.scrollTo(0, 0);
+  const y = mem ? mem.y : 0;
+  window.scrollTo(0, y);
+  if (y) {
+    requestAnimationFrame(() => window.scrollTo(0, y));
+    setTimeout(() => window.scrollTo(0, y), 120);
+  }
 });
 
 const LONGPRESS_MS = 650;
@@ -34022,7 +34037,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1334"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1335"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
