@@ -7895,6 +7895,21 @@ html body .bottom-nav #pagan-hoy-badge{ background:#F2A93B !important; color:#ff
 html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spacing:.1px; -webkit-font-smoothing:antialiased; }
 @keyframes phDestacada{ 0%,60%{ outline:3px solid #F2A93B; outline-offset:2px; } 100%{ outline:3px solid rgba(242,169,59,0); outline-offset:2px; } }
 .ph-destacada{ animation:phDestacada 1.8s ease-out 1; }
+/* v1334: buscador Pagan Hoy */
+#screen-pagan-hoy .ph-buscar{ position:relative; margin:0 14px 12px; }
+#screen-pagan-hoy .ph-buscar-caja{ display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #DDE2F0; border-radius:14px; padding:0 12px; height:44px; }
+#screen-pagan-hoy .ph-buscar-caja svg{ width:19px; height:19px; stroke:#8A8F9C; flex:none; }
+#screen-pagan-hoy .ph-buscar-caja input{ flex:1; min-width:0; border:0; outline:0; background:transparent; font-size:16px; color:#1F2A5A; font-family:inherit; -webkit-appearance:none; appearance:none; }
+#screen-pagan-hoy .ph-buscar-caja input::-webkit-search-cancel-button{ display:none; }
+#screen-pagan-hoy #ph-buscar-limpiar{ border:0; background:#E8EBF5; color:#5A6280; width:24px; height:24px; border-radius:12px; font-size:17px; line-height:1; padding:0; flex:none; }
+#screen-pagan-hoy .ph-buscar-res{ margin-top:6px; background:#fff; border:1px solid #DDE2F0; border-radius:14px; max-height:min(320px,45vh); overflow-y:auto; -webkit-overflow-scrolling:touch; }
+#screen-pagan-hoy .ph-bres-item{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; text-align:left; border:0; background:transparent; padding:10px 14px; border-bottom:1px solid #EEF0F7; font-family:inherit; }
+#screen-pagan-hoy .ph-bres-item:last-child{ border-bottom:0; }
+#screen-pagan-hoy .ph-bres-item:active{ background:#F1F3FB; }
+#screen-pagan-hoy .ph-bres-nom{ font-size:16px; font-weight:500; color:#1F2A5A; }
+#screen-pagan-hoy .ph-bres-fecha{ font-size:13.5px; color:#9A5B00; }
+#screen-pagan-hoy .ph-bres-fecha.vencida{ color:#C0392B; }
+#screen-pagan-hoy .ph-bres-vacio{ padding:14px; color:#8A8F9C; font-size:14.5px; text-align:center; }
 </style>
 
 </head>
@@ -11419,6 +11434,14 @@ html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spaci
 
   
   <section class="cobros" style="padding-top:14px;">
+    <div class="ph-buscar" id="ph-buscar">
+      <div class="ph-buscar-caja">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" id="ph-buscar-input" placeholder="Buscar cliente con recordatorio" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        <button type="button" id="ph-buscar-limpiar" aria-label="Borrar búsqueda" style="display:none;">&times;</button>
+      </div>
+      <div class="ph-buscar-res" id="ph-buscar-res" style="display:none;"></div>
+    </div>
     <div class="cobros-fecha-fila">
       <button type="button" class="cobros-fecha-header-btn" id="btn-seleccionar-fecha-pagan-hoy" aria-label="Elegir otra fecha">
         <span id="pagan-hoy-fecha-titulo">Hoy</span>
@@ -28911,6 +28934,104 @@ function centrarDiaSeleccionadoPaganHoy() {
   });
 }
 
+// v1334: buscador de clientes con recordatorio en Pagan Hoy
+function irADiaPaganHoy(clave, prestamoId) {
+  paganHoyFechaSeleccionada = clave;
+  generarDiasStripPaganHoy(clave);
+  actualizarTituloFechaPaganHoy();
+  renderizarPaganHoy();
+  actualizarBadgePaganHoy();
+  requestAnimationFrame(() => {
+    centrarDiaSeleccionadoPaganHoy();
+    if (prestamoId == null) return;
+    const t = document.querySelector('#lista-pagan-hoy .ph-card[data-prestamo-id="' + prestamoId + '"]');
+    if (!t) return;
+    t.scrollIntoView({ block: "center" });
+    t.classList.remove("ph-destacada");
+    void t.offsetWidth;
+    t.classList.add("ph-destacada");
+  });
+}
+
+(function () {
+  const inp = document.getElementById("ph-buscar-input");
+  const res = document.getElementById("ph-buscar-res");
+  const x = document.getElementById("ph-buscar-limpiar");
+  if (!inp || !res) return;
+  const norm = t => (t || "").toString().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const DIAS = [ "dom", "lun", "mar", "mié", "jue", "vie", "sáb" ];
+  const MES = [ "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic" ];
+  function etiqueta(clave) {
+    const hoy = claveFechaConOffset(0);
+    const d = new Date(clave + "T00:00:00");
+    const base = DIAS[d.getDay()] + " " + d.getDate() + " " + MES[d.getMonth()];
+    if (clave === hoy) return "Hoy · " + base;
+    if (clave === claveFechaConOffset(1)) return "Mañana · " + base;
+    if (clave === claveFechaConOffset(-1)) return "Ayer · " + base;
+    return base + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
+  }
+  function buscar(q) {
+    const nq = norm(q);
+    if (!nq) return [];
+    const ap = limpiarAplazadasPH();
+    const hoy = claveFechaConOffset(0);
+    const out = [];
+    prestamosGuardados.filter(p => p.estado === "activo" && clienteEstaActivo(p.clienteId)).forEach(pr => {
+      const cli = clientesGuardados.find(c => c.id === pr.clienteId);
+      if (!cli) return;
+      const hay = norm(cli.nombre) + " " + norm(cli.documento) + " " + norm(cli.telefono);
+      if (hay.indexOf(nq) < 0) return;
+      let futura = null, pasada = null;
+      (pr.plan || []).forEach(c => {
+        if (!c.fechaISO || estaCuotaPagada(pr, c.numero)) return;
+        const e = diaEfectivoPH(pr, c, ap).clave;
+        if (e >= hoy) { if (!futura || e < futura.clave) futura = { clave: e, c }; }
+        else if (!pasada || e > pasada.clave) pasada = { clave: e, c };
+      });
+      const sel = futura || pasada;
+      if (sel) out.push({ cli, pr, clave: sel.clave, cuota: sel.c, vencida: !futura });
+    });
+    out.sort((a, b) => a.cli.nombre.localeCompare(b.cli.nombre));
+    return out.slice(0, 30);
+  }
+  function pintar() {
+    const q = inp.value;
+    x.style.display = q ? "" : "none";
+    if (!norm(q)) { res.style.display = "none"; res.innerHTML = ""; return; }
+    const r = buscar(q);
+    res.style.display = "block";
+    if (!r.length) { res.innerHTML = '<div class="ph-bres-vacio">Sin recordatorios para "' + q.replace(/[<>&]/g, "") + '"</div>'; return; }
+    res.innerHTML = "";
+    r.forEach(it => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "ph-bres-item";
+      const nom = document.createElement("span");
+      nom.className = "ph-bres-nom";
+      nom.textContent = it.cli.nombre;
+      const info = document.createElement("span");
+      info.className = "ph-bres-fecha" + (it.vencida ? " vencida" : "");
+      info.textContent = etiqueta(it.clave) + " · cuota " + it.cuota.numero + "/" + (it.pr.plan || []).length;
+      b.appendChild(nom); b.appendChild(info);
+      b.addEventListener("click", () => {
+        if (rutasFiltroActivas && !rutasFiltroActivas.has(it.cli.ruta || "")) {
+          rutasFiltroActivas = null;
+          try { renderizarChipsRutas(); } catch (e) {}
+        }
+        inp.value = "";
+        inp.blur();
+        pintar();
+        irADiaPaganHoy(it.clave, it.pr.id);
+      });
+      res.appendChild(b);
+    });
+  }
+  inp.addEventListener("input", pintar);
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
+  x.addEventListener("click", () => { inp.value = ""; pintar(); inp.focus(); });
+})();
+
+
 function actualizarBadgePaganHoy() {
   const cobBadge = leerCobradasPH();
   const cantidad = clientesPaganHoyEfectivo(claveFechaConOffset(0)).filter(i => !(cobBadge[claveAplazadaPH(i.prestamo, i.cuota)] && cobBadge[claveAplazadaPH(i.prestamo, i.cuota)].d === claveFechaConOffset(0))).length;
@@ -28977,6 +29098,7 @@ function crearTarjetaPaganHoy(item) {
     actualizarBadgePaganHoy();
     actualizarBotonMoverPH();
   });
+  card.dataset.prestamoId = prestamo.id;
   card.addEventListener("click", () => abrirCreditoDesdePaganHoy(cliente, prestamo));
   return card;
 }
@@ -33900,7 +34022,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1333"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1334"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
