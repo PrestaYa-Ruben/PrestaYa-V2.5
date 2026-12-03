@@ -22569,6 +22569,14 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
     titulo: esAbonoCapital ? "COMPROBANTE DE ABONO" : undefined,
     numeroComp,
     creditoPagado,
+    nota: (() => {
+      const v = [];
+      partes.forEach(p => {
+        const t = p && p.nota ? String(p.nota).trim() : "";
+        if (t && v.indexOf(t) < 0) v.push(t);
+      });
+      return v.join(" · ");
+    })(),
     codigo: String(prestamo.codigo || prestamo.id || ""),
     sinCodigo: ocultarCodigoEnRecibos()
   };
@@ -22888,6 +22896,13 @@ function dibujarComprobanteTermico(datos) {
     });
   });
   const yFinFilas = y;
+  if (datos.nota) {
+    const lineasN = envolver(String(datos.nota), "13px " + SANS, X1 - X0 - 24).slice(0, 8);
+    const hN = 12 + 13 + 7 + lineasN.length * 17 + 2;
+    y += 16;
+    plano.push([ "nota", y, lineasN, hN ]);
+    y += hN;
+  }
   if (datos.tabla) {
     y += 22;
     plano.push([ "tabla", y ]);
@@ -23050,6 +23065,26 @@ function dibujarComprobanteTermico(datos) {
       ctx.fillText("Presta", x0M, yy);
       ctx.fillStyle = YA_C;
       ctx.fillText("Ya", x0M + wPr, yy);
+      ctx.restore();
+    } else if (t === "nota") {
+      ctx.save();
+      ctx.shadowBlur = 0;
+      ctx.shadowColor = "transparent";
+      const hN = e[3], yT = yy;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(X0, yT, X1 - X0, hN, 8); else ctx.rect(X0, yT, X1 - X0, hN);
+      ctx.fillStyle = "rgba(6,33,54,0.05)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(6,33,54,0.55)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = AZUL;
+      ctx.font = "700 11px " + SANS;
+      ctx.fillText("NOTA", X0 + 12, yT + 18);
+      ctx.fillStyle = TINTA;
+      ctx.font = "13px " + SANS;
+      e[2].forEach((l, i) => ctx.fillText(l, X0 + 12, yT + 38 + i * 17));
       ctx.restore();
     } else if (t === "titulo") {
       ctx.font = "16px " + MONO;
@@ -27127,6 +27162,7 @@ document.getElementById("btn-detalle-compartir-texto").addEventListener("click",
   if (obtenerReciboMostrarMetodo()) {
     texto += "\nMétodo de pago: " + (nombresMetodoPago[pago.metodoPago] || pago.metodoPago);
   }
+  if (pago.nota && String(pago.nota).trim()) texto += "\nNota: " + String(pago.nota).trim();
   if (mostrarReciboSaldo()) {
     texto += "\nSaldo pendiente: " + formatearPesos(saldoReciboPrestamo(prestamo));
   }
@@ -34037,7 +34073,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1335"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1336"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
