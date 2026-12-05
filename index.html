@@ -1370,7 +1370,7 @@ body.tinte-dashboard-activo .stat-card.tinte-rojo .icon-container{ background:no
 }
 .campo-resaltado-suave.campo-aplicar-abono .chevron-select,
 .campo-resaltado-suave.campo-metodo-pago .chevron-select{ stroke:#fff; }
-.campo-resaltado-suave.campo-aplicar-abono[data-valor="mora"]{
+.campo-resaltado-suave.campo-aplicar-abono:is([data-valor="mora"],[data-valor="interes_mora"]){
   background-image:linear-gradient(135deg, #EC4D73, #C70039); background-color:#C70039;
   color:#FFFFFF; -webkit-text-fill-color:#FFFFFF;
 }
@@ -6959,7 +6959,7 @@ select.campo-resaltado-suave.campo-aplicar-abono,select.campo-resaltado-suave.ca
 }
 select.campo-resaltado-suave.campo-aplicar-abono{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"),linear-gradient(135deg,#2ECC9A,#12A97A);}
 select.campo-resaltado-suave.campo-metodo-pago{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"),linear-gradient(135deg,#8B7CF6,#6C4FE0);}
-select.campo-resaltado-suave.campo-aplicar-abono[data-valor="mora"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"),linear-gradient(135deg,#EC4D73,#C70039);}
+select.campo-resaltado-suave.campo-aplicar-abono:is([data-valor="mora"],[data-valor="interes_mora"]){background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"),linear-gradient(135deg,#EC4D73,#C70039);}
 select.campo-resaltado-suave.campo-aplicar-abono[data-valor="abono"]{color:#0A0D14;-webkit-text-fill-color:#0A0D14;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0D14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"),linear-gradient(135deg,#C2ECFF,#84D7FF);}
 select.campo-resaltado-suave.campo-metodo-pago[data-valor="efectivo"]{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"),linear-gradient(135deg,#3E9E61,#186634);}
 select.campo-resaltado-suave option{color:#111;-webkit-text-fill-color:#111;background:#fff;}
@@ -9620,6 +9620,7 @@ html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spaci
           <option value="abono">Abono</option>
           <option value="solo_interes">Solo interés</option>
           <option value="mora">Posponer fecha</option>
+          <option value="interes_mora">Interés por mora</option>
           <option value="solo_capital">Solo capital</option>
         </select>
       </div>
@@ -9977,6 +9978,7 @@ html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spaci
         <option value="abono">Abono</option>
         <option value="solo_interes">Solo interés</option>
         <option value="mora">Posponer fecha</option>
+          <option value="interes_mora">Interés por mora</option>
         <option value="solo_capital">Solo capital</option>
       </select>
     </div>
@@ -10744,7 +10746,8 @@ html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spaci
       <div class="form-field"><label class="field-label" for="sim-ab-valor">Valor del abono*</label>
         <input type="text" class="field-input" id="sim-ab-valor" inputmode="numeric" placeholder="$ 0" autocomplete="off"></div>
       <div class="form-field"><label class="field-label" for="sim-ab-aplicar">Aplicar abono a</label>
-        <select class="field-input field-select" id="sim-ab-aplicar"><option value="capital_interes" selected>Capital y interés</option><option value="abono">Abono</option><option value="solo_interes">Solo interés</option><option value="mora">Posponer fecha</option><option value="solo_capital">Solo capital</option></select></div>
+        <select class="field-input field-select" id="sim-ab-aplicar"><option value="capital_interes" selected>Capital y interés</option><option value="abono">Abono</option><option value="solo_interes">Solo interés</option><option value="mora">Posponer fecha</option>
+          <option value="interes_mora">Interés por mora</option><option value="solo_capital">Solo capital</option></select></div>
       <div class="form-field"><label class="field-label" for="sim-ab-metodo">Método de pago</label>
         <select class="field-input field-select" id="sim-ab-metodo"><option value="efectivo" selected>Efectivo</option><option value="transferencia">Transferencia</option></select></div>
       <div class="form-field"><label class="field-label" for="sim-ab-fecha">Fecha del abono</label>
@@ -22528,13 +22531,14 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
   const ocultarSP = !!opciones.ocultarSaldoYProximo;
   const esPagoInteres = !!(ultimo && ultimo.concepto === "pago_interes");
   const esMoraRecibo = !!(ultimo && (ultimo.aplicarA === "mora" || ultimo.concepto === "recargo_prorroga"));
+  const esInteresMoraRecibo = !!(ultimo && ultimo.concepto === "interes_mora");
   const esAbonoCapital = !!(partes.length && partes.every(p => (Number(p.capitalPagado) || 0) > 0 && !(Number(p.interesPagado) > 0) && p.aplicarA !== "mora"));
   const esSoloInteresRecibo = !esMoraRecibo && partes.length > 0 && partes.every(p => p && p.aplicarA === "solo_interes");
   const usaPago = !!prestamo.soloInteres && !esAbonoCapital || esMoraRecibo;
-  const filas = [ [ "NOMBRE:", nombreParaRecibo(cliente.nombre) ], ...filaDocumentoRecibo(cliente), [ usaPago || adicional > 0 || pendAnteriores.length || multiExacto ? "PAGO RECIBIDO:" : "ABONO RECIBIDO:", pesos(multiExacto ? multiPago : pagoTotalConParcial ? valor : pendientePagado ? valor - pendientePagado : adicional ? valor - adicional : valor), "monto" ], ...esMoraRecibo ? [ [ "POR CONCEPTO DE:", "Posponer fecha" ] ] : [], ...esSoloInteresRecibo ? [ [ "POR CONCEPTO DE:", "Pago de intereses" ] ] : [], ...window.PY_MOSTRAR_TERMICO.abonadoA ? [ [ "ABONADO A:", concepto ] ] : [], ...pendientePagado ? [ [ "PENDIENTE PAGADO:", pesos(pendientePagado) ] ] : adicional ? [ [ "ABONO ADICIONAL:", pesos(adicional) ] ] : [], ...faltaCuota && !pendAnteriores.length ? [ [ numCuotaFalta ? "PENDIENTE DE CUOTA #" + numCuotaFalta + ":" : "PENDIENTE DE CUOTA:", pesos(faltaCuota) ] ] : [], ...pendAnteriores.length ? [ [ "SALDO ATRASADO:", pesos(pendAnteriores.reduce((t, x) => t + x[1], 0) + faltaCuota) ] ] : [], ...adicional && proximaCuotaPendiente(prestamo) ? [ [ "VALOR PRÓXIMA CUOTA:", pesos(pendienteDeCuota(prestamo, proximaCuotaPendiente(prestamo))) ] ] : [], ...numeroCreditoCliente(prestamo) ? [ [ "CRÉDITO:", "# " + numeroCreditoCliente(prestamo) ] ] : [], [ usaPago ? "FECHA DE PAGO:" : "FECHA DE ABONO:", ultimo ? fechaDiaCT(ultimo.fecha) : "—" ], ...esPagoInteres ? [] : [ [ "CUOTAS PAGADAS:", prestamo.soloInteres ? "Sin plazo" : cuotaRecibo + " de " + totalCuotas ] ], ...obtenerReciboMostrarMetodo() ? [ [ "MÉTODO DE PAGO:", ultimo ? {
+  const filas = [ [ "NOMBRE:", nombreParaRecibo(cliente.nombre) ], ...filaDocumentoRecibo(cliente), [ usaPago || adicional > 0 || pendAnteriores.length || multiExacto ? "PAGO RECIBIDO:" : "ABONO RECIBIDO:", pesos(multiExacto ? multiPago : pagoTotalConParcial ? valor : pendientePagado ? valor - pendientePagado : adicional ? valor - adicional : valor), "monto" ], ...esMoraRecibo ? [ [ "POR CONCEPTO DE:", esInteresMoraRecibo ? "Intereses" : "Posponer fecha" ] ] : [], ...esSoloInteresRecibo ? [ [ "POR CONCEPTO DE:", "Pago de intereses" ] ] : [], ...window.PY_MOSTRAR_TERMICO.abonadoA ? [ [ "ABONADO A:", concepto ] ] : [], ...pendientePagado ? [ [ "PENDIENTE PAGADO:", pesos(pendientePagado) ] ] : adicional ? [ [ "ABONO ADICIONAL:", pesos(adicional) ] ] : [], ...faltaCuota && !pendAnteriores.length ? [ [ numCuotaFalta ? "PENDIENTE DE CUOTA #" + numCuotaFalta + ":" : "PENDIENTE DE CUOTA:", pesos(faltaCuota) ] ] : [], ...pendAnteriores.length ? [ [ "SALDO ATRASADO:", pesos(pendAnteriores.reduce((t, x) => t + x[1], 0) + faltaCuota) ] ] : [], ...adicional && proximaCuotaPendiente(prestamo) ? [ [ "VALOR PRÓXIMA CUOTA:", pesos(pendienteDeCuota(prestamo, proximaCuotaPendiente(prestamo))) ] ] : [], ...numeroCreditoCliente(prestamo) ? [ [ "CRÉDITO:", "# " + numeroCreditoCliente(prestamo) ] ] : [], [ usaPago ? "FECHA DE PAGO:" : "FECHA DE ABONO:", ultimo ? fechaDiaCT(ultimo.fecha) : "—" ], ...esPagoInteres ? [] : [ [ "CUOTAS PAGADAS:", prestamo.soloInteres ? "Sin plazo" : cuotaRecibo + " de " + totalCuotas ] ], ...obtenerReciboMostrarMetodo() ? [ [ "MÉTODO DE PAGO:", ultimo ? {
     efectivo: "Efectivo",
     transferencia: "Transferencia"
-  }[ultimo.metodoPago] || ultimo.metodoPago || "Efectivo" : "—" ] ] : [], ...(mostrarReciboSaldo() || totalCuotas > 0 && !prestamo.soloInteres && cuotaRecibo / totalCuotas >= .5) && !ocultarSP || creditoPagado || esPagoInteres || prestamo.soloInteres ? [ [ "SALDO RESTANTE:", pesos(saldoReciboPrestamo(prestamo)), prestamo.soloInteres ? "negrita" : undefined ] ] : [], ...mostrarReciboProximo() && !ocultarSP ? [ [ esMoraRecibo ? "NUEVA FECHA DE PAGO:" : "PRÓXIMO PAGO:", (() => {
+  }[ultimo.metodoPago] || ultimo.metodoPago || "Efectivo" : "—" ] ] : [], ...(mostrarReciboSaldo() || totalCuotas > 0 && !prestamo.soloInteres && cuotaRecibo / totalCuotas >= .5) && !ocultarSP || creditoPagado || esPagoInteres || prestamo.soloInteres ? [ [ "SALDO RESTANTE:", pesos(saldoReciboPrestamo(prestamo)), prestamo.soloInteres ? "negrita" : undefined ] ] : [], ...mostrarReciboProximo() && !ocultarSP && !esInteresMoraRecibo ? [ [ esMoraRecibo ? "NUEVA FECHA DE PAGO:" : "PRÓXIMO PAGO:", (() => {
     let px = proximaCuotaPendiente(prestamo);
     if (esMoraRecibo && ultimo) {
       const nb = ultimo.cuota !== undefined && ultimo.cuota !== null ? ultimo.cuota : px ? px.numero : 0;
@@ -24615,6 +24619,8 @@ const abonoDeudaTotalEl = document.getElementById("abono-deuda-total");
 const inputValorAbono = document.getElementById("input-valor-abono");
 
 const selectAplicarAbono = document.getElementById("select-aplicar-abono");
+const esInteresMoraSel = () => selectAplicarAbono.value === "interes_mora";
+const modoAplicarSel = () => esInteresMoraSel() ? "mora" : selectAplicarAbono.value;
 
 const selectMetodoPago = document.getElementById("select-metodo-pago");
 
@@ -24728,14 +24734,14 @@ function recalcularResumenAbono() {
     return;
   }
   const valorIngresado = numeroDesdeCampo(inputValorAbono.value);
-  const modo = selectAplicarAbono.value;
+  const modo = modoAplicarSel();
   {
     const ex = excesoAbonoSoloInteres(prestamoEnDetalle, valorIngresado, modo);
     document.getElementById("resumen-exceso").style.display = ex > SI_TOLERANCIA ? "flex" : "none";
     document.getElementById("resumen-exceso-valor").textContent = formatearPesos(ex);
   }
   if (modo === "mora") {
-    resumenLabel1.textContent = "Recargo por mora:";
+    resumenLabel1.textContent = esInteresMoraSel() ? "Interés por mora:" : "Recargo por mora:";
     resumenValor1.textContent = formatearPesos(valorIngresado);
     resumenLinea2.style.display = "none";
     return;
@@ -24785,7 +24791,7 @@ function actualizarResumenFinalAbono() {
     let cuotaTxt = "—";
     const cuotaRef = cuotaSeleccionadaAbono();
     if (prestamoEnDetalle && cuotaRef) {
-      const modo = selectAplicarAbono.value;
+      const modo = modoAplicarSel();
       let nums = [];
       if (modo !== "mora" && valor > 0) {
         nums = repartirAbonoEntreCuotas(prestamoEnDetalle, valor, modo).filter(r => r.aplicarA !== "capital").map(r => r.cuota && r.cuota.numero != null ? r.cuota.numero : r.cuota).filter(n => n != null);
@@ -24800,7 +24806,7 @@ function actualizarResumenFinalAbono() {
     if (elProx) {
       let proxTxt = "—";
       if (prestamoEnDetalle) {
-        const modo = selectAplicarAbono.value;
+        const modo = modoAplicarSel();
         const abonadoPorCuota = {};
         if (modo !== "mora" && valor > 0) {
           repartirAbonoEntreCuotas(prestamoEnDetalle, valor, modo).forEach(r => {
@@ -24995,7 +25001,7 @@ btnGuardarAbono.addEventListener("click", async () => {
   const indice = prestamosGuardados.findIndex(p => p.id === prestamoEnDetalle.id);
   if (indice === -1) return;
   if (!prestamosGuardados[indice].pagos) prestamosGuardados[indice].pagos = [];
-  const modo = selectAplicarAbono.value;
+  const modo = modoAplicarSel();
   if (prestamosGuardados[indice].soloInteres && modo !== "mora") {
     const exceso = excesoAbonoSoloInteres(prestamosGuardados[indice], valorIngresado, modo);
     if (exceso > SI_TOLERANCIA) {
@@ -25007,7 +25013,7 @@ btnGuardarAbono.addEventListener("click", async () => {
   const fechaISO = new Date(inputFechaAbono.value + "T00:00:00").toISOString();
   const metodo = selectMetodoPago.value;
   const nota = inputNotaAbono.value.trim();
-  const conceptoSel = ((document.getElementById("select-concepto-abono") || {}).value || "").replace("auto", "");
+  const conceptoSel = esInteresMoraSel() ? "interes_mora" : ((document.getElementById("select-concepto-abono") || {}).value || "").replace("auto", "");
   const pagosCreados = [];
   if (modo === "mora") {
     const nuevoPago = {
@@ -25120,7 +25126,7 @@ function canvasVistaPreviaAbono() {
   }
   const real = prestamosGuardados.find(p => p.id === prestamoEnDetalle.id);
   if (!real) return null;
-  const modo = selectAplicarAbono.value;
+  const modo = modoAplicarSel();
   if (real.soloInteres && modo !== "mora") {
     const exceso = excesoAbonoSoloInteres(real, valorIngresado, modo);
     if (exceso > SI_TOLERANCIA) {
@@ -25133,7 +25139,7 @@ function canvasVistaPreviaAbono() {
   if (!copia.pagos) copia.pagos = [];
   const fechaISO = new Date(inputFechaAbono.value + "T00:00:00").toISOString();
   const metodo = selectMetodoPago.value, nota = inputNotaAbono.value.trim();
-  const conceptoSel = ((document.getElementById("select-concepto-abono") || {}).value || "").replace("auto", "");
+  const conceptoSel = esInteresMoraSel() ? "interes_mora" : ((document.getElementById("select-concepto-abono") || {}).value || "").replace("auto", "");
   const virtuales = [];
   if (modo === "mora") {
     virtuales.push({
@@ -25630,6 +25636,7 @@ function conceptoReciboSoloInteres(prestamo, pagos) {
 function conceptoAbono(pago) {
   const nombres = {
     pago_interes: "Pago de interés",
+    interes_mora: "Intereses",
     recargo_prorroga: "Recargo por prórroga de pago"
   };
   return pago && nombres[pago.concepto] || "";
@@ -25839,7 +25846,7 @@ function abrirEditarPago(prestamo, cuota, pago) {
   document.getElementById("texto-fecha-editar-pago").textContent = formatearFechaCorta(new Date(pago.fecha));
   document.getElementById("select-metodo-editar-pago").value = pago.metodoPago || "efectivo";
   document.getElementById("input-editar-pago-nota").value = pago.nota || "";
-  document.getElementById("select-aplicar-abono-editar").value = pago.aplicarA || "capital_interes";
+  document.getElementById("select-aplicar-abono-editar").value = pago.concepto === "interes_mora" ? "interes_mora" : pago.aplicarA || "capital_interes";
   document.getElementById("select-concepto-abono-editar").value = pago.concepto || "auto";
   screenDetallePrestamo.style.display = "none";
   bottomNav.style.display = "none";
@@ -25918,7 +25925,8 @@ document.getElementById("btn-guardar-editar-pago").addEventListener("click", () 
     fechaOriginal.setFullYear(anio, mes - 1, dia);
     pago.fecha = fechaOriginal.toISOString();
   }
-  const nuevoModo = document.getElementById("select-aplicar-abono-editar").value;
+  const nuevoModoSel = document.getElementById("select-aplicar-abono-editar").value;
+  const nuevoModo = nuevoModoSel === "interes_mora" ? "mora" : nuevoModoSel;
   const {interesPagado, capitalPagado} = calcularSplitEdicionPago(prestamo, cuota, pago, nuevoValor, nuevoModo);
   pago.monto = nuevoValor;
   pago.aplicarA = nuevoModo;
@@ -25926,7 +25934,7 @@ document.getElementById("btn-guardar-editar-pago").addEventListener("click", () 
   pago.capitalPagado = capitalPagado;
   pago.metodoPago = document.getElementById("select-metodo-editar-pago").value;
   pago.nota = document.getElementById("input-editar-pago-nota").value.trim();
-  pago.concepto = (document.getElementById("select-concepto-abono-editar").value || "").replace("auto", "");
+  pago.concepto = nuevoModoSel === "interes_mora" ? "interes_mora" : (document.getElementById("select-concepto-abono-editar").value || "").replace("auto", "");
   const todasPagadas = prestamo.soloInteres ? (prestamo.estado = "activo", sincronizarPrestamoSoloInteres(prestamo), 
   prestamoSoloInteresSaldado(prestamo)) : prestamo.plan.every(c => estaCuotaPagada(prestamo, c.numero));
   prestamo.estado = todasPagadas ? "finalizado" : "activo";
@@ -34121,7 +34129,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1337"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1338"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
