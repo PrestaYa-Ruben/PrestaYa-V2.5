@@ -28712,6 +28712,54 @@ function aplazarCuotaPH(prestamo, cuota, dia) {
   actualizarBadgePaganHoy();
 }
 
+function siguientesPendientesPH(prestamo, cuota) {
+  return (prestamo.plan || []).filter(c => c.numero > cuota.numero && c.fechaISO && !estaCuotaPagada(prestamo, c.numero));
+}
+
+function aplazarCuotaYSiguientesPH(prestamo, cuota, dia) {
+  const ap = leerAplazadasPH();
+  const co = leerCobradasPH();
+  const orig0 = claveFechaLocal(new Date(cuota.fechaISO));
+  const off = dia ? Math.round((new Date(dia + "T00:00:00") - new Date(orig0 + "T00:00:00")) / 864e5) : 0;
+  [ cuota ].concat(siguientesPendientesPH(prestamo, cuota)).forEach(c => {
+    const k = claveAplazadaPH(prestamo, c);
+    const o = claveFechaLocal(new Date(c.fechaISO));
+    if (!dia || off === 0) delete ap[k]; else {
+      const d = new Date(o + "T00:00:00");
+      d.setDate(d.getDate() + off);
+      ap[k] = { d: claveFechaLocal(d), o };
+    }
+    delete co[k];
+  });
+  guardarAplazadasPH(ap);
+  guardarCobradasPH(co);
+  generarDiasStripPaganHoy(paganHoyFechaSeleccionada);
+  renderizarPaganHoy();
+  actualizarBadgePaganHoy();
+}
+
+// v1337: al mover/volver una cuota, elegir si solo esta o esta y las siguientes del crédito
+function preguntarAlcanceAplazoPH(prestamo, cuota, dia) {
+  const sig = siguientesPendientesPH(prestamo, cuota);
+  const ap = leerAplazadasPH();
+  const hayQueRestaurar = !dia && sig.some(c => ap[claveAplazadaPH(prestamo, c)]);
+  if (!sig.length || (!dia && !hayQueRestaurar)) return aplazarCuotaPH(prestamo, cuota, dia);
+  const ov = document.createElement("div");
+  ov.className = "action-sheet-overlay ph-aplazar-ov";
+  const itm = (id, color, svg, txt, sub) => `<div class="action-sheet-item" id="${id}"><div class="icon-container ${color}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${svg}</svg></div><span>${txt}<br><small style="font-size:12.5px;opacity:.6;font-weight:400;">${sub}</small></span></div>`;
+  const n = sig.length;
+  ov.innerHTML = `<div class="action-sheet-wrap"><div class="action-sheet-card">
+      <div class="ph-ap-titulo">${dia ? "¿Qué cuotas mover?" : "¿Qué cuotas devolver a su día?"}</div>
+      ${itm("ph-al-una", "blue", '<circle cx="12" cy="12" r="9"></circle>', "Solo esta cuota", "Cuota " + cuota.numero)}
+      ${itm("ph-al-todas", "green", '<line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line>', "Esta y las siguientes", "Cuota " + cuota.numero + " y " + n + (n === 1 ? " cuota más" : " cuotas más") + " de este crédito")}
+    </div></div>`;
+  document.body.appendChild(ov);
+  const cerrar = () => ov.remove();
+  ov.addEventListener("click", e => { if (e.target === ov) cerrar(); });
+  ov.querySelector("#ph-al-una").addEventListener("click", () => { cerrar(); aplazarCuotaPH(prestamo, cuota, dia); });
+  ov.querySelector("#ph-al-todas").addEventListener("click", () => { cerrar(); aplazarCuotaYSiguientesPH(prestamo, cuota, dia); });
+}
+
 function abrirMenuAplazarPH(item) {
   const {prestamo, cuota, aplazada} = item;
   const ov = document.createElement("div");
@@ -28732,7 +28780,7 @@ function abrirMenuAplazarPH(item) {
   const sig = claveFechaLocal(vista) < manana ? manana : claveFechaLocal(vista);
   ov.querySelector("#ph-ap-manana").addEventListener("click", () => {
     cerrar();
-    aplazarCuotaPH(prestamo, cuota, sig);
+    preguntarAlcanceAplazoPH(prestamo, cuota, sig);
   });
   ov.querySelector("#ph-ap-otro").addEventListener("click", () => {
     const card = ov.querySelector(".action-sheet-card");
@@ -28770,7 +28818,7 @@ function abrirMenuAplazarPH(item) {
       };
       card.querySelectorAll(".ph-cal-d:not([disabled])").forEach(bt => bt.onclick = () => {
         cerrar();
-        aplazarCuotaPH(prestamo, cuota, bt.dataset.k);
+        preguntarAlcanceAplazoPH(prestamo, cuota, bt.dataset.k);
       });
     };
     pintar();
@@ -28843,7 +28891,7 @@ function abrirMenuAplazarPH(item) {
   const v = ov.querySelector("#ph-ap-volver");
   if (v) v.addEventListener("click", () => {
     cerrar();
-    aplazarCuotaPH(prestamo, cuota, null);
+    preguntarAlcanceAplazoPH(prestamo, cuota, null);
   });
 }
 
@@ -34073,7 +34121,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1336"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1337"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
