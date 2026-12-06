@@ -19719,13 +19719,30 @@ const ticketPrestamoOverlay = document.getElementById("ticket-prestamo-overlay")
 
 const ticketPrestamoImg = document.getElementById("ticket-prestamo-img");
 
-function abrirTicketPrestamo(prestamo) {
+let ticketPrestamoNombre = "resumen-credito.png", ticketPrestamoTitulo = "Resumen de crédito";
+
+async function abrirTicketPrestamo(prestamo) {
   const cliente = clientesGuardados.find(c => c.id === prestamo.clienteId);
-  canvasTicketActual = generarCanvasResumenPrestamo(prestamo, cliente);
+  const hayPagos = (prestamo.pagos || []).some(p => p && p.fecha);
+  try {
+    if (document.fonts && document.fonts.load) {
+      await Promise.race([ Promise.all([ document.fonts.load("14px 'Courier Prime'"), document.fonts.load("bold 30px 'Courier Prime'") ]), new Promise(r => setTimeout(r, 1200)) ]);
+    }
+  } catch (e) {}
+  // v1339: siempre el último recibo (último abono/pago registrado); sin pagos, el comprobante del crédito
+  if (hayPagos) {
+    canvasTicketActual = generarCanvasReciboTermico(prestamo);
+    ticketPrestamoNombre = "comprobante-de-pago.png";
+    ticketPrestamoTitulo = "Comprobante de pago";
+  } else {
+    canvasTicketActual = generarCanvasResumenPrestamo(prestamo, cliente);
+    ticketPrestamoNombre = "resumen-credito.png";
+    ticketPrestamoTitulo = "Resumen de crédito";
+  }
   abrirImagenCompartible({
     canvas: canvasTicketActual,
-    nombreArchivo: "resumen-credito.png",
-    titulo: "Resumen de crédito"
+    nombreArchivo: ticketPrestamoNombre,
+    titulo: ticketPrestamoTitulo
   });
 }
 
@@ -19744,7 +19761,7 @@ document.getElementById("btn-compartir-ticket-enviar").addEventListener("click",
     alert("No se pudo generar la imagen. Intenta de nuevo.");
     return;
   }
-  const nombreArchivo = "resumen-credito.png";
+  const nombreArchivo = ticketPrestamoNombre;
   const archivo = new File([ blob ], nombreArchivo, {
     type: "image/png"
   });
@@ -19754,7 +19771,7 @@ document.getElementById("btn-compartir-ticket-enviar").addEventListener("click",
     try {
       await navigator.share({
         files: [ archivo ],
-        title: "Resumen de crédito"
+        title: ticketPrestamoTitulo
       });
       return;
     } catch (err) {
@@ -22436,7 +22453,7 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
   const plan = prestamo.plan || [];
   const todos = (prestamo.pagos || []).filter(p => p && p.fecha);
   if (!partes || !partes.length) {
-    const ult = todos.slice().sort((a, b) => String(a.fecha).localeCompare(String(b.fecha))).pop();
+    const ult = todos.slice().sort((a, b) => (Number(a.id) || 0) - (Number(b.id) || 0) || String(a.fecha).localeCompare(String(b.fecha))).pop();
     partes = ult ? ult.lote ? todos.filter(p => p.lote === ult.lote) : [ ult ] : [];
   }
   const ultimo = partes[partes.length - 1];
@@ -22535,7 +22552,7 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
   const esAbonoCapital = !!(partes.length && partes.every(p => (Number(p.capitalPagado) || 0) > 0 && !(Number(p.interesPagado) > 0) && p.aplicarA !== "mora"));
   const esSoloInteresRecibo = !esMoraRecibo && partes.length > 0 && partes.every(p => p && p.aplicarA === "solo_interes");
   const usaPago = !!prestamo.soloInteres && !esAbonoCapital || esMoraRecibo;
-  const filas = [ [ "NOMBRE:", nombreParaRecibo(cliente.nombre) ], ...filaDocumentoRecibo(cliente), [ usaPago || adicional > 0 || pendAnteriores.length || multiExacto ? "PAGO RECIBIDO:" : "ABONO RECIBIDO:", pesos(multiExacto ? multiPago : pagoTotalConParcial ? valor : pendientePagado ? valor - pendientePagado : adicional ? valor - adicional : valor), "monto" ], ...esMoraRecibo ? [ [ "POR CONCEPTO DE:", esInteresMoraRecibo ? "Intereses" : "Posponer fecha" ] ] : [], ...esSoloInteresRecibo ? [ [ "POR CONCEPTO DE:", "Pago de intereses" ] ] : [], ...window.PY_MOSTRAR_TERMICO.abonadoA ? [ [ "ABONADO A:", concepto ] ] : [], ...pendientePagado ? [ [ "PENDIENTE PAGADO:", pesos(pendientePagado) ] ] : adicional ? [ [ "ABONO ADICIONAL:", pesos(adicional) ] ] : [], ...faltaCuota && !pendAnteriores.length ? [ [ numCuotaFalta ? "PENDIENTE DE CUOTA #" + numCuotaFalta + ":" : "PENDIENTE DE CUOTA:", pesos(faltaCuota) ] ] : [], ...pendAnteriores.length ? [ [ "SALDO ATRASADO:", pesos(pendAnteriores.reduce((t, x) => t + x[1], 0) + faltaCuota) ] ] : [], ...adicional && proximaCuotaPendiente(prestamo) ? [ [ "VALOR PRÓXIMA CUOTA:", pesos(pendienteDeCuota(prestamo, proximaCuotaPendiente(prestamo))) ] ] : [], ...numeroCreditoCliente(prestamo) ? [ [ "CRÉDITO:", "# " + numeroCreditoCliente(prestamo) ] ] : [], [ usaPago ? "FECHA DE PAGO:" : "FECHA DE ABONO:", ultimo ? fechaDiaCT(ultimo.fecha) : "—" ], ...esPagoInteres ? [] : [ [ "CUOTAS PAGADAS:", prestamo.soloInteres ? "Sin plazo" : cuotaRecibo + " de " + totalCuotas ] ], ...obtenerReciboMostrarMetodo() ? [ [ "MÉTODO DE PAGO:", ultimo ? {
+  const filas = [ [ "NOMBRE:", nombreParaRecibo(cliente.nombre) ], ...filaDocumentoRecibo(cliente), [ usaPago || adicional > 0 || pendAnteriores.length || multiExacto ? "PAGO RECIBIDO:" : "ABONO RECIBIDO:", pesos(multiExacto || pagoTotalConParcial ? valor : pendientePagado ? valor - pendientePagado : valor), "monto" ], ...esMoraRecibo ? [ [ "POR CONCEPTO DE:", esInteresMoraRecibo ? "Intereses" : "Posponer fecha" ] ] : [], ...esSoloInteresRecibo ? [ [ "POR CONCEPTO DE:", "Pago de intereses" ] ] : [], ...window.PY_MOSTRAR_TERMICO.abonadoA ? [ [ "ABONADO A:", concepto ] ] : [], ...pendientePagado ? [ [ "PENDIENTE PAGADO:", pesos(pendientePagado) ] ] : adicional ? [ [ "ADELANTO PROX. CUOTA:", pesos(adicional) ] ] : [], ...faltaCuota && !pendAnteriores.length ? [ [ numCuotaFalta ? "PENDIENTE DE CUOTA #" + numCuotaFalta + ":" : "PENDIENTE DE CUOTA:", pesos(faltaCuota) ] ] : [], ...pendAnteriores.length ? [ [ "SALDO ATRASADO:", pesos(pendAnteriores.reduce((t, x) => t + x[1], 0) + faltaCuota) ] ] : [], ...adicional && proximaCuotaPendiente(prestamo) ? [ [ "VALOR PRÓXIMA CUOTA:", pesos(pendienteDeCuota(prestamo, proximaCuotaPendiente(prestamo))) ] ] : [], ...numeroCreditoCliente(prestamo) ? [ [ "CRÉDITO:", "# " + numeroCreditoCliente(prestamo) ] ] : [], [ usaPago ? "FECHA DE PAGO:" : "FECHA DE ABONO:", ultimo ? fechaDiaCT(ultimo.fecha) : "—" ], ...esPagoInteres ? [] : [ [ "CUOTAS PAGADAS:", prestamo.soloInteres ? "Sin plazo" : cuotaRecibo + " de " + totalCuotas ] ], ...obtenerReciboMostrarMetodo() ? [ [ "MÉTODO DE PAGO:", ultimo ? {
     efectivo: "Efectivo",
     transferencia: "Transferencia"
   }[ultimo.metodoPago] || ultimo.metodoPago || "Efectivo" : "—" ] ] : [], ...(mostrarReciboSaldo() || totalCuotas > 0 && !prestamo.soloInteres && cuotaRecibo / totalCuotas >= .5) && !ocultarSP || creditoPagado || esPagoInteres || prestamo.soloInteres ? [ [ "SALDO RESTANTE:", pesos(saldoReciboPrestamo(prestamo)), prestamo.soloInteres ? "negrita" : undefined ] ] : [], ...mostrarReciboProximo() && !ocultarSP && !esInteresMoraRecibo ? [ [ esMoraRecibo ? "NUEVA FECHA DE PAGO:" : "PRÓXIMO PAGO:", (() => {
@@ -29433,7 +29450,7 @@ function obtenerUltimoPagoCliente(clienteId) {
   let resultado = null;
   prestamosGuardados.filter(p => p.clienteId === clienteId).forEach(prestamo => {
     pagosDe(prestamo).forEach(pago => {
-      if (!resultado || new Date(pago.fecha) > new Date(resultado.pago.fecha)) {
+      if (!resultado || (Number(pago.id) || 0) >= (Number(resultado.pago.id) || 0)) {
         resultado = {
           pago,
           prestamo
@@ -29463,7 +29480,7 @@ function proximaCuotaClienteInfo(clienteId) {
 
 function generarCanvasReciboCliente(cliente) {
   const ult = obtenerUltimoPagoCliente(cliente.id);
-  if (ult) return dibujarComprobanteTermico(datosComprobanteDePagos(ult.prestamo, [ ult.pago ]));
+  if (ult) return dibujarComprobanteTermico(datosComprobanteDePagos(ult.prestamo, ult.pago.lote ? pagosDe(ult.prestamo).filter(p => p.lote === ult.pago.lote) : [ ult.pago ]));
   return generarCanvasReciboClienteAnterior(cliente);
 }
 
@@ -34129,7 +34146,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1338"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1339"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
