@@ -21939,6 +21939,19 @@ function mostrarGloboCuota(ancla, prestamo, numero) {
     const ultima = pagos.reduce((m, p) => Math.max(m, new Date(p.fecha).getTime()), 0);
     etiqueta = "Pagado el " + (ultima ? fCorta(ultima) : "—");
     valor = sumaAbonadaCuota(prestamo, numero);
+    // v1340: lo que el cliente entregó de verdad: si el pago de esta cuota trajo un sobrante que cayó en cuotas aún pendientes, se suma
+    try {
+      const todos = (prestamo.pagos || []).filter(q => q && q.aplicarA !== "mora" && q.cuota != null);
+      const lotes = new Set(pagos.filter(p => p.lote != null).map(p => p.lote));
+      lotes.forEach(l => {
+        const partes = todos.filter(q => q.lote === l);
+        const pagadasLote = partes.map(q => q.cuota).filter(n => estaCuotaPagada(prestamo, n));
+        if (!pagadasLote.length || Math.max.apply(null, pagadasLote) !== numero) return;
+        partes.forEach(q => {
+          if (q.cuota > numero && !estaCuotaPagada(prestamo, q.cuota)) valor += Number(q.monto) || 0;
+        });
+      });
+    } catch (e) {}
     clase = "pagada";
   } else {
     valor = pendienteDeCuota(prestamo, cuota);
@@ -34146,7 +34159,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1339"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1340"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
