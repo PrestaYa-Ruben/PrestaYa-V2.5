@@ -7922,6 +7922,22 @@ html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spaci
 .stat-card.tinte-turquesa{ background:#E3F6F5; border-color:#7ED3CF; }
 .stat-card.tinte-turquesa .icon-container{ background:#C2EAE7; color:#1C9C95; }
 body.tinte-dashboard-activo .stat-card.tinte-indigo .icon-container, body.tinte-dashboard-activo .stat-card.tinte-turquesa .icon-container{ background:none; }
+/* v1344: modales de las mini tarjetas de Inicio: fondo borroso y congelado */
+html body #capital-hoy-overlay, html body #interes-hoy-overlay, html body #mora-hoy-overlay, html body #total-prestado-hoy-overlay{
+  -webkit-backdrop-filter:blur(14px) saturate(1.1) !important; backdrop-filter:blur(14px) saturate(1.1) !important;
+  background:rgba(15,23,42,0.30); touch-action:none; overscroll-behavior:none;
+}
+html body :is(#capital-hoy-overlay,#interes-hoy-overlay,#mora-hoy-overlay,#total-prestado-hoy-overlay) .confirm-modal-card{ touch-action:pan-y; overscroll-behavior:contain; }
+html.stat-modal-abierto, html.stat-modal-abierto body{ overflow:hidden !important; overscroll-behavior:none; }
+html.stat-modal-abierto body{ position:fixed; left:0; right:0; width:100%; }
+/* v1345: sin efecto de pulsación (push) en la tarjeta del crédito en Cliente */
+html body .card.loan-card-full, html body .card.loan-card-full:active, html body .card.loan-card-clickable, html body .card.loan-card-clickable:active, html body .loan-card-clickable:active{ transform:none !important; transition:none !important; -webkit-tap-highlight-color:transparent; }
+/* v1347: sin efecto de pulsación en las tarjetas de cliente */
+html body #screen-clientes#screen-clientes .card.client-row, html body #screen-clientes#screen-clientes .card.client-row:active, html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente, html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente:active, html body:not(.mo-x) #screen-clientes .client-row.client-row-cliente:active{ transform:none !important; transition:none !important; -webkit-tap-highlight-color:transparent; }
+html body #screen-busqueda#screen-busqueda .card.client-row, html body #screen-busqueda#screen-busqueda .card.client-row:active, html body #screen-busqueda#screen-busqueda .card.client-row.client-row-cliente, html body #screen-busqueda#screen-busqueda .card.client-row.client-row-cliente:active, html body:not(.mo-x) #screen-busqueda .client-row.client-row-cliente:active{ transform:none !important; transition:none !important; -webkit-tap-highlight-color:transparent; }
+html.ios .client-row:active, .client-row:active{ transform:none !important; }
+html body .card.loan-card-full .lto-pag{ cursor:default !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-tot-b .lto-v{ font-size:min(22px, 5.1vw) !important; font-weight:700 !important; }
 </style>
 
 </head>
@@ -9698,6 +9714,16 @@ body.tinte-dashboard-activo .stat-card.tinte-indigo .icon-container, body.tinte-
           <div class="mora-toggle-subtitle">Incluirla en el comprobante de este abono</div>
         </div>
         <button type="button" class="toggle-switch" id="toggle-proximo-abono" role="switch" aria-checked="false" aria-label="Incluir la fecha de próximo pago en el comprobante de este abono"></button>
+      </div>
+
+      <hr class="loan-divider">
+
+      <div class="mora-toggle-row sin-margen">
+        <div class="mora-toggle-text">
+          <div class="mora-toggle-title">Con interés</div>
+          <div class="mora-toggle-subtitle">Sumar al saldo restante el interés del siguiente período</div>
+        </div>
+        <button type="button" class="toggle-switch" id="toggle-interes-abono" role="switch" aria-checked="false" aria-label="Sumar al saldo restante el interés del siguiente período"></button>
       </div>
 
       <hr class="loan-divider">
@@ -20893,6 +20919,32 @@ function cerrarTotalPrestadoHoy() {
   totalPrestadoHoyOverlay.style.display = "none";
 }
 
+// v1344: congela la pantalla de atrás mientras está abierto un modal de las mini tarjetas de Inicio
+(function () {
+  const ids = [ "capital-hoy-overlay", "interes-hoy-overlay", "mora-hoy-overlay", "total-prestado-hoy-overlay" ];
+  const els = ids.map(i => document.getElementById(i)).filter(Boolean);
+  if (!els.length) return;
+  const raiz = document.documentElement;
+  let bloqueado = false, y = 0;
+  const abierto = () => els.some(e => e.style.display && e.style.display !== "none");
+  function revisar() {
+    const hay = abierto();
+    if (hay && !bloqueado) {
+      y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      document.body.style.top = (-y) + "px";
+      raiz.classList.add("stat-modal-abierto", "fondo-congelado");
+      bloqueado = true;
+    } else if (!hay && bloqueado) {
+      raiz.classList.remove("stat-modal-abierto", "fondo-congelado");
+      document.body.style.top = "";
+      window.scrollTo(0, y);
+      bloqueado = false;
+    }
+  }
+  const mo = new MutationObserver(revisar);
+  els.forEach(e => mo.observe(e, { attributes: true, attributeFilter: [ "style" ] }));
+})();
+
 document.getElementById("tarjeta-total-prestado-mini").addEventListener("click", () => {
   const per = (document.getElementById("periodo-seleccionado-valor") || {}).textContent || "";
   abrirTotalPrestadoHoy(prestamosOtorgadosRangoDashboard(), "Total Prestado — " + per);
@@ -21407,8 +21459,7 @@ function crearTarjetaPrestamo(prestamo, mostrarCliente) {
   }
   const progresoTocable = card.querySelector(".loan-progreso-tocable");
   if (progresoTocable) progresoTocable.addEventListener("click", e => {
-    e.stopPropagation();
-    abrirModalResumenCreditoCliente(prestamo);
+    e.stopPropagation(); // v1348: sin modal resumen
   });
   const clienteSello = clientesGuardados.find(c => c.id === prestamo.clienteId);
   if (clienteSello && clienteSello.alertaRiesgo && estadoVisual === "vencido") {
@@ -22278,7 +22329,7 @@ function crearTarjetaPrestamoDiseno(prestamo, diseno) {
       });
     };
     const ajustarPlanO = () => {
-      cardO.querySelectorAll(".lto-tile.t1 .lto-v, .lto-tile.t2 .lto-v, .lto-tile.t3 .lto-v, .lto-tile.t4 .lto-pill, .lto-tot .lto-v").forEach(v => {
+      cardO.querySelectorAll(".lto-tile.t1 .lto-v, .lto-tile.t2 .lto-v, .lto-tile.t3 .lto-v, .lto-tile.t4 .lto-pill, .lto-tot-a .lto-v").forEach(v => {
         v.style.setProperty("white-space", "nowrap", "important");
         const caja = v.parentElement;
         if (!caja || caja.clientWidth < 50) return;
@@ -22289,7 +22340,19 @@ function crearTarjetaPrestamoDiseno(prestamo, diseno) {
           v.style.setProperty("font-size", tam + "px", "important");
         }
       });
-      const vsO = Array.from(cardO.querySelectorAll(".lto-tile.t1 .lto-v, .lto-tile.t2 .lto-v, .lto-tile.t3 .lto-v, .lto-tile.t4 .lto-pill, .lto-tot .lto-v"));
+      // v1349: "Valor cuotas" con tamaño propio, mayor que el resto
+      cardO.querySelectorAll(".lto-tot-b .lto-v").forEach(v => {
+        v.style.setProperty("white-space", "nowrap", "important");
+        const caja = v.parentElement;
+        if (!caja || caja.clientWidth < 50) return;
+        v.style.removeProperty("font-size");
+        let tam = parseFloat(getComputedStyle(v).fontSize), guard = 0;
+        while ((v.scrollWidth > v.clientWidth + .5 || v.scrollWidth > caja.clientWidth + .5) && tam > 14 && guard++ < 60) {
+          tam -= .5;
+          v.style.setProperty("font-size", tam + "px", "important");
+        }
+      });
+      const vsO = Array.from(cardO.querySelectorAll(".lto-tile.t1 .lto-v, .lto-tile.t2 .lto-v, .lto-tile.t3 .lto-v, .lto-tile.t4 .lto-pill, .lto-tot-a .lto-v"));
       const tamsO = vsO.map(v => parseFloat(getComputedStyle(v).fontSize)).filter(n => n > 0);
       if (tamsO.length) {
         const mO = Math.min.apply(null, tamsO);
@@ -22383,7 +22446,7 @@ function crearTarjetaPrestamoDiseno(prestamo, diseno) {
     });
     cardO.querySelector(".lto-pag").addEventListener("click", e => {
       e.stopPropagation();
-      abrirModalResumenCreditoCliente(prestamo);
+      return; // v1348: el área del contador/barra de progreso ya no abre el modal resumen del crédito
     });
     cardO.querySelectorAll(".lto-seg[data-capital]").forEach(sg => sg.addEventListener("click", e => {
       e.stopPropagation();
@@ -23155,7 +23218,7 @@ function dibujarComprobanteTermico(datos) {
       ctx.fillStyle = TINTA;
       let xv = xe + 8;
       const disp = X1 - xv;
-      let fv = e[4] === "monto" ? "bold 16px " + SANS : e[4] === "negrita" ? "bold 15px " + SANS : e[4] === "chico" ? "11.5px " + SANS : "15px " + SANS;
+      let fv = e[4] === "monto" ? (e[2] === "PAGO RECIBIDO:" || e[2] === "ABONO RECIBIDO:" ? "bold 22px " : "bold 16px ") + SANS : e[4] === "negrita" ? "bold 15px " + SANS : e[4] === "chico" ? "11.5px " + SANS : "15px " + SANS;
       let px = parseFloat(fv.match(/([\d.]+)px/)[1]);
       while (ancho(e[3], fv) > disp && px > 9) {
         px -= .5;
@@ -25639,7 +25702,12 @@ const nombresAplicarA = {
 };
 
 function saldoReciboPrestamo(prestamo) {
-  if (prestamo && prestamo.soloInteres) return capitalPendienteSoloInteres(prestamo);
+  if (prestamo && prestamo.soloInteres) {
+    const cap = capitalPendienteSoloInteres(prestamo);
+    // v1349: "Con interés" suma al saldo el interés del siguiente período (solo créditos de solo interés)
+    if (cap > 0 && typeof mostrarReciboInteres === "function" && mostrarReciboInteres()) return cap + interesCuotaSoloInteres(cap, prestamo.tasa);
+    return cap;
+  }
   return saldoPendientePrestamo(prestamo);
 }
 
@@ -26653,6 +26721,26 @@ const RECIBO_PROXIMO_KEY = "prestapp_recibo_mostrar_proximo";
 
 const RECIBO_PUNTUALIDAD_KEY = "prestapp_recibo_mostrar_puntualidad";
 
+const RECIBO_INTERES_KEY = "prestapp_recibo_con_interes";
+
+let reciboInteresEnMemoria = false;
+
+function mostrarReciboInteres() {
+  try {
+    return localStorage.getItem(RECIBO_INTERES_KEY) === "1";
+  } catch (err) {
+    return reciboInteresEnMemoria;
+  }
+}
+
+function guardarReciboInteres(activo) {
+  try {
+    localStorage.setItem(RECIBO_INTERES_KEY, activo ? "1" : "0");
+  } catch (err) {
+    reciboInteresEnMemoria = activo;
+  }
+}
+
 let reciboSaldoEnMemoria = false;
 
 let reciboProximoEnMemoria = false;
@@ -26706,6 +26794,13 @@ function sincronizarTogglesSaldoComprobante() {
     toggleProximoAbono.classList.toggle("toggle-verde", proximoActivo);
     toggleProximoAbono.setAttribute("aria-checked", String(proximoActivo));
   }
+  const toggleInteresAbono = document.getElementById("toggle-interes-abono");
+  if (toggleInteresAbono) {
+    const interesActivo = mostrarReciboInteres();
+    toggleInteresAbono.classList.toggle("on", interesActivo);
+    toggleInteresAbono.classList.toggle("toggle-verde", interesActivo);
+    toggleInteresAbono.setAttribute("aria-checked", String(interesActivo));
+  }
   if (typeof aplicarTogglesRecibo === "function") {
     try {
       aplicarTogglesRecibo();
@@ -26730,6 +26825,11 @@ function guardarReciboProximo(activo) {
     reciboProximoEnMemoria = activo;
   }
 }
+
+document.getElementById("toggle-interes-abono").addEventListener("click", () => {
+  guardarReciboInteres(!mostrarReciboInteres());
+  sincronizarTogglesSaldoComprobante();
+});
 
 document.getElementById("toggle-proximo-abono").addEventListener("click", () => {
   guardarReciboProximo(!mostrarReciboProximo());
@@ -34172,7 +34272,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1343"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1351"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
