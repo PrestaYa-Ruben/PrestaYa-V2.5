@@ -7910,6 +7910,18 @@ html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spaci
 #screen-pagan-hoy .ph-bres-fecha{ font-size:13.5px; color:#9A5B00; }
 #screen-pagan-hoy .ph-bres-fecha.vencida{ color:#C0392B; }
 #screen-pagan-hoy .ph-bres-vacio{ padding:14px; color:#8A8F9C; font-size:14.5px; text-align:center; }
+/* v1341: método de pago en dos botones */
+.seg-metodo{ display:flex; gap:8px; }
+.seg-metodo-btn{ flex:1; height:46px; border-radius:12px; border:1.5px solid #D5DAE8; background:#fff; color:#4A5272; font-size:16px; font-weight:600; font-family:inherit; -webkit-tap-highlight-color:transparent; }
+.seg-metodo-btn:active{ transform:scale(.97); }
+.seg-metodo-btn.activo[data-m="efectivo"]{ background:linear-gradient(135deg,#3E9E61,#186634); border-color:#186634; color:#fff; }
+.seg-metodo-btn.activo[data-m="transferencia"]{ background:linear-gradient(135deg,#8B7CF6,#6C4FE0); border-color:#6C4FE0; color:#fff; }
+/* v1342: mini tarjetas Total prestado / Total recaudado */
+.stat-card.tinte-indigo{ background:#EFEBFD; border-color:#B7A9F0; }
+.stat-card.tinte-indigo .icon-container{ background:#DCD3FA; color:#6C4FE0; }
+.stat-card.tinte-turquesa{ background:#E3F6F5; border-color:#7ED3CF; }
+.stat-card.tinte-turquesa .icon-container{ background:#C2EAE7; color:#1C9C95; }
+body.tinte-dashboard-activo .stat-card.tinte-indigo .icon-container, body.tinte-dashboard-activo .stat-card.tinte-turquesa .icon-container{ background:none; }
 </style>
 
 </head>
@@ -8115,6 +8127,22 @@ html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spaci
 
   
   <section class="dashboard" id="dashboard-tarjetas-inicio">
+    <div class="card stat-card clickeable tinte-indigo" id="tarjeta-total-prestado-mini" role="button" aria-label="Ver a quién se le prestó en el período seleccionado">
+      <div class="icon-container blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+      </div>
+      <div class="value" id="dashboard-total-prestado-mini">$0</div>
+      <div class="label">Total Prestado</div>
+    </div>
+
+    <div class="card stat-card tinte-turquesa" id="tarjeta-total-recaudado-mini">
+      <div class="icon-container green">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+      </div>
+      <div class="value" id="dashboard-total-recaudado-mini">$0</div>
+      <div class="label">Total Recaudado</div>
+    </div>
+
     <div class="card stat-card clickeable tinte-morado" id="tarjeta-capital-cobrado" role="button" aria-label="Ver quién realizó abonos a capital hoy">
       <div class="icon-container blue">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="3"></circle><path d="M6 12h.01M18 12h.01"></path></svg>
@@ -8151,27 +8179,7 @@ html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spaci
   
   
   <div class="section-title titulo-estadisticas-inicio">Estadísticas</div>
-  <div class="card" id="tarjeta-total-prestado-recaudado" style="padding:20px 18px; margin:0 14px; position:relative;">
-    <div class="rp-cab-v671"><div class="rp-tit-v671"><span>Resumen del período</span><button type="button" class="info-tarjeta-btn" data-info-titulo="Total Prestado y Recaudado" data-info-texto="Total Prestado: la suma de los créditos nuevos otorgados en el período seleccionado (tocá el monto para ver a quién se le prestó). Total Recaudado: la suma de todos los abonos cobrados (efectivo + transferencia) en ese mismo período. Balance: Total Recaudado menos Total Prestado — en verde si recaudaste más de lo que prestaste en el período, en rojo si prestaste más de lo que recaudaste.">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-    </button></div><div class="grafico-ganancias-selector-mes selector-mes-tarjeta"><button type="button" id="btn-rp-mes-anterior" aria-label="Mes anterior"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button><span id="rp-mes-actual">—</span><button type="button" id="btn-rp-mes-siguiente" aria-label="Mes siguiente"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button></div></div>
-    <div class="loan-detail-grid" style="grid-template-columns:1fr 1fr;">
-      <div class="loan-detail-item" id="item-total-prestado-periodo" role="button" aria-label="Ver a quién se le prestó en este período" style="cursor:pointer;">
-        <div class="loan-detail-label">Total Prestado</div>
-        <div class="loan-detail-value" id="dashboard-total-prestado-periodo">$0</div>
-      </div>
-      <div class="loan-detail-item">
-        <div class="loan-detail-label">Total Recaudado</div>
-        <div class="loan-detail-value success" id="dashboard-total-recaudado-periodo">$0</div>
-      </div>
-    </div>
-    
-    <hr class="loan-divider" style="margin:16px 0;">
-    <div class="loan-detail-item">
-      <div class="loan-detail-label">Balance</div>
-      <div class="loan-detail-value success" id="dashboard-balance-periodo">$0</div>
-    </div>
-  </div>
+  
 
   
   <div class="card" id="tarjeta-comparativo-ganancias" style="padding:16px 16px 14px; margin:9px 14px 0;">
@@ -9639,7 +9647,11 @@ html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spaci
 
       <div class="form-field sin-margen">
         <label class="field-label" for="select-metodo-pago">Método de Pago</label>
-        <select class="field-input field-select campo-resaltado-suave campo-metodo-pago" id="select-metodo-pago">
+        <div class="seg-metodo" id="seg-metodo-pago" role="radiogroup" aria-label="Método de pago">
+          <button type="button" class="seg-metodo-btn activo" data-m="efectivo" role="radio" aria-checked="true">Efectivo</button>
+          <button type="button" class="seg-metodo-btn" data-m="transferencia" role="radio" aria-checked="false">Transferencia</button>
+        </div>
+        <select class="field-input field-select campo-resaltado-suave campo-metodo-pago" id="select-metodo-pago" style="display:none;" tabindex="-1" aria-hidden="true">
           <option value="efectivo" selected>Efectivo</option>
           <option value="transferencia">Transferencia</option>
         </select>
@@ -20279,9 +20291,32 @@ function capitalCobradoTotal() {
   return pagosCapitalHoy().reduce((total, item) => total + (item.pago.capitalPagado || 0), 0);
 }
 
+function prestamosOtorgadosRangoDashboard() {
+  return prestamosGuardados.filter(prestamo => {
+    if (!fechaEnRangoSeleccionado(prestamo.fecha + "T00:00:00")) return false;
+    const cliente = clientesGuardados.find(c => c.id === prestamo.clienteId);
+    if (rutasFiltroActivas && !(cliente && rutasFiltroActivas.has(cliente.ruta || ""))) return false;
+    return true;
+  }).map(prestamo => ({ prestamo, cliente: clientesGuardados.find(c => c.id === prestamo.clienteId) }));
+}
+
 function actualizarCapitalCobradoDashboard() {
   const elCapitalCobrado = document.getElementById("dashboard-capital-cobrado");
   if (elCapitalCobrado) animarValorPesos(elCapitalCobrado, capitalCobradoTotal());
+  // v1342: total prestado y total recaudado del período seleccionado
+  const elPrest = document.getElementById("dashboard-total-prestado-mini");
+  const elReca = document.getElementById("dashboard-total-recaudado-mini");
+  if (!elPrest && !elReca) return;
+  if (elPrest) animarValorPesos(elPrest, prestamosOtorgadosRangoDashboard().reduce((t, i) => t + (i.prestamo.valor || 0), 0));
+  if (elReca) {
+    let total = 0;
+    prestamosGuardados.forEach(prestamo => {
+      const cliente = clientesGuardados.find(c => c.id === prestamo.clienteId);
+      if (rutasFiltroActivas && !(cliente && rutasFiltroActivas.has(cliente.ruta || ""))) return;
+      pagosDe(prestamo).forEach(pago => { if (fechaEnRangoSeleccionado(pago.fecha)) total += pago.monto || 0; });
+    });
+    animarValorPesos(elReca, total);
+  }
 }
 
 const capitalHoyOverlay = document.getElementById("capital-hoy-overlay");
@@ -20791,9 +20826,6 @@ function actualizarMediosPagoDashboard() {
   const elTransferencia = document.getElementById("dashboard-medio-transferencia");
   const elEfectivo = document.getElementById("dashboard-medio-efectivo");
   const elTotal = document.getElementById("dashboard-medios-total");
-  const elTotalPrestado = document.getElementById("dashboard-total-prestado-periodo");
-  const elTotalRecaudado = document.getElementById("dashboard-total-recaudado-periodo");
-  const elBalance = document.getElementById("dashboard-balance-periodo");
   if (!elTransferencia || !elEfectivo || !elTotal) return;
   let efectivo = 0, transferencia = 0;
   const ahoraMdp = new Date;
@@ -20828,51 +20860,7 @@ function actualizarMediosPagoDashboard() {
   elEfectivo.classList.toggle("mdp-en-cero", !(efMes > 0));
   elTransferencia.classList.toggle("mdp-en-cero", !(trMes > 0));
   animarValorPesos(elTotal, efMes + trMes);
-  const rRp2 = rangoMesResumenPeriodo();
-  let totalRecaudado = 0;
-  prestamosGuardados.forEach(prestamo => {
-    const cliente = clientesGuardados.find(c => c.id === prestamo.clienteId);
-    if (rutasFiltroActivas && !(cliente && rutasFiltroActivas.has(cliente.ruta || ""))) return;
-    pagosDe(prestamo).forEach(pago => {
-      const t = new Date(pago.fecha).getTime();
-      if (t >= rRp2.ini && t <= rRp2.fin) totalRecaudado += pago.monto || 0;
-    });
-  });
-  const elMesRp = document.getElementById("rp-mes-actual");
-  if (elMesRp) elMesRp.textContent = textoCapsula(rpModo, rangoMesResumenPeriodo().base);
-  const btnSigRp = document.getElementById("btn-rp-mes-siguiente");
-  if (btnSigRp) btnSigRp.disabled = (rpOffsetMes || 0) >= 0;
-  if (elTotalRecaudado) animarValorPesos(elTotalRecaudado, totalRecaudado);
-  const totalPrestado = prestamosOtorgadosPeriodo().reduce((s, item) => s + (item.prestamo.valor || 0), 0);
-  if (elTotalPrestado) animarValorPesos(elTotalPrestado, totalPrestado);
-  if (elBalance) {
-    const balance = totalRecaudado - totalPrestado;
-    elBalance.textContent = formatearPesosConSigno(balance);
-    elBalance.classList.toggle("danger", balance < 0);
-    elBalance.classList.toggle("success", balance >= 0);
-  }
 }
-
-document.getElementById("rp-mes-actual").addEventListener("click", e => {
-  e.stopPropagation();
-  rpModo = rpModo === "mes" ? "dia" : "mes";
-  rpOffsetMes = 0;
-  actualizarMediosPagoDashboard();
-});
-
-document.getElementById("btn-rp-mes-anterior").addEventListener("click", e => {
-  e.stopPropagation();
-  rpOffsetMes -= 1;
-  actualizarMediosPagoDashboard();
-});
-
-document.getElementById("btn-rp-mes-siguiente").addEventListener("click", e => {
-  e.stopPropagation();
-  if (rpOffsetMes < 0) {
-    rpOffsetMes += 1;
-    actualizarMediosPagoDashboard();
-  }
-});
 
 const totalPrestadoHoyOverlay = document.getElementById("total-prestado-hoy-overlay");
 
@@ -20880,11 +20868,11 @@ const totalPrestadoHoyCard = document.getElementById("total-prestado-hoy-card");
 
 const totalPrestadoHoyLista = document.getElementById("total-prestado-hoy-lista");
 
-function abrirTotalPrestadoHoy() {
-  const items = prestamosOtorgadosPeriodo();
+function abrirTotalPrestadoHoy(itemsParam, tituloParam) {
+  const items = Array.isArray(itemsParam) ? itemsParam : prestamosOtorgadosPeriodo();
   totalPrestadoHoyLista.innerHTML = "";
   const tituloEl = totalPrestadoHoyCard.querySelector(".confirm-modal-title");
-  if (tituloEl) tituloEl.textContent = "Total Prestado — " + textoMesResumenPeriodo();
+  if (tituloEl) tituloEl.textContent = typeof tituloParam === "string" ? tituloParam : "Total Prestado — " + textoMesResumenPeriodo();
   if (items.length === 0) {
     totalPrestadoHoyLista.innerHTML = '<div class="mora-hoy-vacio">No se otorgaron créditos nuevos en este período.</div>';
   } else {
@@ -20905,7 +20893,10 @@ function cerrarTotalPrestadoHoy() {
   totalPrestadoHoyOverlay.style.display = "none";
 }
 
-document.getElementById("item-total-prestado-periodo").addEventListener("click", abrirTotalPrestadoHoy);
+document.getElementById("tarjeta-total-prestado-mini").addEventListener("click", () => {
+  const per = (document.getElementById("periodo-seleccionado-valor") || {}).textContent || "";
+  abrirTotalPrestadoHoy(prestamosOtorgadosRangoDashboard(), "Total Prestado — " + per);
+});
 
 document.getElementById("btn-cerrar-total-prestado-hoy").addEventListener("click", cerrarTotalPrestadoHoy);
 
@@ -32672,7 +32663,29 @@ prepararSelectNativo(document.getElementById("select-concepto-abono"));
 
 prepararSelectNativo(document.getElementById("select-concepto-abono-editar"));
 
-prepararSelectNativo(document.getElementById("select-metodo-pago"));
+(function () {
+  const sel = document.getElementById("select-metodo-pago");
+  const seg = document.getElementById("seg-metodo-pago");
+  if (!sel || !seg) return;
+  const pintar = () => seg.querySelectorAll(".seg-metodo-btn").forEach(b => {
+    const on = b.dataset.m === sel.value;
+    b.classList.toggle("activo", on);
+    b.setAttribute("aria-checked", on ? "true" : "false");
+  });
+  const desc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+  Object.defineProperty(sel, "value", {
+    configurable: true,
+    get() { return desc.get.call(this); },
+    set(v) { desc.set.call(this, v); pintar(); }
+  });
+  seg.addEventListener("click", e => {
+    const b = e.target.closest(".seg-metodo-btn");
+    if (!b) return;
+    sel.value = b.dataset.m;
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  pintar();
+})();
 
 prepararSelectNativo(document.getElementById("select-tipo-interes"));
 
@@ -34159,7 +34172,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1340"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1343"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
