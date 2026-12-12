@@ -17910,6 +17910,26 @@ function fechaTeoricaCuotaSoloInteres(prestamo, numero) {
   return sumarPasosFrecuenciaSoloInteres(inicio, prestamo.frecuencia, i + 1);
 }
 
+// v1374: "Posponer fecha" / "Interés por mora" → la cuota y las siguientes se corren un periodo
+function posponerFechasCuotas(prestamo, numeroCuota) {
+  if (!prestamo || prestamo.soloInteres) return;
+  (prestamo.plan || []).forEach(c => {
+    if (c.numero < numeroCuota || estaCuotaPagada(prestamo, c.numero)) return;
+    const f = new Date(c.fechaISO);
+    if (isNaN(f)) return;
+    if (!c.fechaOriginalISO) c.fechaOriginalISO = c.fechaISO;
+    const fr = prestamo.frecuencia;
+    if (fr === "diario") f.setDate(f.getDate() + 1); else if (fr === "semanal") f.setDate(f.getDate() + 7); else if (fr === "catorcena") f.setDate(f.getDate() + 14); else if (fr === "quincenal") f.setDate(f.getDate() + 15); else {
+      const d = f.getDate();
+      f.setDate(1);
+      f.setMonth(f.getMonth() + 1);
+      f.setDate(Math.min(d, new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate()));
+    }
+    c.fechaISO = f.toISOString();
+    c.fechaTexto = formatearFechaCorta(f);
+  });
+}
+
 function sumarPasosFrecuenciaSoloInteres(base, frecuencia, pasos) {
   if (frecuencia === "diario") return new Date(base.getFullYear(), base.getMonth(), base.getDate() + pasos);
   if (frecuencia === "semanal") return new Date(base.getFullYear(), base.getMonth(), base.getDate() + pasos * 7);
@@ -18787,11 +18807,56 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
   const cliente = opc.cliente || (typeof clienteEnDetalle !== "undefined" && clienteEnDetalle ? clienteEnDetalle : null);
   const nombre = cliente && cliente.nombre ? cliente.nombre : "Cliente";
   const n = plan.length;
+  const guardado = !!opc.prestamo;
+  const pagada = num => guardado && estaCuotaPagada(opc.prestamo, num);
+  const nPagadas = guardado ? plan.filter(c => pagada(c.numero)).length : 0;
   const MAXP = 12;
   const altoFila = 38, pasoFila = 46;
   const yCard1 = 187, altoCard1 = 275;
   const yCard2 = yCard1 + altoCard1 + 17;
-  const altoCard2 = 48 + n * pasoFila - (pasoFila - altoFila) + 14;
+  const hist = !!opc.historial && guardado;
+  const aISO = f => { f = String(f || ""); return f.length === 10 ? f + "T00:00:00" : f; };
+  let filas = [];
+  if (hist) {
+    const pr = opc.prestamo;
+    const pagos = pagosDe(pr).slice().sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+    const esExtra = p => {
+      if (p.lote == null || p.aplicarA === "mora" || p.cuota == null) return false;
+      const h = pagos.filter(q => q.lote === p.lote && q.cuota != null && q.aplicarA !== "mora");
+      return p.cuota !== Math.min.apply(null, h.map(q => q.cuota)) && !estaCuotaPagada(pr, p.cuota);
+    };
+    const nombreCorto = p => {
+      if (esExtra(p)) return "Abono adicional";
+      if (p.concepto === "pago_interes") return "Pago interés";
+      if (p.aplicarA === "mora" || p.concepto === "recargo_prorroga") return "Prórroga";
+      return { capital_interes: "Pagado", solo_interes: "Solo interés", solo_capital: "Solo capital", abono: "Abono", capital: "Abono a capital" }[p.aplicarA] || "Pagado";
+    };
+    pagos.forEach(p => {
+      const mora = p.concepto === "recargo_prorroga" || p.aplicarA === "mora" && p.concepto !== "pago_interes";
+      const abono = !mora && (p.aplicarA === "abono" || esExtra(p));
+      const sinCuota = p.aplicarA === "mora" || esExtra(p) || p.cuota == null;
+      const parcial = !sinCuota && !mora && !abono && (p.aplicarA === "capital_interes" || !p.aplicarA) && !estaCuotaPagada(pr, p.cuota);
+      filas.push({ izq: sinCuota ? (mora ? "Prórroga" : (p.cuota != null ? "Abono C." + p.cuota : "Abono")) : "Cuota " + p.cuota, fecha: fmt(aISO(p.fecha)), monto: formatearPesos(p.monto), pill: parcial ? "Abono parcial" : nombreCorto(p), tono: mora ? "rojo" : (abono || parcial) ? "azul" : "verde" });
+      // v1371: abono parcial → línea con lo que falta de esa cuota
+      if (!sinCuota && !mora) {
+        const cq = plan.find(c => c.numero === p.cuota);
+        const ultimo = pagos.filter(q => q.cuota === p.cuota && q.aplicarA !== "mora" && !esExtra(q)).pop() === p;
+        if (cq && ultimo && !estaCuotaPagada(pr, cq.numero)) {
+          const falta = Math.max(0, Math.round(cq.total - sumaAbonadaCuota(pr, cq.numero)));
+          if (falta > 0) filas.push({ izq: "Cuota " + cq.numero, fecha: "Falta", monto: formatearPesos(falta), pill: cuotaVencida(pr, cq) ? "Vencida" : "Pendiente", tono: cuotaVencida(pr, cq) ? "rojo" : "gris" });
+        }
+      }
+    });
+    (datos.soloInteres ? [] : plan).filter(c => !estaCuotaPagada(pr, c.numero) && !pagos.some(p => p.cuota === c.numero && p.aplicarA !== "mora" && !esExtra(p))).forEach(c => {
+      const abon = Math.min(c.total, sumaAbonadaCuota(pr, c.numero));
+      const resta = Math.max(0, Math.round(c.total - abon));
+      filas.push({ izq: "Cuota " + c.numero, fecha: (abon > 0 ? "Falta" : "Vence: " + fmt(c.fechaISO)), monto: formatearPesos(abon > 0 ? resta : c.total), pill: cuotaVencida(pr, c) ? "Vencida" : "Pendiente", tono: cuotaVencida(pr, c) ? "rojo" : "gris" });
+    });
+    if (!filas.length) filas.push({ izq: "—", fecha: "Sin pagos aún", monto: "—", pill: "Pendiente", tono: "gris" });
+  } else {
+    filas = plan.map(c => ({ izq: "Cuota " + c.numero, fecha: "Vence: " + fmt(c.fechaISO), monto: formatearPesos(c.total), pill: pagada(c.numero) ? "Pagada" : "Por Pagar", tono: pagada(c.numero) ? "verde" : "gris" }));
+  }
+  const altoCard2 = 48 + filas.length * pasoFila - (pasoFila - altoFila) + 14;
   const yContacto = yCard2 + altoCard2 + 17;
   const alto = yContacto + 52 + 26;
   const canvas = document.createElement("canvas");
@@ -18849,9 +18914,9 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
   ctx.font = "800 34px " + SANS;
   const t1 = esPresta ? "Presta" : nombreNeg, t2 = esPresta ? "Ya" : "";
   const w1 = ctx.measureText(t1).width, w2 = ctx.measureText(t2).width;
-  const wIcono = esPresta ? 42 : 0;
+  const wIcono = 0;
   let xl = (W - (wIcono + w1 + w2)) / 2;
-  if (esPresta) {
+  if (false) {
     // icono: mano con gráfica ascendente
     ctx.save();
     ctx.translate(xl, 28);
@@ -18896,9 +18961,9 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
   ctx.fillStyle = gh;
   trazarRectEsquinasSuperiores(ctx, 0, 84, W, 86, 24);
   ctx.fill();
-  texto("PLAN DE PAGOS", W / 2, 128, "800 29px " + SANS, "#FFFFFF", "center");
+  texto(opc.historial ? "HISTORIAL DE PAGOS" : "PLAN DE PAGOS", W / 2, 128, "800 29px " + SANS, "#FFFFFF", "center");
   const codigo = String(opc.codigo || codigoResumenCredito(datos) || "").split("-").pop();
-  texto("Cronograma de Cuotas • Crédito #" + codigo, W / 2, 152, "400 15px " + SANS, "rgba(255,255,255,.9)", "center");
+  texto((opc.historial ? "Registro de pagos • Crédito #" : "Cronograma de Cuotas • Crédito #") + codigo, W / 2, 152, "400 15px " + SANS, "rgba(255,255,255,.9)", "center");
   // tarjeta 1
   tarjeta(X0, yCard1, CW, altoCard1, 20);
   const cx = X0 + 15, cw = CW - 30;
@@ -18953,8 +19018,14 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
   const x3 = cx + 2 * (wS + gS);
   texto("Estado del plan", x3 + 12, yS + 22, "400 13px " + SANS, GRIS);
   calendario(x3 + 12, yS + 33, 22, TEAL);
-  texto("Activo /", x3 + 40, yS + 45, "800 14.5px " + SANS, "#14264A");
-  texto("Programado", x3 + 40, yS + 61, "800 14.5px " + SANS, "#14264A");
+  if (guardado) {
+    const todas = n > 0 && nPagadas >= n && !datos.soloInteres;
+    texto(todas ? "Pagado" : "Activo", x3 + 40, yS + 45, "800 14.5px " + SANS, todas ? "#1E7A45" : "#14264A");
+    texto(nPagadas + " de " + n + " pagadas", x3 + 40, yS + 61, "400 12.5px " + SANS, GRIS);
+  } else {
+    texto("Activo /", x3 + 40, yS + 45, "800 14.5px " + SANS, "#14264A");
+    texto("Programado", x3 + 40, yS + 61, "800 14.5px " + SANS, "#14264A");
+  }
   // línea de tiempo
   const yT = yS + hS + 28;
   const dots = Math.min(n, MAXP);
@@ -18966,7 +19037,7 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
   };
   for (let i = 0; i < dots - 1; i++) {
     const xa = xA + (xB - xA) * i / (dots - 1), xb = xA + (xB - xA) * (i + 1) / (dots - 1);
-    ctx.strokeStyle = i === dots - 2 && dots > 2 ? "#D5DBE5" : mezcla(i / Math.max(dots - 1, 1));
+    ctx.strokeStyle = guardado ? (pagada(idx(i + 1) + 1) ? mezcla(i / Math.max(dots - 1, 1)) : "#D5DBE5") : (i === dots - 2 && dots > 2 ? "#D5DBE5" : mezcla(i / Math.max(dots - 1, 1)));
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(xa, yT);
@@ -18975,7 +19046,8 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
   }
   for (let i = 0; i < dots; i++) {
     const x = dots === 1 ? (xA + xB) / 2 : xA + (xB - xA) * i / (dots - 1);
-    const col = mezcla(i / Math.max(dots - 1, 1));
+    const okPag = guardado && pagada(idx(i) + 1);
+    const col = guardado ? (okPag ? "#157F82" : "#C3CCD9") : mezcla(i / Math.max(dots - 1, 1));
     ctx.fillStyle = "rgba(160,175,200,.35)";
     ctx.beginPath();
     ctx.arc(x, yT, 10.5, 0, Math.PI * 2);
@@ -18984,12 +19056,23 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
     ctx.beginPath();
     ctx.arc(x, yT, 8, 0, Math.PI * 2);
     ctx.fill();
+    if (okPag) {
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(x - 3.6, yT + 0.2);
+      ctx.lineTo(x - 1, yT + 2.8);
+      ctx.lineTo(x + 3.8, yT - 2.6);
+      ctx.stroke();
+    }
     texto(String(idx(i) + 1), x, yT + 28, "400 13px " + SANS, GRIS, "center");
   }
   // tarjeta 2: calendario
   tarjeta(X0, yCard2, CW, altoCard2, 20);
-  texto("CALENDARIO DE PAGOS", cx + 1, yCard2 + 33, "800 17px " + SANS, "#14264A");
-  plan.forEach((cuota, i) => {
+  texto(hist ? "HISTORIAL DE PAGOS" : "CALENDARIO DE PAGOS", cx + 1, yCard2 + 33, "800 17px " + SANS, "#14264A");
+  filas.forEach((f, i) => {
     const y = yCard2 + 48 + i * pasoFila;
     ctx.fillStyle = "#FFFFFF";
     rr(cx, y, cw, altoFila, 12);
@@ -18999,14 +19082,16 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
     rr(cx, y, cw, altoFila, 12);
     ctx.stroke();
     const ym = y + altoFila / 2 + 5.5;
-    texto("Cuota " + cuota.numero, cx + 13, ym, "800 16px " + SANS, "#0F1B33");
+    texto(f.izq, cx + 13, ym, "800 " + (f.izq.length > 8 ? 14 : 16) + "px " + SANS, "#0F1B33");
     calendario(cx + 93, y + 10, 17, "#7B8794");
-    texto("Vence: " + fmt(cuota.fechaISO), cx + 114, ym - 0.5, "400 14.5px " + SANS, GRIS);
-    texto(formatearPesos(cuota.total), cx + cw - 95, ym, "800 16px " + SANS, "#0F1B33", "right");
-    ctx.fillStyle = "#E7EBF2";
-    rr(cx + cw - 82, y + 5, 70, 28, 14);
+    texto(f.fecha, cx + 114, ym - 0.5, "400 " + (hist ? 13 : 14.5) + "px " + SANS, GRIS);
+    const wP = hist ? 104 : 70;
+    texto(f.monto, cx + cw - wP - 25, ym, "800 16px " + SANS, "#0F1B33", "right");
+    const T = { verde: [ "#DDF3E4", "#1E7A45" ], azul: [ "#DCEAFB", "#1D4FA8" ], rojo: [ "#FBE0E0", "#B3261E" ], gris: [ "#E7EBF2", "#1F2F4D" ] }[f.tono];
+    ctx.fillStyle = T[0];
+    rr(cx + cw - wP - 12, y + 5, wP, 28, 14);
     ctx.fill();
-    texto("Por Pagar", cx + cw - 47, y + 24, "500 12px " + SANS, "#1F2F4D", "center");
+    texto(f.pill, cx + cw - 12 - wP / 2, y + 24, (f.tono === "gris" ? "500 " : "700 ") + (hist ? 11.5 : 12) + "px " + SANS, T[1], "center");
   });
   // contacto
   tarjeta(X0, yContacto, CW, 52, 16);
@@ -19077,6 +19162,14 @@ function datosCabeceraTabla(prestamo, cliente, titulo) {
 }
 
 function generarCanvasHistorialCredito(prestamo, cliente) {
+  // v1369: mismo diseño nuevo que el Plan de Pagos
+  return generarCanvasDetalleCredito({
+    valor: prestamo.valor, fecha: prestamo.fecha, frecuencia: prestamo.frecuencia,
+    soloInteres: !!prestamo.soloInteres
+  }, prestamo.plan || [], { cliente: cliente, codigo: prestamo.codigo, prestamo: prestamo, historial: true });
+}
+
+function generarCanvasHistorialCreditoViejo(prestamo, cliente) {
   const d = datosCabeceraTabla(prestamo, cliente, "HISTORIAL DE PAGOS");
   const pagos = pagosDe(prestamo).slice().sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
   const esExtra = p => {
@@ -19311,7 +19404,7 @@ function generarCanvasCronograma(prestamo, cliente) {
   return generarCanvasDetalleCredito({
     valor: prestamo.valor, fecha: prestamo.fecha, frecuencia: prestamo.frecuencia,
     soloInteres: !!prestamo.soloInteres
-  }, prestamo.plan || [], { cliente: cliente, codigo: prestamo.codigo });
+  }, prestamo.plan || [], { cliente: cliente, codigo: prestamo.codigo, prestamo: prestamo });
 }
 
 function generarCanvasCronogramaViejo(prestamo, cliente) {
@@ -22951,7 +23044,8 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
     let px = proximaCuotaPendiente(prestamo);
     if (esMoraRecibo && ultimo) {
       const nb = ultimo.cuota !== undefined && ultimo.cuota !== null ? ultimo.cuota : px ? px.numero : 0;
-      const sig = plan.find(c => c.numero > nb && !estaCuotaPagada(prestamo, c.numero));
+      const cur = plan.find(c => c.numero === nb && !estaCuotaPagada(prestamo, c.numero));
+      const sig = cur && cur.fechaOriginalISO ? cur : plan.find(c => c.numero > nb && !estaCuotaPagada(prestamo, c.numero));
       if (sig) px = sig;
     }
     return px ? esMoraRecibo ? fechaDiaCT(px.fechaISO).toUpperCase() : fechaDiaCT(px.fechaISO) : esMoraRecibo ? "CRÉDITO AL DÍA" : "Crédito al día";
@@ -25530,6 +25624,7 @@ btnGuardarAbono.addEventListener("click", async () => {
     };
     prestamosGuardados[indice].pagos.push(nuevoPago);
     pagosCreados.push(nuevoPago);
+    posponerFechasCuotas(prestamosGuardados[indice], cuotaInicial.numero);
   } else {
     const reparto = repartirAbonoEntreCuotas(prestamosGuardados[indice], valorIngresado, modo);
     const loteAbono = Date.now();
@@ -25654,6 +25749,7 @@ function canvasVistaPreviaAbono() {
       nota,
       concepto: conceptoSel
     });
+    posponerFechasCuotas(copia, cuotaInicial.numero);
   } else {
     const lote = Date.now();
     repartirAbonoEntreCuotas(copia, valorIngresado, modo).forEach((parte, i) => {
@@ -34688,7 +34784,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1367"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1374"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
