@@ -7938,6 +7938,78 @@ html body #screen-busqueda#screen-busqueda .card.client-row, html body #screen-b
 html.ios .client-row:active, .client-row:active{ transform:none !important; }
 html body .card.loan-card-full .lto-pag{ cursor:default !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-tot-b .lto-v{ font-size:min(22px, 5.1vw) !important; font-weight:700 !important; }
+/* v1352: fila sobre la barra = Total a pagar | Ha pagado | Debe */
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-pag-t.lto-pag-d{ border-right:0 !important; padding-right:0 !important; padding-left:8px; align-items:flex-end !important; text-align:right; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-pag-t.lto-pag-d .lto-hp-v{ color:#C53030 !important; }
+/* v1353 */
+html body .section-header.cab-creditos-oculta{ padding-bottom:8px !important; margin-bottom:0 !important; min-height:0 !important; }
+html body #tabs-historial-creditos{ display:flex !important; flex-wrap:nowrap !important; align-items:stretch !important; gap:8px !important; overflow:visible !important; }
+html body #tabs-historial-creditos .tab-button, html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente{
+  flex:1 1 0 !important; min-width:0 !important; width:auto !important; border-radius:10px !important;
+  padding:10px 4px !important; font-size:12.5px !important; line-height:1.15; text-align:center; white-space:nowrap !important;
+  display:flex !important; align-items:center; justify-content:center; gap:4px !important; overflow:hidden; text-overflow:ellipsis;
+}
+html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente svg{ width:13px !important; height:13px !important; flex:0 0 auto; }
+html body #tabs-historial-creditos #btn-orden-creditos{ flex:0 0 auto !important; }
+html body #tabs-historial-creditos .tab-button, html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente{ font-size:12px !important; letter-spacing:0 !important; word-spacing:0 !important; padding:10px 3px !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="activo"]{ flex:1.55 1 0 !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="finalizado"]{ flex:1 1 0 !important; }
+html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente{ flex:1.25 1 0 !important; }
+/* v1354: colores de selección */
+html body #tabs-historial-creditos .tab-button[data-estado="activo"].active{ background:#D6E8FB !important; color:#1A365D !important; border-color:#A9CCF3 !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="finalizado"].active{ background:#D5F1E1 !important; color:#1B6B3F !important; border-color:#9ED8B5 !important; }
+html body .section-header.cab-creditos-oculta{ padding-bottom:0 !important; margin-bottom:-4px !important; }
+/* v1355 */
+html body #screen-detalle-cliente .section-title.section-title-creditos{ font-size:25px !important; font-weight:800 !important; line-height:1.15; }
+html body #tabs-historial-creditos .tab-button[data-estado="activo"].active{ color:#0A3A94 !important; font-weight:800 !important; box-shadow:inset 6px 0 0 #2F6FD6, 0 1.5px 0 rgba(20,30,80,.22), 0 2px 5px rgba(20,30,80,.14) !important; padding-left:8px !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="finalizado"].active{ box-shadow:inset 6px 0 0 #2E9E5F, 0 1.5px 0 rgba(20,60,40,.22), 0 2px 5px rgba(20,60,40,.14) !important; padding-left:8px !important; }
+html body .section-header.cab-creditos-oculta{ margin-top:18px !important; }
+/* v1357 */
+html body #tabs-historial-creditos .tab-button, html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente{ min-height:48px !important; padding-top:14px !important; padding-bottom:14px !important; font-size:13px !important; }
+html body #tabs-historial-creditos{ gap:6px !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="activo"]{ flex:1.6 1 0 !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="activo"].active, html body #tabs-historial-creditos .tab-button[data-estado="finalizado"].active{ padding-left:9px !important; }
+html body #tabs-historial-creditos .tab-button, html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente{ font-size:12.5px !important; padding-left:2px !important; padding-right:2px !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="activo"]{ flex:1.75 1 0 !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="finalizado"]{ flex:.95 1 0 !important; }
+html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente{ flex:1.3 1 0 !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="activo"].active, html body #tabs-historial-creditos .tab-button[data-estado="finalizado"].active{ padding-left:8px !important; }
+html body #tabs-historial-creditos .tab-button, html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente{ font-size:min(12.5px, 3.25vw) !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="activo"]{ flex:1.55 1 0 !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="finalizado"]{ flex:1 1 0 !important; }
+/* v1358: botones de créditos con la apariencia de la imagen de referencia */
+html body #tabs-historial-creditos{ gap:8px !important; }
+html body #tabs-historial-creditos .tab-button, html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente{
+  flex:1 1 0 !important; min-width:0 !important; min-height:58px !important; height:58px; padding:6px 8px !important;
+  border-radius:20px !important; font-size:min(15px, 3.9vw) !important; font-weight:800 !important; line-height:1.18 !important;
+  white-space:normal !important; overflow:visible !important; text-overflow:clip !important;
+  display:flex !important; align-items:center !important; justify-content:center !important; text-align:center !important; gap:6px !important;
+}
+html body #tabs-historial-creditos .lbl{ display:block; text-align:center; white-space:normal; }
+html body #tabs-historial-creditos .tab-button .lbl{ max-width:100%; }
+html body #tabs-historial-creditos .cnt{ font-weight:700; opacity:.62; white-space:nowrap; }
+html body #tabs-historial-creditos .tab-button{ background:#fff !important; border:2px solid transparent !important; color:#7A8299 !important; box-shadow:0 2px 8px rgba(20,30,60,.08) !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="activo"].active{ background:#DCEAFB !important; border-color:#A9CCF3 !important; color:#0A3A94 !important; box-shadow:inset 6px 0 0 #2F6FD6, 0 2px 8px rgba(30,80,170,.12) !important; padding-left:12px !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="finalizado"].active{ background:#E6F3E8 !important; border-color:#A9D3B1 !important; color:#3F8A4A !important; box-shadow:inset 6px 0 0 #3F8F4A, 0 2px 8px rgba(40,110,60,.12) !important; padding-left:12px !important; }
+html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente{
+  background:linear-gradient(90deg,#10204A 0%,#15295C 55%,#3E5F98 100%) !important; color:#fff !important; border:0 !important;
+  box-shadow:0 4px 10px rgba(16,32,74,.28) !important; padding:6px 8px 6px 6px !important; gap:6px !important;
+}
+html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente svg{ width:26px !important; height:26px !important; padding:6px; border-radius:50%; background:rgba(255,255,255,.22); stroke:#fff; flex:0 0 auto; box-sizing:border-box; }
+html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente .lbl{ flex:1 1 auto; }
+html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente.bloqueado{ background:#E7EAF0 !important; color:#7B8794 !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="activo"], html body #tabs-historial-creditos .tab-button[data-estado="finalizado"], html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente{ flex:1 1 0 !important; width:0 !important; }
+html body #tabs-historial-creditos .tab-button[data-estado="activo"].active, html body #tabs-historial-creditos .tab-button[data-estado="finalizado"].active{ padding-left:10px !important; padding-right:4px !important; }
+html body #tabs-historial-creditos .tab-button{ font-size:min(14.5px, 3.8vw) !important; }
+html body #tabs-historial-creditos .tab-button, html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente{ border-radius:10px !important; }
+/* v1360 */
+.np-cuotas-capa{ position:fixed; inset:0; z-index:100001; background:transparent; }
+.np-cuotas-menu{ position:absolute; background:#fff; border-radius:18px; box-shadow:0 8px 26px rgba(20,30,60,.24), 0 0 0 1px rgba(20,30,60,.04); padding:10px 9px 9px; box-sizing:border-box; }
+.np-cuotas-tit{ font-size:12.5px; font-weight:800; color:#6B7280; padding:2px 4px 8px; }
+.np-cuotas-grilla{ display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+.np-cuotas-grilla button{ min-height:42px; border:1.5px solid #CBD6E6; background:#EEF3FA; border-radius:11px; font-size:16.5px; font-weight:800; color:#1A365D; text-align:center; }
+.np-cuotas-grilla button.sel{ background:#DCEAFB; border-color:#2F6FD6; color:#0A3A94; }
+.np-cuotas-grilla button:active{ background:#DCE6F5; }
 </style>
 
 </head>
@@ -9049,14 +9121,14 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detal
       <div class="section-title section-title-creditos">Créditos</div>
       <button class="btn-nuevo-pill" id="btn-nuevo-prestamo-cliente">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-        Nuevo crédito
+        <span class="lbl">Nuevo crédito</span>
       </button>
     </div>
 
     
     <div class="tabs" id="tabs-historial-creditos" style="padding:0 0 14px; align-items:center;">
-      <button type="button" class="tab-button active" data-estado="activo">Activos (<span id="historial-count-activo">0</span>)</button>
-      <button type="button" class="tab-button" data-estado="finalizado">Historial (<span id="historial-count-finalizado">0</span>)</button>
+      <button type="button" class="tab-button active" data-estado="activo"><span class="lbl">Créditos activos <span class="cnt">(<span id="historial-count-activo">0</span>)</span></span></button>
+      <button type="button" class="tab-button" data-estado="finalizado"><span class="lbl">Créditos pagados <span class="cnt">(<span id="historial-count-finalizado">0</span>)</span></span></button>
       
       <button type="button" class="btn-orden-creditos" id="btn-orden-creditos" aria-label="Invertir orden de los créditos" title="Cambiar orden">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path></svg>
@@ -9262,13 +9334,6 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detal
           </div>
         </div>
         <div class="np-fila-2">
-          <div class="form-field np-campo np-campo-cuotas">
-            <label class="field-label" for="input-cuotas-prestamo">Número de Cuotas</label>
-            <div class="field-with-icon">
-              <input class="field-input" id="input-cuotas-prestamo" type="text" inputmode="numeric" placeholder="Escribe" required>
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
-            </div>
-          </div>
           <div class="form-field np-campo">
             <label class="field-label" for="select-frecuencia">Frecuencia</label>
             <select class="field-input field-select" id="select-frecuencia" required>
@@ -9278,6 +9343,13 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detal
               <option value="quincenal" selected>Quincenal</option>
               <option value="mensual">Mensual</option>
             </select>
+          </div>
+          <div class="form-field np-campo np-campo-cuotas">
+            <label class="field-label" for="input-cuotas-prestamo">Número de Cuotas</label>
+            <div class="field-with-icon">
+              <input class="field-input" id="input-cuotas-prestamo" type="text" inputmode="numeric" placeholder="Escribe" required>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+            </div>
           </div>
         </div>
       </div>
@@ -22307,7 +22379,7 @@ function crearTarjetaPrestamoDiseno(prestamo, diseno) {
     const cardO = document.createElement("div");
     cardO.className = "card loan-card-full loan-card-" + estadoVisual + " ltd ltd-oceano";
     const colorDer = estadoVisual === "vencido" ? "#E5484D" : "#22B863";
-    cardO.innerHTML = `\n        <div class="ltd-cab lto-cab">\n          <svg class="lto-onda" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M71 0H100V38C93 40 78 40 60 36 67 30 69 12 71 0Z" fill="${colorDer}"/><path d="M71 0C69 12 67 30 60 35.5" fill="none" stroke="#B9C0F0" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/><path d="M0 45V36.5C25 33 55 34 100 37V45Z" fill="#fff"/></svg>\n          <div class="lto-cli">\n            <span class="lto-av">${IO.persona}</span>\n            <div class="lto-cli-txt"><div class="lto-cli-k"><span class="lto-av-mini">${IO.persona}</span>Cliente</div><div class="lto-nombre">${nombre}</div></div>\n          </div>\n          <div class="lto-cred${nCredito ? "" : " lto-sin-num"} ltk-estado-${estadoVisual}" role="button" title="Ver ticket del crédito"><span class="lto-cred-k">Crédito</span><span class="lto-cred-n"><small>#</small>${nCredito || 1}</span></div>\n        </div>\n        <div class="lto-grid">\n          <div class="lto-tile t1" role="button" aria-label="Ver recibo del crédito"><span class="lto-ic">${IO.monedas}</span><div class="lto-tx"><span class="lto-k">Monto aprobado</span><b class="lto-v">${formatearPesos(prestamo.valor)}</b></div></div>\n          <div class="lto-tile t2" role="button" aria-label="Ver cronograma de pagos"><span class="lto-ic">${IO.cal}</span><div class="lto-tx"><span class="lto-k">Plan de pago</span><b class="lto-v">${planTxt}</b></div></div>\n          <div class="lto-tile t3" role="button" aria-label="Ver plan de pago"><span class="lto-ic">${IO.calok}</span><div class="lto-tx"><span class="lto-k">Fecha inicio</span><b class="lto-v">${fechaIni}</b></div></div>\n          <div class="lto-tile t4"><span class="lto-ic">${IO.freq}</span><div class="lto-tx"><span class="lto-k">Frecuencia</span><b class="lto-pill">${frecuencia}</b></div></div>\n        </div>\n        <div class="lto-tot">\n          <div class="lto-tot-a"><span class="lto-ic">${IO.cartera}</span><div class="lto-tx"><span class="lto-k">Total a pagar</span><b class="lto-v">${formatearPesos(prestamo.soloInteres ? totalAPagarTarjetaSoloInteres(prestamo) : totalPagar)}</b></div></div>\n          <div class="lto-tot-b"><span class="lto-ic">${IO.billete}</span><div class="lto-tx"><span class="lto-k">Valor cuotas</span><b class="lto-v">${formatearPesos(cuotaRealPrestamo(prestamo))}</b></div></div>\n        </div>\n        <div class="lto-pag" role="button" aria-label="Ver resumen del crédito">\n          <div class="lto-pag-fila"><div class="lto-pag-t"><span class="lto-hp-k">Debe</span><b class="lto-hp-v lto-pag-v">${formatearPesos(saldo)}</b></div><div class="lto-ha-pagado"><span class="lto-hp-k">Ha pagado</span><b class="lto-hp-v">${formatearPesos(abonado)}</b></div><div class="lto-pct" title="Cuotas pagadas">${pagadas}/${plan.length}</div></div>\n          ${segsO}\n        </div>\n        <div class="lto-notas">\n          <div class="lto-notas-tit">${IO.nota}<span>Notas</span></div>\n          <div class="ltd-nota-slot"><div class="loan-note"></div></div>\n        </div>`;
+    cardO.innerHTML = `\n        <div class="ltd-cab lto-cab">\n          <svg class="lto-onda" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M71 0H100V38C93 40 78 40 60 36 67 30 69 12 71 0Z" fill="${colorDer}"/><path d="M71 0C69 12 67 30 60 35.5" fill="none" stroke="#B9C0F0" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/><path d="M0 45V36.5C25 33 55 34 100 37V45Z" fill="#fff"/></svg>\n          <div class="lto-cli">\n            <span class="lto-av">${IO.persona}</span>\n            <div class="lto-cli-txt"><div class="lto-cli-k"><span class="lto-av-mini">${IO.persona}</span>Cliente</div><div class="lto-nombre">${nombre}</div></div>\n          </div>\n          <div class="lto-cred${nCredito ? "" : " lto-sin-num"} ltk-estado-${estadoVisual}" role="button" title="Ver ticket del crédito"><span class="lto-cred-k">Crédito</span><span class="lto-cred-n"><small>#</small>${nCredito || 1}</span></div>\n        </div>\n        <div class="lto-grid">\n          <div class="lto-tile t1" role="button" aria-label="Ver recibo del crédito"><span class="lto-ic">${IO.monedas}</span><div class="lto-tx"><span class="lto-k">Monto aprobado</span><b class="lto-v">${formatearPesos(prestamo.valor)}</b></div></div>\n          <div class="lto-tile t2" role="button" aria-label="Ver cronograma de pagos"><span class="lto-ic">${IO.cal}</span><div class="lto-tx"><span class="lto-k">Plan de pago</span><b class="lto-v">${planTxt}</b></div></div>\n          <div class="lto-tile t3" role="button" aria-label="Ver plan de pago"><span class="lto-ic">${IO.calok}</span><div class="lto-tx"><span class="lto-k">Fecha inicio</span><b class="lto-v">${fechaIni}</b></div></div>\n          <div class="lto-tile t4"><span class="lto-ic">${IO.freq}</span><div class="lto-tx"><span class="lto-k">Frecuencia</span><b class="lto-pill">${frecuencia}</b></div></div>\n        </div>\n        <div class="lto-tot">\n          <div class="lto-tot-a"><span class="lto-ic">${IO.cal}</span><div class="lto-tx"><span class="lto-k">Próximo pago</span><b class="lto-v">${(() => { const px = proximaCuotaPendiente(prestamo); return px ? formatearFechaCorta(new Date(px.fechaISO)) : "Al día"; })()}</b></div></div>\n          <div class="lto-tot-b"><span class="lto-ic">${IO.billete}</span><div class="lto-tx"><span class="lto-k">Valor cuotas</span><b class="lto-v">${formatearPesos(cuotaRealPrestamo(prestamo))}</b></div></div>\n        </div>\n        <div class="lto-pag" role="button" aria-label="Ver resumen del crédito">\n          <div class="lto-pag-fila"><div class="lto-pag-t"><span class="lto-hp-k">Total a pagar</span><b class="lto-hp-v lto-pag-v">${formatearPesos(prestamo.soloInteres ? totalAPagarTarjetaSoloInteres(prestamo) : totalPagar)}</b></div><div class="lto-ha-pagado"><span class="lto-hp-k">Ha pagado</span><b class="lto-hp-v">${formatearPesos(abonado)}</b></div><div class="lto-pag-t lto-pag-d"><span class="lto-hp-k">Debe</span><b class="lto-hp-v lto-pag-v">${formatearPesos(saldo)}</b></div></div>\n          ${segsO}\n        </div>\n        <div class="lto-notas">\n          <div class="lto-notas-tit">${IO.nota}<span>Notas</span></div>\n          <div class="ltd-nota-slot"><div class="loan-note"></div></div>\n        </div>`;
     if (estadoVisual === "vencido") {
       const diasMoraAlerta = diasMoraYAnticipadoPrestamo(prestamo).mora;
       if (diasMoraAlerta > 0) {
@@ -24074,6 +24146,97 @@ document.getElementById("btn-orden-creditos").addEventListener("click", () => {
   document.getElementById("btn-orden-creditos").classList.toggle("invertido", ordenInvertidoHistorialCreditos);
   mantenerScrollAlFiltrar(() => renderizarPrestamosCliente(clienteEnDetalle.id));
 });
+
+
+
+// v1360: "Número de Cuotas" con desplegable según la frecuencia (quincenal 1-10, semanal 1-12, mensual 1-8)
+(function () {
+  const inp = document.getElementById("input-cuotas-prestamo");
+  const sel = document.getElementById("select-frecuencia");
+  if (!inp || !sel) return;
+  const MAX = { quincenal: 10, semanal: 12, mensual: 8 };
+  let menu = null;
+  const maxActual = () => MAX[sel.value] || 0;
+  let capa = null;
+  function cerrar() {
+    if (capa) { capa.remove(); capa = null; }
+    menu = null;
+  }
+  function elegir(n) {
+    inp.value = String(n);
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    inp.dispatchEvent(new Event("change", { bubbles: true }));
+    cerrar();
+  }
+  function abrir() {
+    cerrar();
+    const max = maxActual();
+    if (!max) return;
+    const r = inp.getBoundingClientRect();
+    capa = document.createElement("div");
+    capa.className = "np-cuotas-capa";
+    menu = document.createElement("div");
+    menu.className = "np-cuotas-menu";
+    menu.setAttribute("role", "listbox");
+    const tit = document.createElement("div");
+    tit.className = "np-cuotas-tit";
+    const nombreFrec = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : "";
+    tit.textContent = "Cuotas · " + nombreFrec + " (máx. " + max + ")";
+    menu.appendChild(tit);
+    const grilla = document.createElement("div");
+    grilla.className = "np-cuotas-grilla";
+    const actual = parseInt(inp.value, 10);
+    for (let n = 1; n <= max; n++) {
+      const o = document.createElement("button");
+      o.type = "button";
+      o.setAttribute("role", "option");
+      o.textContent = n;
+      if (n === actual) o.className = "sel";
+      o.addEventListener("click", e => { e.stopPropagation(); elegir(n); });
+      grilla.appendChild(o);
+    }
+    menu.appendChild(grilla);
+    capa.appendChild(menu);
+    capa.addEventListener("pointerdown", e => { if (e.target === capa) { e.preventDefault(); cerrar(); } });
+    document.body.appendChild(capa);
+    const w = Math.min(262, window.innerWidth - 24);
+    const h = menu.offsetHeight;
+    menu.style.width = w + "px";
+    menu.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.right - w)) + "px";
+    let top = r.bottom + 6;
+    if (top + h > window.innerHeight - 12) top = r.top - h - 6;
+    top = Math.max(12, Math.min(window.innerHeight - h - 12, top));
+    menu.style.top = top + "px";
+  }
+  inp.addEventListener("pointerdown", () => { inp.readOnly = !!maxActual(); }, true);
+  inp.addEventListener("focus", () => {
+    inp.readOnly = !!maxActual();
+    if (maxActual()) { inp.blur(); abrir(); }
+  });
+  inp.addEventListener("click", () => { if (maxActual()) abrir(); });
+    window.addEventListener("resize", cerrar);
+  sel.addEventListener("change", () => {
+    cerrar();
+    const max = maxActual();
+    inp.readOnly = !!max;
+    const v = parseInt(inp.value, 10);
+    if (max && v > max) {
+      inp.value = "";
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+  });
+})();
+
+// v1353: Créditos activos | Pagados | Nuevo crédito en una misma línea
+(function () {
+  const fila = document.getElementById("tabs-historial-creditos");
+  const nuevo = document.getElementById("btn-nuevo-prestamo-cliente");
+  if (!fila || !nuevo || nuevo.parentElement === fila) return;
+  const orden = document.getElementById("btn-orden-creditos");
+  fila.insertBefore(nuevo, orden || null);
+  const cab = fila.previousElementSibling;
+  if (cab && cab.classList.contains("section-header")) cab.classList.add("cab-creditos-oculta");
+})();
 
 document.getElementById("tabs-historial-creditos").querySelectorAll(".tab-button").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -34272,7 +34435,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1351"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1362"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
