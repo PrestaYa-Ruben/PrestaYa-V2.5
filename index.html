@@ -8033,6 +8033,43 @@ html body #screen-detalle-cliente #cliente-nota-cab{ margin-top:0 !important; li
 html body #screen-detalle-cliente #cliente-nivel-badge{ margin:3px 0 0 0 !important; }
 html body #screen-detalle-cliente #cliente-nivel-badge{ align-self:flex-start; }
 html body #screen-detalle-cliente #cliente-nota-cab{ align-self:stretch; max-width:100% !important; text-align:left !important; }
+
+/* v1376: ruta más suave en cliente; detalle del préstamo con nombre más grande y ruta a la derecha */
+html body #screen-detalle-cliente #cliente-nivel-badge{ color:#7C97C9 !important; font-weight:600 !important; }
+html body #screen-detalle-prestamo .loan-detail-card .loan-detail-top{ display:flex !important; align-items:center !important; justify-content:space-between !important; gap:10px; }
+html body #screen-detalle-prestamo .loan-detail-card .loan-detail-client{ font-size:min(21px,5.4vw) !important; line-height:1.2; font-weight:800 !important; }
+html body #screen-detalle-prestamo .loan-detail-card .loan-detail-ruta{ margin-left:auto; text-align:right; font-size:15px; font-weight:700; letter-spacing:.3px; color:#7C97C9; white-space:nowrap; }
+
+/* v1377: ruta justo debajo del nombre */
+html body #screen-detalle-prestamo .loan-detail-card .loan-detail-ruta{ margin:1px 0 0 0 !important; text-align:left !important; font-size:14px; line-height:1.2; }
+html body #screen-detalle-prestamo .loan-detail-card .loan-detail-client{ margin-top:0 !important; }
+
+/* v1379: sin botón de orden (flechas) junto a los 3 botones de créditos */
+html body #screen-detalle-cliente #btn-orden-creditos{ display:none !important; }
+
+/* v1381: sin efecto gelatinoso (goma) en las mini tarjetas de Inicio */
+html body #dashboard-tarjetas-inicio .stat-card.goma-activa{ animation:none !important; }
+html body #dashboard-tarjetas-inicio .stat-card{ will-change:auto !important; }
+
+/* v1382: sin encogerse al mantener presionadas las mini tarjetas de Inicio */
+html body #dashboard-tarjetas-inicio .stat-card, html body #dashboard-tarjetas-inicio .stat-card:active, html body #dashboard-tarjetas-inicio .stat-card.clickeable:active, html body #dashboard-tarjetas-inicio .stat-card-tocable:active{ transform:none !important; transition:none !important; }
+
+/* v1383: tarjeta Balance del período (recaudado − prestado) */
+html body #dashboard-tarjetas-inicio #tarjeta-balance-periodo{ grid-column:1 / -1; }
+html body #dashboard-tarjetas-inicio #tarjeta-balance-periodo .balance-periodo-fila{ display:flex !important; align-items:center; gap:12px; width:100% !important; }
+#tarjeta-balance-periodo .balance-periodo-fila .icon-container{ margin:0; flex:0 0 auto; }
+#tarjeta-balance-periodo .balance-periodo-txt{ flex:1 1 auto; min-width:0; }
+#tarjeta-balance-periodo .balance-periodo-txt .label{ margin:0; font-weight:700; }
+#tarjeta-balance-periodo .balance-periodo-sub{ font-size:12px; color:#7A8499; margin-top:2px; }
+html body #dashboard-tarjetas-inicio #tarjeta-balance-periodo .balance-periodo-valor{ margin:0 0 0 auto !important; text-align:right; flex:0 0 auto; font-size:26px; font-weight:800; color:#1F2F68; white-space:nowrap; }
+html body #screen-inicio #dashboard-tarjetas-inicio #tarjeta-balance-periodo .balance-periodo-valor{ margin:0 0 0 auto !important; text-align:right !important; flex:0 0 auto !important; }
+html body #screen-inicio #dashboard-tarjetas-inicio #tarjeta-balance-periodo .balance-periodo-valor.balance-pos{ color:#1E7A45 !important; }
+html body #screen-inicio #dashboard-tarjetas-inicio #tarjeta-balance-periodo .balance-periodo-valor.balance-neg{ color:#C53030 !important; }
+
+/* v1384: flecha de retroceso dentro de un cuadrado azul con esquinas semirredondeadas */
+html body .header .back-btn{ width:40px !important; height:40px !important; border-radius:12px !important; background:var(--primary, #1F2F68) !important; color:#FFFFFF !important; border:none !important; box-shadow:0 2px 6px rgba(31,47,104,.35); margin-left:0 !important; }
+html body .header .back-btn svg{ width:22px !important; height:22px !important; stroke:#FFFFFF !important; stroke-width:2.6 !important; }
+html body .header .back-btn:active{ transform:none !important; opacity:.8; }
 </style>
 
 </head>
@@ -8284,6 +8321,19 @@ html body #screen-detalle-cliente #cliente-nota-cab{ align-self:stretch; max-wid
       </div>
       <div class="value" id="dashboard-mora-cobrada">$0</div>
       <div class="label">Mora Cobrada</div>
+    </div>
+
+    <div class="card stat-card tinte-indigo" id="tarjeta-balance-periodo">
+      <div class="balance-periodo-fila">
+        <div class="icon-container blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"></line><path d="M5 7h14"></path><path d="M5 7l-3 7a3 3 0 0 0 6 0z"></path><path d="M19 7l-3 7a3 3 0 0 0 6 0z"></path></svg>
+        </div>
+        <div class="balance-periodo-txt">
+          <div class="label">Balance del período</div>
+          <div class="balance-periodo-sub" id="balance-periodo-sub">Recaudado − Prestado</div>
+        </div>
+        <div class="value balance-periodo-valor" id="dashboard-balance-periodo">$0</div>
+      </div>
     </div>
   </section>
 
@@ -9324,7 +9374,7 @@ html body #screen-detalle-cliente #cliente-nota-cab{ align-self:stretch; max-wid
       <div class="np-cliente-avatar" id="np-cliente-avatar" aria-hidden="true"></div>
       <div class="np-cliente-texto">
         <div class="np-cliente-nombre" id="loan-cliente-nombre">Cliente</div>
-        <div class="np-cliente-sub" id="np-cliente-sub">Prestatario</div>
+        <div class="np-cliente-sub" id="np-cliente-sub">SIN RUTA</div>
       </div>
     </div>
 
@@ -17655,11 +17705,11 @@ const loanClienteNombre = document.getElementById("loan-cliente-nombre");
     const nombre = (loanClienteNombre.textContent || "").trim();
     const partes = nombre.split(/\s+/).filter(Boolean);
     avatarEl.innerHTML = ICONO_AVATAR_PERSONA;
-    let doc = "";
+    let ruta = "";
     try {
-      doc = typeof clienteEnDetalle !== "undefined" && clienteEnDetalle && clienteEnDetalle.documento ? String(clienteEnDetalle.documento).trim() : "";
+      ruta = typeof clienteEnDetalle !== "undefined" && clienteEnDetalle && clienteEnDetalle.ruta ? String(clienteEnDetalle.ruta).trim() : "";
     } catch (e) {}
-    subEl.textContent = doc ? "Prestatario · CC " + doc : "Prestatario";
+    subEl.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>' + escaparHtml(ruta ? ruta.toUpperCase() : "SIN RUTA");
   }
   new MutationObserver(refrescar).observe(loanClienteNombre, {
     childList: true,
@@ -18814,9 +18864,20 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
   const altoFila = 38, pasoFila = 46;
   const yCard1 = 187, altoCard1 = 275;
   const yCard2 = yCard1 + altoCard1 + 17;
-  const hist = !!opc.historial && guardado;
+  const comp = opc.comprobante && guardado ? opc.comprobante : null;
+  const hist = !!(opc.historial || opc.comprobante) && guardado;
   const aISO = f => { f = String(f || ""); return f.length === 10 ? f + "T00:00:00" : f; };
   let filas = [];
+  const tcL = l => { l = String(l || "").replace(/:$/, "").toLowerCase(); return l.charAt(0).toUpperCase() + l.slice(1); };
+  const filasDet = [];
+  let cMonto = null, cFecha = "", cMetodo = "—", cCuotas = "";
+  if (comp) {
+    (comp.filas || []).forEach(e => {
+      const k = String(e[0] || "");
+      if (e[2] === "monto") cMonto = e; else if (k === "NOMBRE:" || e[2] === "doc" || !k) return; else if (k.indexOf("FECHA DE") === 0) cFecha = e[1]; else if (k === "CUOTAS PAGADAS:") cCuotas = e[1]; else if (k === "MÉTODO DE PAGO:") cMetodo = e[1]; else void ({ izq: tcL(k), der: String(e[1]) });
+    });
+    if (comp.nota) void ({ izq: "Nota", der: String(comp.nota) });
+  }
   if (hist) {
     const pr = opc.prestamo;
     const pagos = pagosDe(pr).slice().sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
@@ -18857,7 +18918,9 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
     filas = plan.map(c => ({ izq: "Cuota " + c.numero, fecha: "Vence: " + fmt(c.fechaISO), monto: formatearPesos(c.total), pill: pagada(c.numero) ? "Pagada" : "Por Pagar", tono: pagada(c.numero) ? "verde" : "gris" }));
   }
   const altoCard2 = 48 + filas.length * pasoFila - (pasoFila - altoFila) + 14;
-  const yContacto = yCard2 + altoCard2 + 17;
+  const altoCard3 = filasDet.length ? 48 + filasDet.length * pasoFila - (pasoFila - altoFila) + 14 : 0;
+  const yCard3 = yCard2 + altoCard2 + 17;
+  const yContacto = (altoCard3 ? yCard3 + altoCard3 : yCard2 + altoCard2) + 17;
   const alto = yContacto + 52 + 26;
   const canvas = document.createElement("canvas");
   const ctx = prepararCanvasNitido(canvas, W, alto, 3);
@@ -18961,9 +19024,9 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
   ctx.fillStyle = gh;
   trazarRectEsquinasSuperiores(ctx, 0, 84, W, 86, 24);
   ctx.fill();
-  texto(opc.historial ? "HISTORIAL DE PAGOS" : "PLAN DE PAGOS", W / 2, 128, "800 29px " + SANS, "#FFFFFF", "center");
+  texto(comp ? "COMPROBANTE DE PAGO" : opc.historial ? "HISTORIAL DE PAGOS" : "PLAN DE PAGOS", W / 2, 128, "800 29px " + SANS, "#FFFFFF", "center");
   const codigo = String(opc.codigo || codigoResumenCredito(datos) || "").split("-").pop();
-  texto((opc.historial ? "Registro de pagos • Crédito #" : "Cronograma de Cuotas • Crédito #") + codigo, W / 2, 152, "400 15px " + SANS, "rgba(255,255,255,.9)", "center");
+  texto((comp ? "Gracias por su pago • Crédito #" : opc.historial ? "Registro de pagos • Crédito #" : "Cronograma de Cuotas • Crédito #") + codigo, W / 2, 152, "400 15px " + SANS, "rgba(255,255,255,.9)", "center");
   // tarjeta 1
   tarjeta(X0, yCard1, CW, altoCard1, 20);
   const cx = X0 + 15, cw = CW - 30;
@@ -18993,10 +19056,10 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
   ctx.lineWidth = 1.4;
   rr(cx, yM, cw, 74, 14);
   ctx.stroke();
-  texto("Monto del Préstamo", cx + 14, yM + 25, "400 14px " + SANS, GRIS);
-  texto(formatearPesos(datos.valor), cx + 14, yM + 61, "800 35px " + SANS, TEAL);
-  texto("Fecha del préstamo:", cx + cw - 14, yM + 25, "400 14px " + SANS, GRIS, "right");
-  const fechaTxt = datos.fecha ? fmt(datos.fecha + "T00:00:00") : fmt(new Date());
+  texto(comp && cMonto ? tcL(cMonto[0]) : "Monto del Préstamo", cx + 14, yM + 25, "400 14px " + SANS, GRIS);
+  texto(comp && cMonto ? String(cMonto[1]) : formatearPesos(datos.valor), cx + 14, yM + 61, "800 35px " + SANS, TEAL);
+  texto(comp ? "Fecha del pago:" : "Fecha del préstamo:", cx + cw - 14, yM + 25, "400 14px " + SANS, GRIS, "right");
+  const fechaTxt = comp ? (cFecha || "—") : datos.fecha ? fmt(datos.fecha + "T00:00:00") : fmt(new Date());
   ctx.font = "700 16px " + SANS;
   const wF = ctx.measureText(fechaTxt).width + 30;
   ctx.fillStyle = "#CDEAEA";
@@ -19013,8 +19076,13 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
   });
   texto("Frecuencia de Pago", cx + 12, yS + 24, "400 13px " + SANS, GRIS);
   texto(NOMBRES_FRECUENCIA[datos.frecuencia] || datos.frecuencia || "", cx + 12, yS + 50, "800 20px " + SANS, "#14264A");
-  texto("Total Cuotas", cx + wS + gS + 12, yS + 24, "400 13px " + SANS, GRIS);
-  texto(datos.soloInteres ? "Sin plazo" : String(n), cx + wS + gS + 12, yS + 50, "800 " + (datos.soloInteres ? 17 : 20) + "px " + SANS, "#14264A");
+  if (comp) {
+    texto("Método de Pago", cx + wS + gS + 12, yS + 24, "400 13px " + SANS, GRIS);
+    texto(cMetodo, cx + wS + gS + 12, yS + 50, "800 " + (String(cMetodo).length > 9 ? 16 : 20) + "px " + SANS, "#14264A");
+  } else {
+    texto("Total Cuotas", cx + wS + gS + 12, yS + 24, "400 13px " + SANS, GRIS);
+    texto(datos.soloInteres ? "Sin plazo" : String(n), cx + wS + gS + 12, yS + 50, "800 " + (datos.soloInteres ? 17 : 20) + "px " + SANS, "#14264A");
+  }
   const x3 = cx + 2 * (wS + gS);
   texto("Estado del plan", x3 + 12, yS + 22, "400 13px " + SANS, GRIS);
   calendario(x3 + 12, yS + 33, 22, TEAL);
@@ -19083,8 +19151,8 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
     ctx.stroke();
     const ym = y + altoFila / 2 + 5.5;
     texto(f.izq, cx + 13, ym, "800 " + (f.izq.length > 8 ? 14 : 16) + "px " + SANS, "#0F1B33");
-    calendario(cx + 93, y + 10, 17, "#7B8794");
-    texto(f.fecha, cx + 114, ym - 0.5, "400 " + (hist ? 13 : 14.5) + "px " + SANS, GRIS);
+    if (f.fecha) calendario(cx + 93, y + 10, 17, "#7B8794");
+    if (f.fecha) texto(f.fecha, cx + 114, ym - 0.5, "400 " + (hist ? 13 : 14.5) + "px " + SANS, GRIS);
     const wP = hist ? 104 : 70;
     texto(f.monto, cx + cw - wP - 25, ym, "800 16px " + SANS, "#0F1B33", "right");
     const T = { verde: [ "#DDF3E4", "#1E7A45" ], azul: [ "#DCEAFB", "#1D4FA8" ], rojo: [ "#FBE0E0", "#B3261E" ], gris: [ "#E7EBF2", "#1F2F4D" ] }[f.tono];
@@ -19093,6 +19161,27 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
     ctx.fill();
     texto(f.pill, cx + cw - 12 - wP / 2, y + 24, (f.tono === "gris" ? "500 " : "700 ") + (hist ? 11.5 : 12) + "px " + SANS, T[1], "center");
   });
+  if (altoCard3) {
+    tarjeta(X0, yCard3, CW, altoCard3, 20);
+    texto("DETALLE DEL PAGO", cx + 1, yCard3 + 33, "800 17px " + SANS, "#14264A");
+    filasDet.forEach((f, i) => {
+      const y = yCard3 + 48 + i * pasoFila;
+      ctx.fillStyle = "#FFFFFF";
+      rr(cx, y, cw, altoFila, 12);
+      ctx.fill();
+      ctx.strokeStyle = "#D3DBE6";
+      ctx.lineWidth = 1.3;
+      rr(cx, y, cw, altoFila, 12);
+      ctx.stroke();
+      const ym = y + altoFila / 2 + 5.5;
+      texto(f.izq, cx + 14, ym, "400 15px " + SANS, GRIS);
+      let fs = 16;
+      ctx.font = "800 16px " + SANS;
+      const maxV = cw - 28 - ctx.measureText(f.izq).width - 20;
+      while (ctx.measureText(f.der).width > maxV && fs > 10) { fs -= 0.5; ctx.font = "800 " + fs + "px " + SANS; }
+      texto(f.der, cx + cw - 14, ym, "800 " + fs + "px " + SANS, "#0F1B33", "right");
+    });
+  }
   // contacto
   tarjeta(X0, yContacto, CW, 52, 16);
   const ym2 = yContacto + 31;
@@ -19397,6 +19486,14 @@ function generarCanvasHistorialCreditoAnterior(prestamo, cliente) {
     dibujarSelloCreditoPagado(ctxTmp, margen, margen, anchoTarjeta, altoTarjeta);
   }
   return canvas;
+}
+
+function generarCanvasComprobanteNuevo(prestamo, cliente) {
+  const d = datosComprobanteDePagos(prestamo, null);
+  return generarCanvasDetalleCredito({
+    valor: prestamo.valor, fecha: prestamo.fecha, frecuencia: prestamo.frecuencia,
+    soloInteres: !!prestamo.soloInteres
+  }, prestamo.plan || [], { cliente: cliente, codigo: prestamo.codigo, prestamo: prestamo, comprobante: d });
 }
 
 function generarCanvasCronograma(prestamo, cliente) {
@@ -20751,7 +20848,9 @@ function actualizarCapitalCobradoDashboard() {
   const elPrest = document.getElementById("dashboard-total-prestado-mini");
   const elReca = document.getElementById("dashboard-total-recaudado-mini");
   if (!elPrest && !elReca) return;
-  if (elPrest) animarValorPesos(elPrest, prestamosOtorgadosRangoDashboard().reduce((t, i) => t + (i.prestamo.valor || 0), 0));
+  const totalPrestadoPeriodo = prestamosOtorgadosRangoDashboard().reduce((t, i) => t + (i.prestamo.valor || 0), 0);
+  if (elPrest) animarValorPesos(elPrest, totalPrestadoPeriodo);
+  let totalRecaudadoPeriodo = 0;
   if (elReca) {
     let total = 0;
     prestamosGuardados.forEach(prestamo => {
@@ -20760,6 +20859,15 @@ function actualizarCapitalCobradoDashboard() {
       pagosDe(prestamo).forEach(pago => { if (fechaEnRangoSeleccionado(pago.fecha)) total += pago.monto || 0; });
     });
     animarValorPesos(elReca, total);
+    totalRecaudadoPeriodo = total;
+  }
+  // v1383: balance del período = recaudado − prestado
+  const elBal = document.getElementById("dashboard-balance-periodo");
+  if (elBal) {
+    const bal = Math.round(totalRecaudadoPeriodo - totalPrestadoPeriodo);
+    elBal.textContent = (bal < 0 ? "-" : "") + formatearPesos(Math.abs(bal));
+    elBal.classList.toggle("balance-neg", bal < 0);
+    elBal.classList.toggle("balance-pos", bal > 0);
   }
 }
 
@@ -24740,7 +24848,7 @@ function renderizarTarjetaDetallePrestamo(prestamo) {
   const nombreCliente = clienteEnDetalle ? clienteEnDetalle.nombre : "";
   const estadoVisual = estadoVisualPrestamo(prestamo);
   const cuotasVencidas = contarCuotasVencidas(prestamo);
-  loanDetailCardContainer.innerHTML = `\n      <div class="card loan-detail-card">\n        <div class="loan-detail-top">\n          <div>\n            <div class="loan-detail-code">${prestamo.codigo || ""}</div>\n            <div class="loan-detail-client">${nombreCliente}</div>\n          </div>\n          \x3c!-- CAMBIO (a pedido): en vez de la píldora, "Estado del crédito"\n               con el estado debajo (sigue abriendo el Resumen al tocarlo). --\x3e\n          <div class="loan-detail-estado ${estadoVisual}" role="button" aria-label="Ver resumen del crédito">\n            <div class="loan-detail-estado-label">Estado del crédito</div>\n            <div class="loan-detail-estado-valor"><span class="punto"></span>${etiquetaEstadoVisual(estadoVisual)}</div>\n          </div>\n        </div>\n\n        <div class="loan-detail-amount-toggle" id="loan-detail-amount-toggle">\n          <div class="loan-detail-amount">${formatearPesos(prestamo.valor)}</div>\n          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>\n        </div>\n\n        <div class="loan-detail-collapsible">\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Tasa</div>\n            <div class="loan-detail-value">${Number(prestamo.tasa || 0).toFixed(2)}%</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Cuotas</div>\n            <div class="loan-detail-value">${prestamo.cuotas}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Frecuencia</div>\n            <div class="loan-detail-value">${nombreFrecuencia}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Cuota</div>\n            <div class="loan-detail-value">${formatearPesos(cuotaRealPrestamo(prestamo))}</div>\n          </div>\n        </div>\n\n        <hr class="loan-divider">\n\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Total a pagar</div>\n            <div class="loan-detail-value">${formatearPesos(prestamo.totalAPagar || 0)}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Total abonado</div>\n            <div class="loan-detail-value primary">${formatearPesos(totalAbonadoPrestamo(prestamo))}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Saldo pendiente</div>\n            <div class="loan-detail-value danger">${formatearPesos(saldo)}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Capital recuperado</div>\n            <div class="loan-detail-value success">${formatearPesos(capitalRecuperadoPrestamo(prestamo))}</div>\n          </div>\n          ${totalDescontadoPrestamo(prestamo) > 0 ? `\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Descuento aplicado</div>\n            <div class="loan-detail-value" style="color:var(--text-secondary);">${formatearPesos(totalDescontadoPrestamo(prestamo))}</div>\n          </div>` : ""}\n        </div>\n\n        <hr class="loan-divider">\n\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Interés total</div>\n            <div class="loan-detail-value success">${formatearPesos(interesTotalPrestamo(prestamo))}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Interés cobrado</div>\n            <div class="loan-detail-value success">${formatearPesos(interesCobradoPrestamo(prestamo))}</div>\n          </div>\n        </div>\n\n        ${(() => {
+  loanDetailCardContainer.innerHTML = `\n      <div class="card loan-detail-card">\n        <div class="loan-detail-top">\n          <div>\n            <div class="loan-detail-code">${prestamo.codigo || ""}</div>\n            <div class="loan-detail-client">${nombreCliente}</div>\n            <div class="loan-detail-ruta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>${escaparHtml(clienteEnDetalle && clienteEnDetalle.ruta ? String(clienteEnDetalle.ruta).toUpperCase() : "SIN RUTA")}</div>\n          </div>\n        </div>\n\n        <div class="loan-detail-amount-toggle" id="loan-detail-amount-toggle">\n          <div class="loan-detail-amount">${formatearPesos(prestamo.valor)}</div>\n          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>\n        </div>\n\n        <div class="loan-detail-collapsible">\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Tasa</div>\n            <div class="loan-detail-value">${Number(prestamo.tasa || 0).toFixed(2)}%</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Cuotas</div>\n            <div class="loan-detail-value">${prestamo.cuotas}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Frecuencia</div>\n            <div class="loan-detail-value">${nombreFrecuencia}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Cuota</div>\n            <div class="loan-detail-value">${formatearPesos(cuotaRealPrestamo(prestamo))}</div>\n          </div>\n        </div>\n\n        <hr class="loan-divider">\n\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Total a pagar</div>\n            <div class="loan-detail-value">${formatearPesos(prestamo.totalAPagar || 0)}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Total abonado</div>\n            <div class="loan-detail-value primary">${formatearPesos(totalAbonadoPrestamo(prestamo))}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Saldo pendiente</div>\n            <div class="loan-detail-value danger">${formatearPesos(saldo)}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Capital recuperado</div>\n            <div class="loan-detail-value success">${formatearPesos(capitalRecuperadoPrestamo(prestamo))}</div>\n          </div>\n          ${totalDescontadoPrestamo(prestamo) > 0 ? `\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Descuento aplicado</div>\n            <div class="loan-detail-value" style="color:var(--text-secondary);">${formatearPesos(totalDescontadoPrestamo(prestamo))}</div>\n          </div>` : ""}\n        </div>\n\n        <hr class="loan-divider">\n\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Interés total</div>\n            <div class="loan-detail-value success">${formatearPesos(interesTotalPrestamo(prestamo))}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Interés cobrado</div>\n            <div class="loan-detail-value success">${formatearPesos(interesCobradoPrestamo(prestamo))}</div>\n          </div>\n        </div>\n\n        ${(() => {
     const dias = diasMoraYAnticipadoPrestamo(prestamo);
     return `\n        <div class="loan-detail-grid" style="margin-top:12px;">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Mora acumulada</div>\n            <div class="loan-detail-value${dias.mora > 0 ? " danger" : ""}">${textoDiasConteo(dias.mora)}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Días anticipado</div>\n            <div class="loan-detail-value${dias.anticipado > 0 ? " success" : ""}">${textoDiasConteo(dias.anticipado)}</div>\n          </div>\n        </div>`;
   })()}\n\n        <div class="loan-detail-progress">\n          <div class="loan-detail-progress-header">\n            <span>Progreso</span>\n            <span>${cuotasPagadas} / ${prestamo.cuotas} cuotas (${porcentaje}%)</span>\n          </div>\n          <div class="loan-progress-track">\n            <div class="loan-progress-fill" style="width:${porcentaje}%"></div>\n          </div>\n        </div>\n\n        <div class="loan-detail-footer-date">Iniciado: ${fechaInicioTexto}${prestamo.estado === "finalizado" && prestamo.fechaFinalizacion ? " · Finalizado: " + formatearFechaCorta(new Date(prestamo.fechaFinalizacion)) : ""}</div>\n        ${(() => {
@@ -34784,7 +34892,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1374"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1385"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
