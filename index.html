@@ -8010,6 +8010,29 @@ html body #tabs-historial-creditos .tab-button, html body #tabs-historial-credit
 .np-cuotas-grilla button{ min-height:42px; border:1.5px solid #CBD6E6; background:#EEF3FA; border-radius:11px; font-size:16.5px; font-weight:800; color:#1A365D; text-align:center; }
 .np-cuotas-grilla button.sel{ background:#DCEAFB; border-color:#2F6FD6; color:#0A3A94; }
 .np-cuotas-grilla button:active{ background:#DCE6F5; }
+/* v1363: simulación detallada en tabla única */
+html body #screen-nuevo-prestamo #simulacion-section .simulation-title{ display:none !important; }
+.plan-tabla-card{ background:#fff; border-radius:22px; padding:8px 14px 6px; box-shadow:0 4px 14px rgba(20,30,60,.07); }
+.plan-tabla{ width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.plan-tabla th{ font-size:13.5px; font-weight:700; color:#6B7280; text-align:left; padding:10px 4px 8px; border-bottom:1.5px solid #E6E9EF; }
+.plan-tabla td{ font-size:15px; color:#111827; padding:11px 4px; border-bottom:1.5px solid #E6E9EF; white-space:nowrap; }
+.plan-tabla .pt-c, .plan-tabla .pt-s{ text-align:right; }
+.plan-tabla .pt-n{ width:26px; }
+.plan-tabla .pt-f{ padding-left:8px; }
+.plan-tabla-aviso{ margin-top:10px; background:#EAF0FD; color:#1F2F68; font-size:15px; font-weight:600; line-height:1.4; padding:14px 16px; border-radius:16px; }
+/* v1364 */
+html body #screen-detalle-cliente #cliente-estado-badge.activo{ display:none !important; }
+html body #screen-detalle-cliente .cliente-nota-cab{ margin:6px auto 0; max-width:92%; font-size:14px; line-height:1.35; font-style:italic; color:#5B6475; text-align:center; white-space:pre-line; overflow-wrap:anywhere; }
+html body #screen-detalle-cliente #profile-card-cliente .profile-card-top + div{ display:flex !important; flex-direction:column; align-items:center; }
+html body #screen-detalle-cliente #cliente-nota-cab{ order:1; }
+html body #screen-detalle-cliente #cliente-nivel-badge{ order:2; margin:8px 0 2px 0 !important; font-size:16px !important; font-weight:800 !important; color:#1E56B8 !important; opacity:1 !important; letter-spacing:.3px; }
+html body #screen-detalle-cliente #cliente-nivel-badge svg{ width:16px !important; height:16px !important; }
+/* v1365: nota y ruta más juntas al nombre */
+html body #screen-detalle-cliente #profile-card-cliente .profile-card-top + div{ margin-top:-3px !important; padding-top:0 !important; }
+html body #screen-detalle-cliente #cliente-nota-cab{ margin-top:0 !important; line-height:1.25; }
+html body #screen-detalle-cliente #cliente-nivel-badge{ margin:3px 0 0 0 !important; }
+html body #screen-detalle-cliente #cliente-nivel-badge{ align-self:flex-start; }
+html body #screen-detalle-cliente #cliente-nota-cab{ align-self:stretch; max-width:100% !important; text-align:left !important; }
 </style>
 
 </head>
@@ -9048,6 +9071,7 @@ html body #tabs-historial-creditos .tab-button, html body #tabs-historial-credit
         </span>
         
         <span class="cliente-nivel-badge" id="cliente-nivel-badge"><svg id="cliente-nivel-badge-icono" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg><span id="cliente-nivel-badge-texto">RUTA</span></span>
+              <div class="cliente-nota-cab" id="cliente-nota-cab" style="display:none;"></div>
       </div>
 
       
@@ -12005,9 +12029,9 @@ html body #tabs-historial-creditos .tab-button, html body #tabs-historial-credit
     <img id="compartir-plan-img" src="" alt="Detalle del crédito">
     <button type="button" class="primary-button" id="btn-compartir-plan-enviar" style="width:100%; margin-top:14px; display:flex; align-items:center; justify-content:center; gap:8px;">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-      Compartir
+      Compartir Plan de Pagos
     </button>
-    <button type="button" class="btn-outline-share" id="btn-cerrar-compartir-plan" style="width:100%; margin:10px 0 0;">Cerrar</button>
+    <button type="button" class="btn-outline-share" id="btn-cerrar-compartir-plan" style="width:100%; margin:10px 0 0;">Volver</button>
   </div>
 </div>
 
@@ -17083,6 +17107,11 @@ function abrirDetalleCliente(cliente) {
   const hayNota = cliente.notas && cliente.notas.trim();
   detalleNotas.textContent = hayNota ? cliente.notas : "Sin registrar";
   detalleNotas.classList.toggle("vacio", !hayNota);
+  {
+    // v1364: nota y ruta del cliente bajo el nombre
+    const nc = document.getElementById("cliente-nota-cab");
+    if (nc) { nc.textContent = hayNota ? cliente.notas.trim() : ""; nc.style.display = hayNota ? "block" : "none"; }
+  }
   const ref = cliente.referencia || {};
   const filaReferencia = document.getElementById("fila-referencia");
   if (ref.nombre || ref.telefono || ref.parentesco || ref.direccion) {
@@ -18314,14 +18343,45 @@ function fechaLargaPlanPagos(cuota) {
   return DIAS[d.getDay()] + " " + d.getDate() + ", " + MESES[d.getMonth()] + " " + d.getFullYear();
 }
 
+function fechaCortaTablaPlan(cuota) {
+  const d = new Date(cuota.fechaISO);
+  if (isNaN(d)) return cuota.fechaTexto || "";
+  const DIAS = [ "Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb" ];
+  const MESES = [ "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic" ];
+  return DIAS[d.getDay()] + " " + d.getDate() + " " + MESES[d.getMonth()] + " " + String(d.getFullYear()).slice(-2);
+}
+
+function pesosTablaPlan(n) {
+  return "$ " + Math.round(Number(n) || 0).toLocaleString("es-CO");
+}
+
 function renderizarPlanPagos(plan) {
   planPagosLista.innerHTML = "";
+  const soloInteres = plan.length > 0 && plan.every(c => !(Number(c.capital) > 0));
+  const datos = obtenerDatosFormularioPrestamo();
+  const total = plan.reduce((t, c) => t + (Number(c.total) || 0), 0);
+  let restante = soloInteres ? Number(datos && datos.valor) || 0 : total;
+  const card = document.createElement("div");
+  card.className = "plan-tabla-card";
+  let filas = "";
   plan.forEach(cuota => {
-    const item = document.createElement("div");
-    item.className = "card plan-item";
-    item.innerHTML = `\n        <div class="plan-item-inner">\n          <div class="plan-number">${cuota.numero}</div>\n          <div class="plan-details">\n            <div class="plan-row-top">\n              <div>\n                <div class="plan-label">Capital</div>\n                <div class="plan-val plan-val-capital">${formatearPesos(cuota.capital)}</div>\n              </div>\n              \x3c!-- CAMBIO (a pedido): Total e Interés intercambian lugar --\x3e\n              <div class="plan-col">\n                <div class="plan-label">Total</div>\n                <div class="plan-val plan-val-total">${formatearPesos(cuota.total)}</div>\n              </div>\n            </div>\n            <div class="plan-row-bottom">\n              <div>\n                <div class="plan-label">Interés</div>\n                <div class="plan-val plan-val-interes">${formatearPesos(cuota.interes)}</div>\n              </div>\n              <div class="plan-date">${iconoCalendarioMini()}<span>${fechaLargaPlanPagos(cuota)}</span></div>\x3c!-- v690: "Sáb 3, octubre 2026" --\x3e\n            </div>\n          </div>\n        </div>\n      `;
-    planPagosLista.appendChild(item);
+    if (!soloInteres) restante = Math.max(restante - (Number(cuota.total) || 0), 0);
+    filas += '<tr><td class="pt-n">' + cuota.numero + '</td><td class="pt-f">' + fechaCortaTablaPlan(cuota) + '</td><td class="pt-c">' + pesosTablaPlan(cuota.total) + '</td><td class="pt-s">' + pesosTablaPlan(restante) + "</td></tr>";
   });
+  card.innerHTML = '<table class="plan-tabla"><thead><tr><th class="pt-n">#</th><th class="pt-f">Fecha</th><th class="pt-c">Cuota</th><th class="pt-s">Saldo</th></tr></thead><tbody>' + filas + "</tbody></table>";
+  planPagosLista.appendChild(card);
+  // aviso de créditos activos del cliente (si hay cliente seleccionado)
+  try {
+    const cid = clienteEnDetalle ? clienteEnDetalle.id : null;
+    const activos = prestamosGuardados.filter(p => p.estado === "activo" && (cid === null || p.clienteId === cid) && p.id !== prestamoEditandoId);
+    if (cid !== null && activos.length) {
+      const saldo = activos.reduce((t, p) => t + saldoPendientePrestamo(p), 0);
+      const aviso = document.createElement("div");
+      aviso.className = "plan-tabla-aviso";
+      aviso.textContent = "Tiene " + activos.length + (activos.length === 1 ? " crédito activo" : " créditos activos") + " · saldo " + pesosTablaPlan(saldo) + ".";
+      planPagosLista.appendChild(aviso);
+    }
+  } catch (err) {}
 }
 
 function obtenerDatosFormularioPrestamo() {
@@ -18713,94 +18773,279 @@ function dibujarSelloCreditoPagado(ctx, cardX, cardY, anchoCard, altoCard, opcio
   ctx.restore();
 }
 
-function generarCanvasDetalleCredito(datos, plan) {
-  const margen = 0;
-  const anchoTarjeta = 540;
-  const anchoCanvas = anchoTarjeta + margen * 2;
-  const padX = margen + 25;
-  const altoHeader = 105;
-  const filasInfo = [ [ "Valor solicitado", formatearPesos(datos.valor), "N.° de cuotas", datos.soloInteres ? "Solo intereses" : String(datos.cuotas) ], [ "Modalidad de pago", NOMBRES_FRECUENCIA[datos.frecuencia] || datos.frecuencia, "Valor de cada cuota", formatearPesos(plan[0] ? plan[0].total : 0) ], [ "Fecha del préstamo", formatearFechaCorta(new Date(datos.fecha + "T00:00:00")), "", "" ] ];
-  const altoFilaInfo = 56;
-  const altoBloqueInfo = filasInfo.length * altoFilaInfo + 24;
-  const altoEncabezadoTabla = 38;
-  const altoFilaTabla = 38;
-  const altoTabla = 34 + altoEncabezadoTabla + plan.length * altoFilaTabla;
-  const altoFooter = 46;
-  const altoTarjeta = altoHeader + altoBloqueInfo + altoTabla + altoFooter;
-  const altoCanvas = altoTarjeta + margen * 2;
+function generarCanvasDetalleCredito(datos, plan, opc) {
+  opc = opc || {};
+  // v1366: Plan de pagos rediseñado (para compartir con el cliente)
+  const SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+  const W = 540, X0 = 24, X1 = W - 24, CW = X1 - X0;
+  const NAVY = "#17345A", TEAL = "#157F82", GRIS = "#3B4656", BORDE = "#D9E0E8";
+  const MESES = [ "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic" ];
+  const fmt = f => {
+    const d = new Date(f);
+    return isNaN(d) ? "" : d.getDate() + " " + MESES[d.getMonth()] + " " + d.getFullYear();
+  };
+  const cliente = opc.cliente || (typeof clienteEnDetalle !== "undefined" && clienteEnDetalle ? clienteEnDetalle : null);
+  const nombre = cliente && cliente.nombre ? cliente.nombre : "Cliente";
+  const n = plan.length;
+  const MAXP = 12;
+  const altoFila = 38, pasoFila = 46;
+  const yCard1 = 187, altoCard1 = 275;
+  const yCard2 = yCard1 + altoCard1 + 17;
+  const altoCard2 = 48 + n * pasoFila - (pasoFila - altoFila) + 14;
+  const yContacto = yCard2 + altoCard2 + 17;
+  const alto = yContacto + 52 + 26;
   const canvas = document.createElement("canvas");
-  const ctxTmp = prepararCanvasNitido(canvas, anchoCanvas, altoCanvas);
-  ctxTmp.fillStyle = "#FFFFFF";
-  trazarRectRedondeado(ctxTmp, margen, margen, anchoTarjeta, altoTarjeta, 22);
-  ctxTmp.fill();
-  trazarRectEsquinasSuperiores(ctxTmp, margen, margen, anchoTarjeta, altoHeader, 22);
-  ctxTmp.fillStyle = obtenerColorEncabezadoRecibo ? obtenerColorEncabezadoRecibo() : "#002060";
-  ctxTmp.fill();
-  ctxTmp.fillStyle = "#FFFFFF";
-  ctxTmp.font = "bold 24px Arial, sans-serif";
-  ctxTmp.fillText(obtenerNombreNegocio(), padX, margen + 42);
-  ctxTmp.font = "16px Arial, sans-serif";
-  ctxTmp.fillText("Detalle del crédito", padX, margen + 70);
-  const colIzqX = padX;
-  const colDerX = margen + anchoTarjeta / 2 + 10;
-  let y = margen + altoHeader + 40;
-  filasInfo.forEach(([labelIzq, valIzq, labelDer, valDer]) => {
-    ctxTmp.fillStyle = "#7B8794";
-    ctxTmp.font = "13px Arial, sans-serif";
-    ctxTmp.fillText(labelIzq, colIzqX, y);
-    ctxTmp.fillText(labelDer, colDerX, y);
-    ctxTmp.fillStyle = "#151A23";
-    ctxTmp.font = "bold 18px Arial, sans-serif";
-    ctxTmp.fillText(valIzq, colIzqX, y + 24);
-    ctxTmp.fillText(valDer, colDerX, y + 24);
-    y += altoFilaInfo;
+  const ctx = prepararCanvasNitido(canvas, W, alto, 3);
+  const rr = (x, y, w, h, r) => trazarRectRedondeado(ctx, x, y, w, h, r);
+  const texto = (t, x, y, fuente, color, align) => {
+    ctx.font = fuente;
+    ctx.fillStyle = color;
+    ctx.textAlign = align || "left";
+    ctx.fillText(t, x, y);
+    ctx.textAlign = "left";
+  };
+  const tarjeta = (x, y, w, h, r) => {
+    ctx.save();
+    ctx.shadowColor = "rgba(20,40,70,.10)";
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 4;
+    ctx.fillStyle = "#FFFFFF";
+    rr(x, y, w, h, r);
+    ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = "#D6DEE8";
+    ctx.lineWidth = 1.2;
+    rr(x, y, w, h, r);
+    ctx.stroke();
+  };
+  const calendario = (x, y, tam, color) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(tam / 24, tam / 24);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(3.5, 5, 17, 16, 2.5) : ctx.rect(3.5, 5, 17, 16);
+    ctx.moveTo(3.5, 10.5);
+    ctx.lineTo(20.5, 10.5);
+    ctx.moveTo(8, 2.5);
+    ctx.lineTo(8, 7);
+    ctx.moveTo(16, 2.5);
+    ctx.lineTo(16, 7);
+    ctx.stroke();
+    ctx.restore();
+  };
+  // fondo
+  const fondo = ctx.createLinearGradient(0, 0, 0, alto);
+  fondo.addColorStop(0, "#FBFCFD");
+  fondo.addColorStop(1, "#EEF2F6");
+  ctx.fillStyle = fondo;
+  ctx.fillRect(0, 0, W, alto);
+  // logo
+  const nombreNeg = obtenerNombreNegocio();
+  const esPresta = nombreNeg === "PrestaYa";
+  ctx.font = "800 34px " + SANS;
+  const t1 = esPresta ? "Presta" : nombreNeg, t2 = esPresta ? "Ya" : "";
+  const w1 = ctx.measureText(t1).width, w2 = ctx.measureText(t2).width;
+  const wIcono = esPresta ? 42 : 0;
+  let xl = (W - (wIcono + w1 + w2)) / 2;
+  if (esPresta) {
+    // icono: mano con gráfica ascendente
+    ctx.save();
+    ctx.translate(xl, 28);
+    ctx.fillStyle = NAVY;
+    rr(0, 22, 7, 15, 2);
+    ctx.fill();
+    ctx.fillStyle = TEAL;
+    ctx.beginPath();
+    ctx.moveTo(10, 25);
+    ctx.quadraticCurveTo(20, 21, 30, 29);
+    ctx.quadraticCurveTo(33, 31, 29, 33.5);
+    ctx.lineTo(18, 36);
+    ctx.quadraticCurveTo(14, 37, 10, 35);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = TEAL;
+    ctx.lineWidth = 2.2;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(8, 16);
+    ctx.lineTo(16, 8);
+    ctx.lineTo(21, 12);
+    ctx.lineTo(30, 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(30, 14, 7, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.font = "700 10px " + SANS;
+    ctx.fillStyle = TEAL;
+    ctx.textAlign = "center";
+    ctx.fillText("$", 30, 17.5);
+    ctx.restore();
+    xl += wIcono;
+  }
+  texto(t1, xl, 58, "800 34px " + SANS, NAVY);
+  if (t2) texto(t2, xl + w1 - 3, 58, "800 34px " + SANS, TEAL);
+  // banda de título
+  const gh = ctx.createLinearGradient(0, 0, W, 0);
+  gh.addColorStop(0, "#1A3556");
+  gh.addColorStop(1, "#1A8A88");
+  ctx.fillStyle = gh;
+  trazarRectEsquinasSuperiores(ctx, 0, 84, W, 86, 24);
+  ctx.fill();
+  texto("PLAN DE PAGOS", W / 2, 128, "800 29px " + SANS, "#FFFFFF", "center");
+  const codigo = String(opc.codigo || codigoResumenCredito(datos) || "").split("-").pop();
+  texto("Cronograma de Cuotas • Crédito #" + codigo, W / 2, 152, "400 15px " + SANS, "rgba(255,255,255,.9)", "center");
+  // tarjeta 1
+  tarjeta(X0, yCard1, CW, altoCard1, 20);
+  const cx = X0 + 15, cw = CW - 30;
+  ctx.fillStyle = "#DCEFEF";
+  ctx.beginPath();
+  ctx.arc(cx + 14, yCard1 + 28, 14, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = TEAL;
+  ctx.beginPath();
+  ctx.arc(cx + 14, yCard1 + 24, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx + 14, yCard1 + 40, 9, Math.PI, 0);
+  ctx.fill();
+  let nomFuente = "800 20px " + SANS;
+  ctx.font = nomFuente;
+  let nomTxt = nombre;
+  while (ctx.measureText(nomTxt).width > cw - 44 && nomTxt.length > 4) nomTxt = nomTxt.slice(0, -2);
+  if (nomTxt !== nombre) nomTxt += "…";
+  texto(nomTxt, cx + 38, yCard1 + 35, nomFuente, "#14264A");
+  // monto
+  const yM = yCard1 + 56;
+  ctx.fillStyle = "#E6F4F4";
+  rr(cx, yM, cw, 74, 14);
+  ctx.fill();
+  ctx.strokeStyle = "#B9DFE0";
+  ctx.lineWidth = 1.4;
+  rr(cx, yM, cw, 74, 14);
+  ctx.stroke();
+  texto("Monto del Préstamo", cx + 14, yM + 25, "400 14px " + SANS, GRIS);
+  texto(formatearPesos(datos.valor), cx + 14, yM + 61, "800 35px " + SANS, TEAL);
+  texto("Fecha del préstamo:", cx + cw - 14, yM + 25, "400 14px " + SANS, GRIS, "right");
+  const fechaTxt = datos.fecha ? fmt(datos.fecha + "T00:00:00") : fmt(new Date());
+  ctx.font = "700 16px " + SANS;
+  const wF = ctx.measureText(fechaTxt).width + 30;
+  ctx.fillStyle = "#CDEAEA";
+  rr(cx + cw - 14 - wF, yM + 36, wF, 27, 13.5);
+  ctx.fill();
+  texto(fechaTxt, cx + cw - 14 - wF / 2, yM + 55, "700 16px " + SANS, "#14264A", "center");
+  // tres cuadros
+  const yS = yM + 74 + 14, hS = 68, gS = 12, wS = (cw - gS * 2) / 3;
+  [ 0, 1, 2 ].forEach(i => {
+    const x = cx + i * (wS + gS);
+    ctx.fillStyle = "#F2F5F9";
+    rr(x, yS, wS, hS, 14);
+    ctx.fill();
   });
-  y += 8;
-  ctxTmp.strokeStyle = "#EDF0F4";
-  ctxTmp.lineWidth = 1;
-  ctxTmp.beginPath();
-  ctxTmp.moveTo(padX, y);
-  ctxTmp.lineTo(margen + anchoTarjeta - 25, y);
-  ctxTmp.stroke();
-  y += 34;
-  const colCuotaX = padX;
-  const colValorX = margen + 180;
-  const colFechaX = margen + 360;
-  const colCuotaCentroX = (colCuotaX + colValorX) / 2;
-  ctxTmp.fillStyle = "#151A23";
-  ctxTmp.font = "bold 14px Arial, sans-serif";
-  ctxTmp.textAlign = "center";
-  ctxTmp.fillText("Cuota", colCuotaCentroX, y);
-  ctxTmp.textAlign = "left";
-  ctxTmp.fillText("Valor cuota", colValorX, y);
-  ctxTmp.fillText("Fechas de pago", colFechaX, y);
-  y += 14;
-  ctxTmp.strokeStyle = "#D8DDE6";
-  ctxTmp.beginPath();
-  ctxTmp.moveTo(padX, y);
-  ctxTmp.lineTo(margen + anchoTarjeta - 25, y);
-  ctxTmp.stroke();
-  y += 26;
-  plan.forEach((cuota, indice) => {
-    if (indice % 2 === 1) {
-      ctxTmp.fillStyle = "#F8F9FB";
-      ctxTmp.fillRect(padX - 12, y - 24, anchoTarjeta - (padX - margen) * 2 + 24, altoFilaTabla);
-    }
-    ctxTmp.fillStyle = "#151A23";
-    ctxTmp.font = "14px Arial, sans-serif";
-    ctxTmp.textAlign = "center";
-    ctxTmp.fillText(String(cuota.numero), colCuotaCentroX, y);
-    ctxTmp.textAlign = "left";
-    ctxTmp.fillText(formatearPesos(cuota.total), colValorX, y);
-    ctxTmp.fillText(cuota.fechaTexto || formatearFechaCorta(new Date(cuota.fechaISO)), colFechaX, y);
-    y += altoFilaTabla;
+  texto("Frecuencia de Pago", cx + 12, yS + 24, "400 13px " + SANS, GRIS);
+  texto(NOMBRES_FRECUENCIA[datos.frecuencia] || datos.frecuencia || "", cx + 12, yS + 50, "800 20px " + SANS, "#14264A");
+  texto("Total Cuotas", cx + wS + gS + 12, yS + 24, "400 13px " + SANS, GRIS);
+  texto(datos.soloInteres ? "Sin plazo" : String(n), cx + wS + gS + 12, yS + 50, "800 " + (datos.soloInteres ? 17 : 20) + "px " + SANS, "#14264A");
+  const x3 = cx + 2 * (wS + gS);
+  texto("Estado del plan", x3 + 12, yS + 22, "400 13px " + SANS, GRIS);
+  calendario(x3 + 12, yS + 33, 22, TEAL);
+  texto("Activo /", x3 + 40, yS + 45, "800 14.5px " + SANS, "#14264A");
+  texto("Programado", x3 + 40, yS + 61, "800 14.5px " + SANS, "#14264A");
+  // línea de tiempo
+  const yT = yS + hS + 28;
+  const dots = Math.min(n, MAXP);
+  const xA = cx + 13, xB = cx + cw - 13;
+  const idx = i => dots === 1 ? 0 : Math.round(i * (n - 1) / (dots - 1));
+  const mezcla = t => {
+    const c1 = [ 26, 53, 86 ], c2 = [ 22, 143, 143 ];
+    return "rgb(" + c1.map((v, k) => Math.round(v + (c2[k] - v) * t)).join(",") + ")";
+  };
+  for (let i = 0; i < dots - 1; i++) {
+    const xa = xA + (xB - xA) * i / (dots - 1), xb = xA + (xB - xA) * (i + 1) / (dots - 1);
+    ctx.strokeStyle = i === dots - 2 && dots > 2 ? "#D5DBE5" : mezcla(i / Math.max(dots - 1, 1));
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(xa, yT);
+    ctx.lineTo(xb, yT);
+    ctx.stroke();
+  }
+  for (let i = 0; i < dots; i++) {
+    const x = dots === 1 ? (xA + xB) / 2 : xA + (xB - xA) * i / (dots - 1);
+    const col = mezcla(i / Math.max(dots - 1, 1));
+    ctx.fillStyle = "rgba(160,175,200,.35)";
+    ctx.beginPath();
+    ctx.arc(x, yT, 10.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.arc(x, yT, 8, 0, Math.PI * 2);
+    ctx.fill();
+    texto(String(idx(i) + 1), x, yT + 28, "400 13px " + SANS, GRIS, "center");
+  }
+  // tarjeta 2: calendario
+  tarjeta(X0, yCard2, CW, altoCard2, 20);
+  texto("CALENDARIO DE PAGOS", cx + 1, yCard2 + 33, "800 17px " + SANS, "#14264A");
+  plan.forEach((cuota, i) => {
+    const y = yCard2 + 48 + i * pasoFila;
+    ctx.fillStyle = "#FFFFFF";
+    rr(cx, y, cw, altoFila, 12);
+    ctx.fill();
+    ctx.strokeStyle = "#D3DBE6";
+    ctx.lineWidth = 1.3;
+    rr(cx, y, cw, altoFila, 12);
+    ctx.stroke();
+    const ym = y + altoFila / 2 + 5.5;
+    texto("Cuota " + cuota.numero, cx + 13, ym, "800 16px " + SANS, "#0F1B33");
+    calendario(cx + 93, y + 10, 17, "#7B8794");
+    texto("Vence: " + fmt(cuota.fechaISO), cx + 114, ym - 0.5, "400 14.5px " + SANS, GRIS);
+    texto(formatearPesos(cuota.total), cx + cw - 95, ym, "800 16px " + SANS, "#0F1B33", "right");
+    ctx.fillStyle = "#E7EBF2";
+    rr(cx + cw - 82, y + 5, 70, 28, 14);
+    ctx.fill();
+    texto("Por Pagar", cx + cw - 47, y + 24, "500 12px " + SANS, "#1F2F4D", "center");
   });
-  y += 10;
-  ctxTmp.fillStyle = "#7B8794";
-  ctxTmp.font = "12.5px Arial, sans-serif";
-  ctxTmp.textAlign = "center";
-  ctxTmp.fillText("Generado por " + obtenerNombreNegocio(), anchoCanvas / 2, y);
-  ctxTmp.textAlign = "left";
+  // contacto
+  tarjeta(X0, yContacto, CW, 52, 16);
+  const ym2 = yContacto + 31;
+  ctx.font = "400 15px " + SANS;
+  const tW = "316 268 5282", tC = "Info-PrestaYa@Outlook.com";
+  const wW = ctx.measureText(tW).width, wC = ctx.measureText(tC).width;
+  const ic = 17, gI = 7, gS2 = 12;
+  let x = (W - (ic + gI + wW + gS2 * 2 + 1 + ic + gI + wC)) / 2;
+  ctx.save();
+  ctx.fillStyle = TEAL;
+  ctx.translate(x, ym2 - ic + 3);
+  ctx.scale(ic / 24, ic / 24);
+  ctx.fill(new Path2D(WHATSAPP_PATH));
+  ctx.restore();
+  x += ic + gI;
+  texto(tW, x, ym2, "400 15px " + SANS, "#14264A");
+  x += wW + gS2;
+  ctx.fillStyle = "#C5CDD8";
+  ctx.fillRect(x, ym2 - 14, 1.2, 20);
+  x += 1 + gS2;
+  ctx.save();
+  ctx.strokeStyle = TEAL;
+  ctx.translate(x, ym2 - ic + 3);
+  ctx.scale(ic / 24, ic / 24);
+  ctx.lineWidth = 2.1;
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.roundRect ? ctx.roundRect(1.5, 4, 21, 16, 2.5) : ctx.rect(1.5, 4, 21, 16);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(2.5, 6);
+  ctx.lineTo(12, 13.5);
+  ctx.lineTo(21.5, 6);
+  ctx.stroke();
+  ctx.restore();
+  x += ic + gI;
+  texto(tC, x, ym2, "400 15px " + SANS, "#14264A");
   return canvas;
 }
 
@@ -19062,6 +19307,14 @@ function generarCanvasHistorialCreditoAnterior(prestamo, cliente) {
 }
 
 function generarCanvasCronograma(prestamo, cliente) {
+  // v1367: mismo diseño nuevo de Plan de Pagos para créditos guardados
+  return generarCanvasDetalleCredito({
+    valor: prestamo.valor, fecha: prestamo.fecha, frecuencia: prestamo.frecuencia,
+    soloInteres: !!prestamo.soloInteres
+  }, prestamo.plan || [], { cliente: cliente, codigo: prestamo.codigo });
+}
+
+function generarCanvasCronogramaViejo(prestamo, cliente) {
   const d = datosCabeceraTabla(prestamo, cliente, "PLAN DE PAGO");
   const plan = prestamo.plan || [];
   const rojas = [];
@@ -34435,7 +34688,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1362"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1367"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
