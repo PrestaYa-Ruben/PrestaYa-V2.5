@@ -8070,6 +8070,29 @@ html body #screen-inicio #dashboard-tarjetas-inicio #tarjeta-balance-periodo .ba
 html body .header .back-btn{ width:40px !important; height:40px !important; border-radius:12px !important; background:var(--primary, #1F2F68) !important; color:#FFFFFF !important; border:none !important; box-shadow:0 2px 6px rgba(31,47,104,.35); margin-left:0 !important; }
 html body .header .back-btn svg{ width:22px !important; height:22px !important; stroke:#FFFFFF !important; stroke-width:2.6 !important; }
 html body .header .back-btn:active{ transform:none !important; opacity:.8; }
+html body #screen-inicio #dashboard-tarjetas-inicio .stat-card:not(#tarjeta-balance-periodo) .value{ font-size:clamp(18px,5.1vw,22px) !important; letter-spacing:-.4px !important; white-space:nowrap !important; }
+html body #screen-detalle-prestamo .cuota-item .cuota-accion.mas{ background:#FFFFFF !important; color:#1B2330 !important; width:44px !important; height:44px !important; min-width:44px !important; border-radius:13px !important; border:1.5px solid rgba(20,30,60,.32) !important; box-shadow:none !important; filter:none !important; transition:none !important; }
+html body #screen-detalle-prestamo .cuota-item .cuota-accion.mas:active{ transform:none !important; box-shadow:none !important; }
+html body #screen-detalle-prestamo .cuota-item .cuota-accion.mas svg{ width:22px !important; height:22px !important; filter:none !important; }
+html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente:not(.bloqueado){ background:linear-gradient(90deg,#0E7A4B 0%,#15A065 100%) !important; box-shadow:0 4px 10px rgba(14,122,75,.32) !important; }
+html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente svg{ width:30px !important; height:30px !important; padding:5px !important; stroke-width:3 !important; }
+#pago-rapido-overlay{ position:fixed; inset:0; z-index:100000; background:rgba(10,20,45,.55); display:flex; align-items:flex-end; justify-content:center; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+#pago-rapido-overlay .pr-hoja{ width:100%; max-width:480px; max-height:92vh; overflow:auto; background:#fff; color:#18202F; border-radius:22px 22px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); font-family:Inter,-apple-system,sans-serif; }
+#pago-rapido-overlay .pr-titulo{ font-size:19px; font-weight:800; color:#1F2F68; }
+#pago-rapido-overlay .pr-aviso{ font-size:12.5px; color:#5A6880; margin:4px 0 12px; }
+#pago-rapido-overlay .pr-seg{ display:flex; gap:8px; margin-bottom:6px; }
+#pago-rapido-overlay .pr-tipo{ flex:1; height:44px; border-radius:12px; border:1.5px solid #D5DBE8; background:#fff; color:#1F2F68; font:700 15px Inter,sans-serif; }
+#pago-rapido-overlay .pr-tipo.on{ background:#1F2F68; color:#fff; border-color:#1F2F68; }
+#pago-rapido-overlay .pr-lbl{ display:block; font-size:12.5px; font-weight:700; color:#5A6880; margin:12px 0 5px; }
+#pago-rapido-overlay .pr-input{ width:100%; height:46px; box-sizing:border-box; border:1.5px solid #D5DBE8; border-radius:12px; padding:0 12px; font:600 16px Inter,sans-serif; background:#fff; color:#18202F; }
+#pago-rapido-overlay .pr-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+#pago-rapido-overlay .pr-chip{ min-width:46px; height:42px; border-radius:12px; border:1.5px solid #D5DBE8; background:#fff; color:#1F2F68; font:700 16px Inter,sans-serif; }
+#pago-rapido-overlay .pr-chip.on{ background:#1F2F68; color:#fff; border-color:#1F2F68; }
+#pago-rapido-overlay .pr-pend{ margin-top:14px; font-size:13.5px; color:#5A6880; }
+#pago-rapido-overlay .pr-pend b{ color:#B36B00; }
+#pago-rapido-overlay .pr-acciones{ display:flex; gap:10px; margin-top:16px; }
+#pago-rapido-overlay .pr-cancelar{ flex:1; height:48px; border-radius:13px; border:1.5px solid #D5DBE8; background:#fff; color:#1F2F68; font:700 15px Inter,sans-serif; }
+#pago-rapido-overlay .pr-generar{ flex:2; height:48px; border-radius:13px; border:0; background:#1F2F68; color:#fff; font:700 15px Inter,sans-serif; }
 </style>
 
 </head>
@@ -9184,7 +9207,7 @@ html body .header .back-btn:active{ transform:none !important; opacity:.8; }
         <div class="value" id="stat-total-prestado">$0</div>
         <div class="label">Total Prestado</div>
       </div>
-      <div class="card stat-card-sm">
+      <div class="card stat-card-sm stat-card-tocable" id="card-stat-pendiente" role="button" tabindex="0" aria-label="Comprobante rápido de pago o abono">
         <div class="value value-warning" id="stat-pendiente">$0</div>
         <div class="label">Pendiente</div>
       </div>
@@ -22076,6 +22099,18 @@ const cardStatPrestamosActivos = document.getElementById("card-stat-prestamos-ac
 
 cardStatPrestamosActivos.addEventListener("click", abrirResumenActivosCliente);
 
+(function() {
+  const cp = document.getElementById("card-stat-pendiente");
+  if (!cp) return;
+  cp.addEventListener("click", abrirComprobanteRapidoCliente);
+  cp.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      abrirComprobanteRapidoCliente();
+    }
+  });
+})();
+
 cardStatPrestamosActivos.addEventListener("keydown", e => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
@@ -22353,6 +22388,78 @@ function abrirImagenCompartible(opc) {
   });
   ov.querySelector(".icc-compartir").addEventListener("click", () => {
     if (typeof opc.alCompartir === "function") opc.alCompartir(); else compartirCanvasComoImagen(canvas, opc.nombreArchivo || "imagen.png", opc.titulo || "PrestaYa");
+  });
+}
+
+// v1390: comprobante rápido (solo imagen, NO guarda nada ni toca créditos)
+function abrirComprobanteRapidoCliente() {
+  const cli = typeof clienteEnDetalle !== "undefined" ? clienteEnDetalle : null;
+  if (!cli) return;
+  const activos = prestamosGuardados.filter(p => p.clienteId === cli.id && p.estado === "activo");
+  const pendiente = activos.reduce((t, p) => t + saldoPendientePrestamo(p), 0);
+  const previo = document.getElementById("pago-rapido-overlay");
+  if (previo) previo.remove();
+  const hoy = new Date();
+  const hoyISO = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
+  const maxCred = Math.max(activos.length, 1);
+  let chips = "";
+  for (let i = 1; i <= maxCred; i++) chips += '<button type="button" class="pr-chip' + (i === 1 ? " on" : "") + '" data-n="' + i + '">' + i + "</button>";
+  const ov = document.createElement("div");
+  ov.id = "pago-rapido-overlay";
+  ov.innerHTML = '<div class="pr-hoja"><div class="pr-titulo">Comprobante rápido</div>' + '<div class="pr-aviso">Solo genera la imagen. No registra pagos ni cambia tus créditos.</div>' + '<div class="pr-seg"><button type="button" class="pr-tipo on" data-t="pago">Pagar</button><button type="button" class="pr-tipo" data-t="abono">Abonar</button></div>' + '<label class="pr-lbl">Valor recibido</label><input class="pr-input" id="pr-valor" inputmode="numeric" placeholder="$0" autocomplete="off">' + '<label class="pr-lbl">Fecha</label><input class="pr-input" id="pr-fecha" type="date" value="' + hoyISO + '">' + '<label class="pr-lbl">Método de pago</label><select class="pr-input" id="pr-metodo"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select>' + '<div id="pr-cred-bloque"><label class="pr-lbl">Créditos pagados</label><div class="pr-chips">' + chips + "</div></div>" + '<div class="pr-pend">Pendiente actual: <b>' + formatearPesos(pendiente) + "</b></div>" + '<div class="pr-acciones"><button type="button" class="pr-cancelar">Cancelar</button><button type="button" class="pr-generar">Generar comprobante</button></div></div>';
+  document.body.appendChild(ov);
+  let tipo = "pago", nCred = 1;
+  const cerrar = () => ov.remove();
+  ov.addEventListener("click", e => {
+    if (e.target === ov) cerrar();
+  });
+  ov.querySelector(".pr-cancelar").addEventListener("click", cerrar);
+  ov.querySelectorAll(".pr-tipo").forEach(b => b.addEventListener("click", () => {
+    tipo = b.dataset.t;
+    ov.querySelectorAll(".pr-tipo").forEach(x => x.classList.toggle("on", x === b));
+    document.getElementById("pr-cred-bloque").style.display = tipo === "pago" ? "" : "none";
+  }));
+  ov.querySelectorAll(".pr-chip").forEach(b => b.addEventListener("click", () => {
+    nCred = Number(b.dataset.n);
+    ov.querySelectorAll(".pr-chip").forEach(x => x.classList.toggle("on", x === b));
+  }));
+  const inV = document.getElementById("pr-valor");
+  if (pendiente > 0) inV.value = formatearPesos(Math.round(pendiente));
+  inV.addEventListener("input", () => {
+    const n = Number(inV.value.replace(/\D/g, "")) || 0;
+    inV.value = n ? formatearPesos(n) : "";
+  });
+  ov.querySelector(".pr-generar").addEventListener("click", () => {
+    const valor = Number(inV.value.replace(/\D/g, "")) || 0;
+    if (valor <= 0) {
+      inV.focus();
+      return;
+    }
+    const fISO = document.getElementById("pr-fecha").value || hoyISO;
+    const f = new Date(fISO + "T12:00:00");
+    const metodo = document.getElementById("pr-metodo").value;
+    const totalPend = Math.max(0, pendiente - valor);
+    const filas = [ [ "NOMBRE:", nombreParaRecibo(cli.nombre) ], [ "ABONO RECIBIDO:", formatearPesos(valor) ], [ "FECHA DEL ABONO:", fechaDiaCT(f) ] ];
+    if (tipo === "pago") filas.push([ "CRÉDITOS PAGADOS:", String(nCred) ]);
+    filas.push([ "MÉTODO DE PAGO:", nombresMetodoPago[metodo] || (metodo === "transferencia" ? "Transferencia" : "Efectivo") ]);
+    filas.push([ "TOTAL PENDIENTE:", formatearPesos(totalPend) ]);
+    const canvas = dibujarComprobanteTermico({
+      filas,
+      fechaHora: "",
+      msgPuntual: "",
+      titulo: tipo === "pago" ? "COMPROBANTE DE PAGO" : "COMPROBANTE DE ABONO",
+      numeroComp: "",
+      creditoPagado: pendiente > 0 && valor >= pendiente - 1,
+      nota: "",
+      codigo: "",
+      sinCodigo: true
+    });
+    cerrar();
+    abrirImagenCompartible({
+      canvas,
+      nombreArchivo: "comprobante-" + String(cli.nombre || "cliente").replace(/\s+/g, "-").toLowerCase() + ".png",
+      titulo: "Comprobante"
+    });
   });
 }
 
@@ -24902,7 +25009,7 @@ function crearItemCuota(prestamo, cuota) {
       puntualidadHtml = `<div class="cuota-puntualidad" style="color:${colorPuntualidad};">${textoPuntualidadPago(resultadoPuntualidad)}</div>`;
     }
   }
-  item.innerHTML = `\n      <div class="cuota-numero ${estadoClase}">${cuota.numero}</div>\n      <div class="cuota-info">\n        <div class="cuota-monto">${formatearPesos(cuota.total)}</div>\n        <div class="cuota-fecha">Vence: ${formatearFechaCorta(new Date(cuota.fechaISO))}</div>\n        ${fechaDePago ? `<div class="cuota-fecha cuota-fecha-pago">Pago: ${formatearFechaCorta(new Date(fechaDePago))}</div>` : ""}\n        ${puntualidadHtml}\n        ${descuentoDeCuota(prestamo, cuota.numero) > 0 ? `<div class="cuota-descuento-tag"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>Descuento −${formatearPesos(descuentoDeCuota(prestamo, cuota.numero))}</div>` : ""}\n        ${!pagada && abonadoParcial >= 1 ? `\n        <div class="cuota-parcial">\n          <div class="cuota-parcial-fila abonado"><span>Abonado</span><b>${formatearPesos(abonadoParcial)}</b></div>\n          <div class="cuota-parcial-barra"><i style="width:${Math.min(100, Math.round(abonadoParcial / (cuota.total || 1) * 100))}%"></i></div>\n          <div class="cuota-parcial-fila saldo"><span>Saldo</span><b>${formatearPesos(Math.max(cuota.total - abonadoParcial, 0))}</b></div>\n        </div>` : ""}\n      </div>\n      <div class="cuota-estado-col">\n        <div class="cuota-badge ${estadoClase}">${estadoTexto}</div>\n        ${vencida ? `<div class="cuota-dias-atraso">${dias} ${dias === 1 ? "día" : "días"} de atraso</div>` : ""}\n      </div>\n      ${pagada ? `\n      <div class="cuota-accion compartir" role="button" aria-label="Compartir comprobante">\n        ${iconoCompartirMini()}\n      </div>` : ""}\n    `;
+  item.innerHTML = `\n      <div class="cuota-numero ${estadoClase}">${cuota.numero}</div>\n      <div class="cuota-info">\n        <div class="cuota-monto">${formatearPesos(cuota.total)}</div>\n        <div class="cuota-fecha">Vence: ${formatearFechaCorta(new Date(cuota.fechaISO))}</div>\n        ${fechaDePago ? `<div class="cuota-fecha cuota-fecha-pago">Pago: ${formatearFechaCorta(new Date(fechaDePago))}</div>` : ""}\n        ${puntualidadHtml}\n        ${descuentoDeCuota(prestamo, cuota.numero) > 0 ? `<div class="cuota-descuento-tag"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>Descuento −${formatearPesos(descuentoDeCuota(prestamo, cuota.numero))}</div>` : ""}\n        ${!pagada && abonadoParcial >= 1 ? `\n        <div class="cuota-parcial">\n          <div class="cuota-parcial-fila abonado"><span>Abonado</span><b>${formatearPesos(abonadoParcial)}</b></div>\n          <div class="cuota-parcial-barra"><i style="width:${Math.min(100, Math.round(abonadoParcial / (cuota.total || 1) * 100))}%"></i></div>\n          <div class="cuota-parcial-fila saldo"><span>Saldo</span><b>${formatearPesos(Math.max(cuota.total - abonadoParcial, 0))}</b></div>\n        </div>` : ""}\n      </div>\n      <div class="cuota-estado-col">\n        <div class="cuota-badge ${estadoClase}">${estadoTexto}</div>\n        ${vencida ? `<div class="cuota-dias-atraso">${dias} ${dias === 1 ? "día" : "días"} de atraso</div>` : ""}\n      </div>\n      ${pagada ? `\n      <div class="cuota-accion mas" role="button" aria-label="Más opciones">\n        ${iconoMasVerticalMini()}\n      </div>` : ""}\n    `;
   if (estadoClase === "pendiente" || estadoClase === "vencida") {
     item.classList.add("cuota-item-detallada");
     const numeroEl = item.querySelector(".cuota-numero");
@@ -24932,8 +25039,12 @@ function crearItemCuota(prestamo, cuota) {
       compartirRecordatorioCuota(prestamo, cuota);
     });
   } else {
-    item.querySelector(".cuota-accion.compartir").addEventListener("click", () => {
-      abrirImagenComprobanteCuota(prestamo, cuota);
+    item.querySelector(".cuota-accion.mas").addEventListener("click", e => {
+      e.stopPropagation();
+      const pagosC = pagosDeCuota(prestamo, cuota.numero).filter(p => p.aplicarA !== "mora" && !esPagoResiduo(p));
+      const completan = pagosQueCompletanCuota(prestamo);
+      const pagoMenu = pagosC.filter(p => completan.has(p.id)).pop() || pagosC.pop() || pagosDeCuota(prestamo, cuota.numero).pop();
+      abrirMenuCuota(prestamo, cuota, pagoMenu);
     });
   }
   return item;
@@ -34892,7 +35003,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1385"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1391"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
