@@ -23888,25 +23888,25 @@ function dibujarComprobanteTermico(datos) {
       ctx.lineWidth = 1.4;
       ctx.strokeStyle = "#E3CDA6";
       ctx.stroke();
-      ctx.font = "bold 11.5px " + SANS;
-      const wTxt = ancho(cj.etiqueta, ctx.font), pw = wTxt + 40, ph = 22, px0 = (W - pw) / 2;
+      ctx.font = "bold 10px " + SANS;
+      const wTxt = ancho(cj.etiqueta, ctx.font), pw = wTxt + 34, ph = 18, px0 = (W - pw) / 2;
       ctx.beginPath();
       ctx.roundRect ? ctx.roundRect(px0, bTop - ph / 2, pw, ph, ph / 2) : ctx.rect(px0, bTop - ph / 2, pw, ph);
       ctx.fillStyle = "#0B5A47";
       ctx.fill();
       ctx.strokeStyle = "#FFFFFF";
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.7;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       ctx.beginPath();
-      ctx.moveTo(px0 + 12, bTop + .5);
-      ctx.lineTo(px0 + 15.5, bTop + 4);
-      ctx.lineTo(px0 + 21.5, bTop - 3.5);
+      ctx.moveTo(px0 + 10, bTop + .5);
+      ctx.lineTo(px0 + 13, bTop + 3.5);
+      ctx.lineTo(px0 + 18, bTop - 3);
       ctx.stroke();
       ctx.fillStyle = "#FFFFFF";
       ctx.textAlign = "left";
       ctx.textBaseline = "alphabetic";
-      ctx.fillText(cj.etiqueta, px0 + 27, bTop + 4.2);
+      ctx.fillText(cj.etiqueta, px0 + 23, bTop + 3.6);
       let pm = 25, fm = "bold " + pm + "px " + SANS;
       while (ancho(cj.monto, fm) > bx1 - bx0 - 24 && pm > 18) {
         pm -= 1;
@@ -24000,7 +24000,7 @@ function dibujarComprobanteTermico(datos) {
       const limpia = ETQ === MONO;
       const fE = limpia ? (esNuevaFecha ? "700 13px " : "500 13px ") + SANS : esNuevaFecha ? "bold 14px " + ETQ : f14;
       ctx.font = fE;
-      ctx.fillStyle = esNuevaFecha ? TINTA : AZUL;
+      ctx.fillStyle = esNuevaFecha ? TINTA : datos.tabla ? AZUL : PIZARRA;
       let xe = X0;
       {
         for (const ch of e[2]) {
@@ -24025,7 +24025,8 @@ function dibujarComprobanteTermico(datos) {
       const esCop = (esTeal || e[2] === "SALDO RESTANTE:") && /^\$/.test(e[3]);
       const txtCop = esCop ? "$ " + e[3].replace(/^\$\s*/, "") : "", fCop = "12px " + SANS;
       const verCop = !!window.PY_MOSTRAR_TERMICO.cop;
-      const wValor = esCop ? ancho(txtCop, fv) + (verCop ? ancho(" cop", fCop) : 0) : anchoV(e[3], fv);
+      const fvC = e[2] === "SALDO RESTANTE:" ? "bold " + fv : fv;
+      const wValor = esCop ? ancho(txtCop, fvC) + (verCop ? ancho(" cop", fCop) : 0) : anchoV(e[3], fv);
       if (esCop) xv = X1 - wValor;
       const resalta = !cajaMonto && (e[2] === "CUOTAS PAGADAS:" && !datos.moraRecibo && !creditoPagado && e[3] !== "—" && e[3] !== "Sin plazo" || creditoPagado && e[2] === "SALDO RESTANTE:");
       if (resalta) {
@@ -24036,11 +24037,11 @@ function dibujarComprobanteTermico(datos) {
         ctx.shadowBlur = 0;
         ctx.shadowColor = "transparent";
         ctx.fillStyle = esTeal ? datos.moraRecibo ? "#002D62" : TEAL : TINTA;
-        ctx.font = fv;
+        ctx.font = fvC;
         ctx.fillText(txtCop, xv, yy);
         if (verCop) {
           ctx.font = fCop;
-          ctx.fillText(" cop", xv + ancho(txtCop, fv), yy);
+          ctx.fillText(" cop", xv + ancho(txtCop, fvC), yy);
         }
         ctx.restore();
       } else if (e[2] === "CUOTAS PAGADAS:" && !datos.moraRecibo && /\d/.test(e[3])) {
@@ -35316,7 +35317,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1411"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1413"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
