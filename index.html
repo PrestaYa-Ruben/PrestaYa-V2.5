@@ -24014,7 +24014,7 @@ function dibujarComprobanteTermico(datos) {
       let fv = e[4] === "monto" ? (e[2] === "PAGO RECIBIDO:" || e[2] === "ABONO RECIBIDO:" ? "bold 22px " : "bold 16px ") + SANS : e[4] === "negrita" ? "bold 15px " + SANS : e[4] === "chico" ? "11.5px " + SANS : "15px " + SANS;
       let px = parseFloat(fv.match(/([\d.]+)px/)[1]);
       const mParen = e[2] === "CUOTAS PAGADAS:" && !datos.moraRecibo ? String(e[3]).match(/^(.*?)\s*(\(Falta [^)]*\))$/) : null;
-      const anchoFila = f => mParen ? ancho(mParen[1], f) + 5 + ancho(mParen[2], "11px " + SANS) : ancho(e[3], f);
+      const anchoFila = f => mParen ? ancho(mParen[1], f) + 5 + ancho(mParen[2], "9px " + SANS) : ancho(e[3], f);
       while (anchoFila(fv) > disp && px > 9) {
         px -= .5;
         fv = fv.replace(/[\d.]+px/, px + "px");
@@ -24049,7 +24049,7 @@ function dibujarComprobanteTermico(datos) {
         segs.forEach(g => {
           tot += ancho(g, /\d/.test(g) ? fb : fv);
         });
-        const fPar = "11px " + SANS, wPar = mParen ? ancho(mParen[2], fPar) + 5 : 0;
+        const fPar = "9px " + SANS, wPar = mParen ? ancho(mParen[2], fPar) + 5 : 0;
         let xs = X1 - tot - wPar;
         ctx.save();
         ctx.shadowBlur = 0;
@@ -35316,7 +35316,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1410"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1411"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
