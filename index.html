@@ -23700,7 +23700,7 @@ function dibujarComprobanteTermico(datos) {
   if (cajaMonto) {
     y += cajaMonto.sub ? 4 : 0;
     plano.push([ "caja", y, cajaMonto ]);
-    y += 98;
+    y += 70;
   } else plano.push([ "guiones", y ]);
   const yFilasIni = y;
   let trasDoc = false;
@@ -23877,7 +23877,7 @@ function dibujarComprobanteTermico(datos) {
     ctx.fillStyle = TINTA;
     ctx.textAlign = "left";
     if (t === "guiones") guiones(yy, e[2]); else if (t === "caja") {
-      const cj = e[2], bx0 = 12, bx1 = W - 12, bTop = yy + 10, bH = 82;
+      const cj = e[2], bx0 = 60, bx1 = W - 60, bTop = yy + 10, bH = 54;
       ctx.save();
       ctx.shadowBlur = 0;
       ctx.shadowColor = "transparent";
@@ -23907,7 +23907,7 @@ function dibujarComprobanteTermico(datos) {
       ctx.textAlign = "left";
       ctx.textBaseline = "alphabetic";
       ctx.fillText(cj.etiqueta, px0 + 27, bTop + 4.2);
-      let pm = 36, fm = "bold " + pm + "px " + SANS;
+      let pm = 22, fm = "bold " + pm + "px " + SANS;
       while (ancho(cj.monto, fm) > bx1 - bx0 - 24 && pm > 18) {
         pm -= 1;
         fm = "bold " + pm + "px " + SANS;
@@ -23915,11 +23915,11 @@ function dibujarComprobanteTermico(datos) {
       ctx.font = fm;
       ctx.fillStyle = "#0B5A47";
       ctx.textAlign = "center";
-      ctx.fillText(cj.monto, W / 2, bTop + 46);
+      ctx.fillText(cj.monto, W / 2, bTop + 32);
       if (cj.sub) {
-        ctx.font = "11px " + SANS;
+        ctx.font = "10px " + SANS;
         ctx.fillStyle = TINTA;
-        ctx.fillText(cj.sub, W / 2, bTop + 68, bx1 - bx0 - 16);
+        ctx.fillText(cj.sub, W / 2, bTop + 46, bx1 - bx0 - 8);
       }
       ctx.restore();
     } else if (t === "barras") {
@@ -35316,7 +35316,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1406"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1408"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
