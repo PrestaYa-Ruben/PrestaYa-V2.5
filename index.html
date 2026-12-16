@@ -8093,6 +8093,29 @@ html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente svg{ width:30px !
 #pago-rapido-overlay .pr-acciones{ display:flex; gap:10px; margin-top:16px; }
 #pago-rapido-overlay .pr-cancelar{ flex:1; height:48px; border-radius:13px; border:1.5px solid #D5DBE8; background:#fff; color:#1F2F68; font:700 15px Inter,sans-serif; }
 #pago-rapido-overlay .pr-generar{ flex:2; height:48px; border-radius:13px; border:0; background:#1F2F68; color:#fff; font:700 15px Inter,sans-serif; }
+html body .loan-badge.perdida, html body .loan-card-full .loan-badge.perdida{ background:#C62828 !important; color:#fff !important; }
+#cliente-perdida-chip{ order:4; align-self:flex-start; margin:6px 0 0 0; padding:3px 10px; border-radius:999px; background:#FDE8E8; color:#B42318; border:1px solid #F4B8B4; font:700 12px Inter,sans-serif; }
+#cierre-perdida-overlay{ position:fixed; inset:0; z-index:100000; background:rgba(10,20,45,.55); display:flex; align-items:flex-end; justify-content:center; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+#cierre-perdida-overlay .cp-hoja{ width:100%; max-width:480px; background:#fff; color:#18202F; border-radius:22px 22px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); font-family:Inter,-apple-system,sans-serif; }
+#cierre-perdida-overlay .cp-titulo{ font-size:19px; font-weight:800; color:#B42318; }
+#cierre-perdida-overlay .cp-res{ display:flex; gap:10px; margin:12px 0 8px; }
+#cierre-perdida-overlay .cp-res > div{ flex:1; background:#F4F6FA; border-radius:12px; padding:10px 12px; }
+#cierre-perdida-overlay .cp-res span{ display:block; font-size:12px; color:#5A6880; font-weight:600; }
+#cierre-perdida-overlay .cp-res b{ font-size:18px; color:#1F2F68; }
+#cierre-perdida-overlay .cp-res b.rojo{ color:#B42318; }
+#cierre-perdida-overlay .cp-aviso{ font-size:12.5px; color:#5A6880; line-height:1.4; }
+#cierre-perdida-overlay .cp-lbl{ display:block; font-size:12.5px; font-weight:700; color:#5A6880; margin:12px 0 5px; }
+#cierre-perdida-overlay .cp-nota{ width:100%; box-sizing:border-box; border:1.5px solid #D5DBE8; border-radius:12px; padding:10px 12px; font:500 15px Inter,sans-serif; resize:none; }
+#cierre-perdida-overlay .cp-acc{ display:flex; gap:10px; margin-top:14px; }
+#cierre-perdida-overlay .cp-cancelar{ flex:1; height:48px; border-radius:13px; border:1.5px solid #D5DBE8; background:#fff; color:#1F2F68; font:700 15px Inter,sans-serif; }
+#cierre-perdida-overlay .cp-ok{ flex:1.4; height:48px; border-radius:13px; border:0; background:#C62828; color:#fff; font:700 15px Inter,sans-serif; }
+html body .btn-cierre-perdida{ width:100%; height:48px; border-radius:13px; border:1.5px solid #E7B1AD; background:#FDECEA; color:#B42318; font:700 15px Inter,sans-serif; }
+html body .ltd-perdida-pill{ display:inline-block; margin-top:5px; padding:3px 10px; border-radius:999px; background:#C62828; color:#fff; font:800 11px Inter,sans-serif; letter-spacing:.3px; }
+html body .lto-cred.ltk-perdida{ background:#C62828 !important; border-color:#C62828 !important; color:#fff !important; }
+html body .lto-cred.ltk-perdida *{ color:#fff !important; }
+html body .btn-refinanciar{ width:100%; height:48px; border-radius:13px; border:1.5px solid #B7C7EE; background:#EAF0FD; color:#1F2F68; font:700 15px Inter,sans-serif; }
+html body .ltd-refin-pill{ background:#2F5DC7; }
+html body .btn-refinanciar-visible{ width:100%; height:44px; margin:10px 0 0; }
 </style>
 
 </head>
@@ -9595,6 +9618,7 @@ html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente svg{ width:30px !
       <button type="button" class="btn-accion-prestamo renovar" id="btn-fila-renovar-credito">Renovar</button>
       <button type="button" class="btn-accion-prestamo descuento" id="btn-fila-aplicar-descuento">Descuento</button>
     </div>
+    <button type="button" class="btn-refinanciar btn-refinanciar-visible" id="btn-refinanciar-visible" style="display:none;">Refinanciar con el saldo</button>
     
     <div style="display:flex; flex-direction:row-reverse; align-items:center; justify-content:space-between; gap:10px; margin:0 0 14px;">
       
@@ -9659,6 +9683,12 @@ html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente svg{ width:30px !
           <button type="button" class="btn-accion-prestamo renovar" data-reenviar="btn-fila-renovar-credito">Renovar</button>
           <button type="button" class="btn-accion-prestamo descuento" data-reenviar="btn-fila-aplicar-descuento">Descuento</button>
         </div>
+      </div>
+      <div id="bloque-cierre-perdida" style="margin-top:16px;">
+        <button type="button" id="btn-fila-refinanciar" class="btn-refinanciar">Refinanciar con el saldo</button>
+        <p id="txt-ayuda-refinanciar" style="font-size:12.5px; color:var(--text-secondary); font-weight:400; margin:6px 2px 14px;">Empieza un crédito nuevo con lo que debe, con nuevas cuotas. Lo ya pagado se conserva en el historial.</p>
+        <button type="button" id="btn-fila-cerrar-perdida" class="btn-cierre-perdida">Cerrar con pérdida</button>
+        <p id="txt-ayuda-cierre-perdida" style="font-size:12.5px; color:var(--text-secondary); font-weight:400; margin:6px 2px 0;">Para un cliente que dejó de pagar: da de baja el saldo pendiente y conserva todo lo pagado.</p>
       </div>
       <div class="section-title" style="margin-bottom:2px; margin-top:18px;">Comprobante de cada abono</div>
       <p style="font-size:12.5px; color:var(--text-secondary); font-weight:400; margin-bottom:10px;">Qué se incluye en la imagen que se comparte al registrar o ver el abono de una cuota.</p>
@@ -11919,6 +11949,13 @@ html body #tabs-historial-creditos #btn-nuevo-prestamo-cliente svg{ width:30px !
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
         </div>
         <span>Renovar crédito</span>
+      </div>
+
+      <div class="action-sheet-item danger" id="btn-cerrar-perdida">
+        <div class="icon-container red">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+        </div>
+        <span id="txt-cerrar-perdida">Cerrar con pérdida</span>
       </div>
 
       <div class="action-sheet-item danger" id="btn-eliminar-prestamo-detalle">
@@ -17414,6 +17451,18 @@ function prestamosParaGuardar(lista) {
 
 function prestamosAlCargar(lista) {
   if (!Array.isArray(lista)) return lista;
+  (function repararIdsDuplicados() {
+    const vistos = new Set();
+    let maxId = 0;
+    lista.forEach(p => {
+      if (p && typeof p.id === "number" && p.id > maxId) maxId = p.id;
+    });
+    lista.forEach(p => {
+      if (!p || typeof p !== "object") return;
+      if (p.id === undefined || p.id === null || vistos.has(p.id)) p.id = ++maxId;
+      vistos.add(p.id);
+    });
+  })();
   lista.forEach(p => {
     if (p && Array.isArray(p.plan)) {
       for (let i = 0; i < p.plan.length; i++) if (Array.isArray(p.plan[i])) p.plan[i] = expandirCuotaPlan(p.plan[i]);
@@ -18734,6 +18783,7 @@ function abrirFormularioEdicionPrestamo(prestamo) {
 }
 
 function cerrarNuevoPrestamo() {
+  window.refinanciacionPendiente = null;
   screenNuevoPrestamo.style.display = "none";
   if (origenFormularioPrestamo === "inicio") {
     origenFormularioPrestamo = "detalleCliente";
@@ -19505,7 +19555,7 @@ function generarCanvasHistorialCreditoAnterior(prestamo, cliente) {
   ctxTmp.textAlign = "center";
   ctxTmp.fillText("Generado por " + obtenerNombreNegocio(), anchoCanvas / 2, y);
   ctxTmp.textAlign = "left";
-  if (prestamo.estado === "finalizado") {
+  if (prestamo.estado === "finalizado" && !cerradoSinCobro(prestamo)) {
     dibujarSelloCreditoPagado(ctxTmp, margen, margen, anchoTarjeta, altoTarjeta);
   }
   return canvas;
@@ -19659,7 +19709,7 @@ function generarCanvasCronogramaAnterior(prestamo, cliente) {
   ctxTmp.textAlign = "center";
   ctxTmp.fillText("Generado por " + obtenerNombreNegocio(), anchoCanvas / 2, y);
   ctxTmp.textAlign = "left";
-  if (prestamo.estado === "finalizado") {
+  if (prestamo.estado === "finalizado" && !cerradoSinCobro(prestamo)) {
     dibujarSelloCreditoPagado(ctxTmp, margen, margen, anchoTarjeta, altoTarjeta);
   }
   return canvas;
@@ -19682,7 +19732,7 @@ function generarCanvasResumenPrestamo(prestamo, cliente) {
   const filas = [ [ "VALOR PRESTADO:", formatearPesos(prestamo.valor), "monto" ], [ "NOMBRE:", nombreParaRecibo(cli.nombre) ], ...filaDocumentoRecibo(cli), ...prestamo.soloInteres ? [ [ "CRÉDITO:", num ? "# " + num + ", solo a intereses" : "A solo intereses" ] ] : num ? [ [ "CRÉDITO:", "# " + num ] ] : [], [ "FECHA DEL CRÉDITO:", fFecha ], [ "N.° DE CUOTAS:", prestamo.soloInteres ? "Sin plazo" : String(prestamo.cuotas || (prestamo.plan || []).length || 0) ], [ prestamo.soloInteres ? "INTERÉS A PAGAR:" : esCreditoUnaCuota(prestamo) ? "TOTAL A PAGAR:" : "VALOR POR CUOTA:", formatearPesos(cuotaRealPrestamo(prestamo)) ], [ "FRECUENCIA DE PAGO:", (NOMBRES_FRECUENCIA[prestamo.frecuencia] || prestamo.frecuencia || "—").toUpperCase() ] ];
   return dibujarComprobanteTermico({
     filas,
-    creditoPagado: prestamo.estado === "finalizado",
+    creditoPagado: prestamo.estado === "finalizado" && !cerradoSinCobro(prestamo),
     codigo: String(prestamo.codigo || prestamo.id || ""),
     sinCodigo: ocultarCodigoEnRecibos(),
     titulo: "COMPROBANTE DEL CRÉDITO",
@@ -19887,7 +19937,7 @@ function generarCanvasResumenPrestamoAnterior(prestamo, cliente) {
   ctx.font = "14.5px Arial, sans-serif";
   ctx.fillText(subtituloPieResumen, escX + 20, piePersona + 14, anchoTextoPieResumen);
   ctx.textAlign = "left";
-  if (prestamo.estado === "finalizado") {
+  if (prestamo.estado === "finalizado" && !cerradoSinCobro(prestamo)) {
     dibujarSelloCreditoPagado(ctx, cardX, cardY, anchoCard, altoCard, {
       centroX: cardX + anchoCard / 2,
       centroY: yFinFilas + bandaSelloResumen / 2 - 4,
@@ -20008,6 +20058,17 @@ function ejecutarGuardadoPrestamo(datos, plan, totalAPagar, cuotaMostrada) {
     if (renovacionPrestamoOrigenId) {
       const indiceViejo = prestamosGuardados.findIndex(p => p.id === renovacionPrestamoOrigenId);
       if (indiceViejo !== -1) prestamosGuardados[indiceViejo].renovadoHaciaId = nuevoIdPrestamo;
+      const rf = window.refinanciacionPendiente;
+      if (rf && rf.origenId === renovacionPrestamoOrigenId && indiceViejo !== -1) {
+        const viejo = prestamosGuardados[indiceViejo], nuevo = prestamosGuardados[prestamosGuardados.length - 1];
+        const ahoraRf = (new Date).toISOString();
+        nuevo.esRefinanciacion = true;
+        nuevo.valorRefinanciado = Math.min(rf.saldo, nuevo.valor || 0);
+        viejo.refinanciado = { fecha: ahoraRf, saldo: rf.saldo, haciaId: nuevoIdPrestamo };
+        viejo.estado = "finalizado";
+        viejo.fechaFinalizacion = ahoraRf;
+      }
+      window.refinanciacionPendiente = null;
       renovacionPrestamoOrigenId = null;
     }
   }
@@ -20152,7 +20213,17 @@ function pendienteDeCuota(prestamo, cuotaPlan) {
   return Math.max(cuotaPlan.total - sumaAbonadaCuota(prestamo, cuotaPlan.numero), 0);
 }
 
+function cerradoSinCobro(prestamo) {
+  return !!(prestamo && (prestamo.perdida || prestamo.refinanciado));
+}
+
+function valorPrestadoReal(prestamo) {
+  if (!prestamo) return 0;
+  return prestamo.esRefinanciacion ? Math.max((prestamo.valor || 0) - (prestamo.valorRefinanciado || 0), 0) : prestamo.valor || 0;
+}
+
 function saldoPendientePrestamo(prestamo) {
+  if (cerradoSinCobro(prestamo)) return 0;
   const pagadoNoMora = pagosDe(prestamo).filter(p => p.aplicarA !== "mora").reduce((s, p) => s + (p.monto || 0), 0);
   return Math.max((prestamo.totalAPagar || 0) - pagadoNoMora - totalDescontadoPrestamo(prestamo), 0);
 }
@@ -20378,6 +20449,7 @@ function capitalRecuperadoPrestamo(prestamo) {
 }
 
 function carteraPendientePrestamo(prestamo) {
+  if (cerradoSinCobro(prestamo)) return 0;
   return Math.max((prestamo.valor || 0) - capitalRecuperadoPrestamo(prestamo) - totalDescontadoPrestamo(prestamo), 0);
 }
 
@@ -20411,6 +20483,16 @@ function actualizarBadgeNivelCliente(cliente) {
   if (!badgeNivel || !badgeTexto) return;
   const ruta = cliente.ruta || "";
   badgeTexto.textContent = ruta ? ruta.toUpperCase() : "SIN RUTA";
+  let chip = document.getElementById("cliente-perdida-chip");
+  const nPerd = prestamosGuardados.filter(p => p.clienteId === cliente.id && p.perdida).length;
+  if (nPerd > 0) {
+    if (!chip) {
+      chip = document.createElement("span");
+      chip.id = "cliente-perdida-chip";
+      badgeNivel.insertAdjacentElement("afterend", chip);
+    }
+    chip.textContent = nPerd === 1 ? "Tiene un crédito cerrado con pérdida" : "Tiene " + nPerd + " créditos cerrados con pérdida";
+  } else if (chip) chip.remove();
 }
 
 function descuentosDe(prestamo) {
@@ -20461,7 +20543,7 @@ function valorNegocioHasta(fechaLimite) {
   let totalRecuperadoHastaFecha = 0;
   prestamosGuardados.forEach(prestamo => {
     if (new Date(prestamo.fecha + "T00:00:00") > fechaLimite) return;
-    totalPrestadoHastaFecha += prestamo.valor || 0;
+    totalPrestadoHastaFecha += valorPrestadoReal(prestamo);
     const pagosHastaFecha = pagosDe(prestamo).filter(p => new Date(p.fecha) <= fechaLimite);
     const capitalRecuperadoHastaFecha = pagosHastaFecha.filter(p => p.aplicarA !== "mora").reduce((s, p) => s + (p.capitalPagado || 0), 0);
     totalRecuperadoHastaFecha += pagosHastaFecha.reduce((s, p) => s + (p.monto || 0), 0);
@@ -20537,8 +20619,8 @@ function calcularEstadisticasGenerales(clavePeriodo) {
   const clientesMorosoSet = new Set;
   prestamosGuardados.forEach(prestamo => {
     const clienteActivo = clienteEstaActivo(prestamo.clienteId);
-    totalPrestadoHistorico += prestamo.valor || 0;
-    if (dentroDelRango(prestamo.fecha + "T00:00:00")) totalPrestadoPeriodo += prestamo.valor || 0;
+    totalPrestadoHistorico += valorPrestadoReal(prestamo);
+    if (dentroDelRango(prestamo.fecha + "T00:00:00")) totalPrestadoPeriodo += valorPrestadoReal(prestamo);
     if (clienteActivo) {
       if (prestamo.estado === "activo") {
         creditosActivos++;
@@ -20705,7 +20787,7 @@ function calcularCentroFinanciero(rango) {
   const clientesConCarteraSet = new Set;
   let totalRecuperadoClientes = 0;
   prestamosGuardados.forEach(prestamo => {
-    totalPrestadoHistorico += prestamo.valor || 0;
+    totalPrestadoHistorico += valorPrestadoReal(prestamo);
     const cartera = carteraPendientePrestamo(prestamo);
     if (clienteEstaActivo(prestamo.clienteId)) {
       carteraPendiente += cartera;
@@ -20725,7 +20807,7 @@ function calcularCentroFinanciero(rango) {
   let numAbonosPeriodo = 0, numPrestamosPeriodo = 0, descuentosPeriodo = 0;
   prestamosGuardados.forEach(prestamo => {
     if (dentroDelRango(prestamo.fecha + "T00:00:00")) {
-      prestadoPeriodo += prestamo.valor || 0;
+      prestadoPeriodo += valorPrestadoReal(prestamo);
       numPrestamosPeriodo++;
     }
     pagosDe(prestamo).forEach(pago => {
@@ -21887,6 +21969,7 @@ function textoDiasConteo(n) {
 }
 
 function cuotaVencida(prestamo, cuota) {
+  if (cerradoSinCobro(prestamo)) return false;
   if (estaCuotaPagada(prestamo, cuota.numero)) return false;
   return diasDeAtraso(cuota) > 0;
 }
@@ -21901,7 +21984,9 @@ function estadoVisualPrestamo(prestamo) {
   return "activo";
 }
 
-function etiquetaEstadoVisual(estadoVisual) {
+function etiquetaEstadoVisual(estadoVisual, prestamo) {
+  if (prestamo && prestamo.perdida) return "Con pérdida";
+  if (prestamo && prestamo.refinanciado) return "Refinanciado";
   if (estadoVisual === "finalizado") return "Finalizado";
   if (estadoVisual === "vencido") return "Vencido";
   return "Activo";
@@ -21949,7 +22034,7 @@ function crearTarjetaPrestamo(prestamo, mostrarCliente) {
   const etiquetaNumeroCredito = numeroCreditoTarjeta ? '<span class="loan-num-hash">#</span> <span class="loan-num-valor">' + numeroCreditoTarjeta + "</span>" : "";
   const card = document.createElement("div");
   card.className = "card loan-card-full loan-card-" + estadoVisual;
-  card.innerHTML = `\n      <div class="loan-card-top">\n        <div>\n          <div class="loan-card-nombre-principal">${clienteTarjeta ? escaparHtml(clienteTarjeta.nombre) : "Cliente eliminado"}</div>\n          <div class="loan-code">${prestamo.codigo || ""}</div>\n          <div class="loan-amount" title="Saldo pendiente">${formatearPesos(saldo)}<span class="loan-amount-de"> de ${formatearPesos(prestamo.totalAPagar || 0)}</span></div><div class="loan-amount-otorgado" title="Valor otorgado"><span class="lao-valor">${formatearPesos(prestamo.valor)}</span><span class="lao-recuperado">Recuperado: <b>${formatearPesos(capitalRecuperadoPrestamo(prestamo))}</b></span></div>\x3c!-- v655: en Cliente, otorgado + recuperado en vez del saldo --\x3e\x3c!-- v520: "X de total a pagar" --\x3e\x3c!-- CAMBIO (a pedido, v519): antes el valor otorgado; ahora el total pendiente --\x3e\n        </div>\n        <div class="loan-card-top-derecha">\n          <div class="loan-badge ${estadoVisual}">${etiquetaEstadoVisual(estadoVisual)}</div>\n          \x3c!-- CAMBIO: a pedido — la píldora "Crédito N" va ahora justo debajo de la píldora de estado (antes bajo el nombre). --\x3e\n          ${etiquetaNumeroCredito ? `<span class="loan-num-credito" role="button" title="Ver ticket del crédito">${etiquetaNumeroCredito}</span>` : `<span class="loan-num-credito loan-num-auto" role="button" title="Ver ticket del crédito"><span class="loan-num-hash">#</span> <span class="loan-num-valor">1</span></span>`}\x3c!-- v655: en Cliente el contador siempre aparece y abre el ticket --\x3e\n          \x3c!-- CAMBIO: a pedido — se retiró el ícono del reloj (recordatorio) de esta tarjeta. --\x3e\n        </div>\n      </div>\n      <hr class="loan-divider">\n      <div class="loan-row">\n        <span class="loan-row-label">${mostrarCliente ? "" : `<span class="loan-row-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.6"/><path d="M7.5 2.8v3.4M16.5 2.8v3.4M3 9.3h18"/><path d="M7.4 13h.01M12 13h.01M16.6 13h.01M7.4 17h.01M12 17h.01" stroke-width="2.2"/></svg></span>`}Fecha inicio:</span>\n        <span class="loan-row-value">${fechaInicioTexto}</span>\n      </div>\n      ${mostrarCliente ? `\n      <div class="loan-row">\x3c!-- NUEVO (a pedido, v519): el monto otorgado pasa aquí --\x3e\n        <span class="loan-row-label">Monto otorgado:</span>\n        <span class="loan-row-value">${formatearPesos(prestamo.valor)}</span>\n      </div>` : `\n      <div class="loan-row">\x3c!-- v656: en Cliente, "Monto otorgado" pasa a "Frecuencia de pago" --\x3e\n        <span class="loan-row-label"><span class="loan-row-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10.5A7.7 7.7 0 0 0 5.6 7.2"/><path d="M5.2 3.6v3.9h3.9"/><path d="M4.5 13.5a7.7 7.7 0 0 0 13.9 3.3"/><path d="M18.8 20.4v-3.9h-3.9"/></svg></span>Frecuencia de pago:</span>\n        <span class="loan-row-value">${nombreFrecuencia}${prestamo.soloInteres ? " · solo interés" : ""}</span>\n      </div>`}\n      ${prestamo.estado === "finalizado" && prestamo.fechaFinalizacion ? `\n      <div class="loan-row">\n        <span class="loan-row-label">Fecha finalización:</span>\n        <span class="loan-row-value">${formatearFechaCorta(new Date(prestamo.fechaFinalizacion))}</span>\n      </div>` : ""}\n      ${mostrarCliente ? `\n      <div class="loan-row">\n        <span class="loan-row-label">Cuota:</span>\n        <span class="loan-row-value">${formatearPesos(cuotaRealPrestamo(prestamo))} <span class="loan-freq">/ ${nombreFrecuencia}${prestamo.soloInteres ? " · solo interés" : ""}</span></span>\n      </div>` : `\n      <div class="loan-row loan-row-cuota">\x3c!-- v656: en Cliente, solo el valor de la cuota --\x3e\n        <span class="loan-row-label"><span class="loan-row-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.4"/><path d="M2.5 9.8h19M6 15h4.5"/></svg></span>Cuota:</span>\n        <span class="loan-row-value">${formatearPesos(cuotaRealPrestamo(prestamo))}</span>\n      </div>`}\n      <div class="loan-row loan-row-oculta-tarjeta">\x3c!-- oculta (a pedido): ahora va bajo la barra, a la izquierda --\x3e\n        <span class="loan-row-label">Total a pagar:</span>\n        <span class="loan-row-value">${formatearPesos(prestamo.totalAPagar || 0)}</span>\n      </div>\n      <div class="loan-row loan-row-oculta-tarjeta">\x3c!-- oculta (a pedido): ahora va bajo la barra, a la izquierda --\x3e\n        <span class="loan-row-label">Total abonado:</span>\n        <span class="loan-row-value loan-abonado">${formatearPesos(totalAbonado)}</span>\n      </div>\n      ${totalDescontadoPrestamo(prestamo) > 0 ? `\n      <div class="loan-row">\n        <span class="loan-row-label">Descuentos aplicados:</span>\n        <span class="loan-row-value loan-descuento">−${formatearPesos(totalDescontadoPrestamo(prestamo))}</span>\n      </div>` : ""}\n      <div class="loan-row loan-row-oculta-tarjeta">\x3c!-- oculta (a pedido): ahora va bajo la barra --\x3e\n        <span class="loan-row-label">Saldo pendiente:</span>\n        <span class="loan-row-value loan-saldo">${formatearPesos(saldo)}</span>\n      </div>\n      <hr class="loan-divider">\n      <div class="loan-progress-header">\n        <span class="loan-progreso-tocable" role="button" aria-label="Ver resumen del crédito">${mostrarCliente ? "" : '<span class="loan-progreso-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="13" width="4.5" height="8" rx="1.2"/><rect x="9.75" y="8.5" width="4.5" height="12.5" rx="1.2"/><rect x="16.5" y="3.5" width="4.5" height="17.5" rx="1.2"/></svg></span>'}Progreso</span>\x3c!-- v588: abre el Resumen del crédito --\x3e\n        <span>${cuotasPagadas} / ${prestamo.cuotas} cuotas <span class="loan-progress-porcentaje">· ${Math.round(porcentajeProgreso)}%</span></span>\n      </div>\n      <div class="loan-progress-track loan-progress-segmentado${(prestamo.plan || []).length > 40 ? " muchas" : ""}${(prestamo.plan || []).length > 16 ? " nums-chicos" : ""}${(prestamo.plan || []).length > 30 ? " sin-nums" : ""}">\n        <div class="loan-progress-fill" style="width:${porcentajeProgreso}%; display:none;"></div>\n        ${elementosBarraSoloInteres(prestamo).map(el => {
+  card.innerHTML = `\n      <div class="loan-card-top">\n        <div>\n          <div class="loan-card-nombre-principal">${clienteTarjeta ? escaparHtml(clienteTarjeta.nombre) : "Cliente eliminado"}</div>\n          <div class="loan-code">${prestamo.codigo || ""}</div>\n          <div class="loan-amount" title="Saldo pendiente">${formatearPesos(saldo)}<span class="loan-amount-de"> de ${formatearPesos(prestamo.totalAPagar || 0)}</span></div><div class="loan-amount-otorgado" title="Valor otorgado"><span class="lao-valor">${formatearPesos(prestamo.valor)}</span><span class="lao-recuperado">Recuperado: <b>${formatearPesos(capitalRecuperadoPrestamo(prestamo))}</b></span></div>\x3c!-- v655: en Cliente, otorgado + recuperado en vez del saldo --\x3e\x3c!-- v520: "X de total a pagar" --\x3e\x3c!-- CAMBIO (a pedido, v519): antes el valor otorgado; ahora el total pendiente --\x3e\n        </div>\n        <div class="loan-card-top-derecha">\n          <div class="loan-badge ${estadoVisual}${prestamo.perdida ? " perdida" : ""}">${etiquetaEstadoVisual(estadoVisual, prestamo)}</div>\n          \x3c!-- CAMBIO: a pedido — la píldora "Crédito N" va ahora justo debajo de la píldora de estado (antes bajo el nombre). --\x3e\n          ${etiquetaNumeroCredito ? `<span class="loan-num-credito" role="button" title="Ver ticket del crédito">${etiquetaNumeroCredito}</span>` : `<span class="loan-num-credito loan-num-auto" role="button" title="Ver ticket del crédito"><span class="loan-num-hash">#</span> <span class="loan-num-valor">1</span></span>`}\x3c!-- v655: en Cliente el contador siempre aparece y abre el ticket --\x3e\n          \x3c!-- CAMBIO: a pedido — se retiró el ícono del reloj (recordatorio) de esta tarjeta. --\x3e\n        </div>\n      </div>\n      <hr class="loan-divider">\n      <div class="loan-row">\n        <span class="loan-row-label">${mostrarCliente ? "" : `<span class="loan-row-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.6"/><path d="M7.5 2.8v3.4M16.5 2.8v3.4M3 9.3h18"/><path d="M7.4 13h.01M12 13h.01M16.6 13h.01M7.4 17h.01M12 17h.01" stroke-width="2.2"/></svg></span>`}Fecha inicio:</span>\n        <span class="loan-row-value">${fechaInicioTexto}</span>\n      </div>\n      ${mostrarCliente ? `\n      <div class="loan-row">\x3c!-- NUEVO (a pedido, v519): el monto otorgado pasa aquí --\x3e\n        <span class="loan-row-label">Monto otorgado:</span>\n        <span class="loan-row-value">${formatearPesos(prestamo.valor)}</span>\n      </div>` : `\n      <div class="loan-row">\x3c!-- v656: en Cliente, "Monto otorgado" pasa a "Frecuencia de pago" --\x3e\n        <span class="loan-row-label"><span class="loan-row-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 10.5A7.7 7.7 0 0 0 5.6 7.2"/><path d="M5.2 3.6v3.9h3.9"/><path d="M4.5 13.5a7.7 7.7 0 0 0 13.9 3.3"/><path d="M18.8 20.4v-3.9h-3.9"/></svg></span>Frecuencia de pago:</span>\n        <span class="loan-row-value">${nombreFrecuencia}${prestamo.soloInteres ? " · solo interés" : ""}</span>\n      </div>`}\n      ${prestamo.estado === "finalizado" && prestamo.fechaFinalizacion ? `\n      <div class="loan-row">\n        <span class="loan-row-label">Fecha finalización:</span>\n        <span class="loan-row-value">${formatearFechaCorta(new Date(prestamo.fechaFinalizacion))}</span>\n      </div>` : ""}\n      ${mostrarCliente ? `\n      <div class="loan-row">\n        <span class="loan-row-label">Cuota:</span>\n        <span class="loan-row-value">${formatearPesos(cuotaRealPrestamo(prestamo))} <span class="loan-freq">/ ${nombreFrecuencia}${prestamo.soloInteres ? " · solo interés" : ""}</span></span>\n      </div>` : `\n      <div class="loan-row loan-row-cuota">\x3c!-- v656: en Cliente, solo el valor de la cuota --\x3e\n        <span class="loan-row-label"><span class="loan-row-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.4"/><path d="M2.5 9.8h19M6 15h4.5"/></svg></span>Cuota:</span>\n        <span class="loan-row-value">${formatearPesos(cuotaRealPrestamo(prestamo))}</span>\n      </div>`}\n      <div class="loan-row loan-row-oculta-tarjeta">\x3c!-- oculta (a pedido): ahora va bajo la barra, a la izquierda --\x3e\n        <span class="loan-row-label">Total a pagar:</span>\n        <span class="loan-row-value">${formatearPesos(prestamo.totalAPagar || 0)}</span>\n      </div>\n      <div class="loan-row loan-row-oculta-tarjeta">\x3c!-- oculta (a pedido): ahora va bajo la barra, a la izquierda --\x3e\n        <span class="loan-row-label">Total abonado:</span>\n        <span class="loan-row-value loan-abonado">${formatearPesos(totalAbonado)}</span>\n      </div>\n      ${totalDescontadoPrestamo(prestamo) > 0 ? `\n      <div class="loan-row">\n        <span class="loan-row-label">Descuentos aplicados:</span>\n        <span class="loan-row-value loan-descuento">−${formatearPesos(totalDescontadoPrestamo(prestamo))}</span>\n      </div>` : ""}\n      <div class="loan-row loan-row-oculta-tarjeta">\x3c!-- oculta (a pedido): ahora va bajo la barra --\x3e\n        <span class="loan-row-label">Saldo pendiente:</span>\n        <span class="loan-row-value loan-saldo">${formatearPesos(saldo)}</span>\n      </div>\n      <hr class="loan-divider">\n      <div class="loan-progress-header">\n        <span class="loan-progreso-tocable" role="button" aria-label="Ver resumen del crédito">${mostrarCliente ? "" : '<span class="loan-progreso-ico"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3" y="13" width="4.5" height="8" rx="1.2"/><rect x="9.75" y="8.5" width="4.5" height="12.5" rx="1.2"/><rect x="16.5" y="3.5" width="4.5" height="17.5" rx="1.2"/></svg></span>'}Progreso</span>\x3c!-- v588: abre el Resumen del crédito --\x3e\n        <span>${cuotasPagadas} / ${prestamo.cuotas} cuotas <span class="loan-progress-porcentaje">· ${Math.round(porcentajeProgreso)}%</span></span>\n      </div>\n      <div class="loan-progress-track loan-progress-segmentado${(prestamo.plan || []).length > 40 ? " muchas" : ""}${(prestamo.plan || []).length > 16 ? " nums-chicos" : ""}${(prestamo.plan || []).length > 30 ? " sin-nums" : ""}">\n        <div class="loan-progress-fill" style="width:${porcentajeProgreso}%; display:none;"></div>\n        ${elementosBarraSoloInteres(prestamo).map(el => {
     if (!el.c) return `<span class="loan-progress-trozo capital" data-capital="${el.k}" role="button" aria-label="Abono a capital ${el.k + 1}">$</span>`;
     const c = el.c;
     const pagC = estaCuotaPagada(prestamo, c.numero), pctC = pctParcialCuota(prestamo, c);
@@ -22897,19 +22982,19 @@ function crearTarjetaPrestamoDiseno(prestamo, diseno) {
   const proxValor = proxima ? formatearPesos(pendienteDeCuota(prestamo, proxima)) : "";
   const proxFecha = proxima ? formatearFechaCorta(new Date(proxima.fechaISO)) : "";
   const nCredito = numeroCreditoCliente(prestamo);
-  const estadoCuenta = estadoVisual === "finalizado" ? "Pagado" : estadoVisual === "vencido" ? "En mora" : "Al día";
+  const estadoCuenta = prestamo.perdida ? "Con pérdida" : prestamo.refinanciado ? "Refinanciado" : estadoVisual === "finalizado" ? "Pagado" : estadoVisual === "vencido" ? "En mora" : "Al día";
   const tipoInteres = prestamo.soloInteres ? "Solo interés" : "Fijo";
   const frecuencia = nombresFrecuencia[prestamo.frecuencia] || prestamo.frecuencia || "—";
   const nombre = cliente ? escaparHtml(cliente.nombre) : "Cliente eliminado";
   const idTexto = "ID: " + escaparHtml(prestamo.codigo || "#" + prestamo.id);
   const filasDetalle = [ [ "Monto otorgado", formatearPesos(prestamo.valor) ], [ "Cuotas", prestamo.soloInteres ? "Interés de " + formatearPesos(cuotaRealPrestamo(prestamo)) : (prestamo.cuotas || plan.length) + " por " + formatearPesos(cuotaRealPrestamo(prestamo)) ], [ "Fecha de inicio", formatearFechaCorta(new Date(prestamo.fecha + "T00:00:00")) ], [ "Frecuencia", frecuencia ] ];
-  if (prestamo.estado === "finalizado" && prestamo.fechaFinalizacion) filasDetalle.splice(3, 0, [ "Finalizado", formatearFechaCorta(new Date(prestamo.fechaFinalizacion)) ]);
+  if (prestamo.estado === "finalizado" && prestamo.fechaFinalizacion) filasDetalle.splice(3, 0, [ prestamo.perdida ? "Cerrado" : "Finalizado", formatearFechaCorta(new Date(prestamo.fechaFinalizacion)) ]);
   const filasHTML = filasDetalle.map(f => `<div class="ltd-fila"><span>${f[0]}</span><b class="${f[0] === "Estado de cuenta" ? "ltd-estado-" + estadoVisual : ""}">${f[1]}</b></div>`).join("");
-  const cabecera = `\n      <div class="ltd-cab">\n        <div class="ltd-cliente">\n          <span class="ltd-ico-persona">${ICONOS_LTD.persona}</span>\n          <div class="ltd-cliente-txt">\n            <div class="ltd-nombre">${nombre}</div>\x3c!-- v539: sin la palabra "Cliente:" --\x3e\n            <div class="ltd-id">${idTexto}</div>\n          </div>\n        </div>\n        <div class="ltd-cab-der">\n          \x3c!-- CAMBIO (a pedido, v544): la píldora dice "Crédito" (o "Crédito #N" si hay varios activos),\n               conserva el color del estado y sigue abriendo el resumen/ticket. Se retiró la píldora amarilla "#N". --\x3e\n          <div class="loan-badge ${estadoVisual}" title="${etiquetaEstadoVisual(estadoVisual)}"><span class="ltd-signo-num">#</span> <span class="ltd-num-credito">${nCredito || 1}</span></div>\x3c!-- v561: solo "# N"; v562: número más grande --\x3e\n        </div>\n      </div>`;
+  const cabecera = `\n      <div class="ltd-cab">\n        <div class="ltd-cliente">\n          <span class="ltd-ico-persona">${ICONOS_LTD.persona}</span>\n          <div class="ltd-cliente-txt">\n            <div class="ltd-nombre">${nombre}</div>\x3c!-- v539: sin la palabra "Cliente:" --\x3e\n            <div class="ltd-id">${idTexto}</div>${prestamo.perdida ? '<div class="ltd-perdida-pill">CERRADO CON PÉRDIDA</div>' : ""}\n          </div>\n        </div>\n        <div class="ltd-cab-der">\n          \x3c!-- CAMBIO (a pedido, v544): la píldora dice "Crédito" (o "Crédito #N" si hay varios activos),\n               conserva el color del estado y sigue abriendo el resumen/ticket. Se retiró la píldora amarilla "#N". --\x3e\n          <div class="loan-badge ${estadoVisual}${prestamo.perdida ? " perdida" : ""}" title="${etiquetaEstadoVisual(estadoVisual, prestamo)}"><span class="ltd-signo-num">#</span> <span class="ltd-num-credito">${nCredito || 1}</span></div>\x3c!-- v561: solo "# N"; v562: número más grande --\x3e\n        </div>\n      </div>`;
   const proximoHTML = proxima ? `<span class="ltd-prox-ico">${ICONOS_LTD.reloj}</span><span class="ltd-prox-valor">${proxValor}</span><span class="ltd-prox-fecha"> / ${proxFecha}</span>` : `<span class="ltd-prox-ninguno">${prestamo.estado === "finalizado" ? "Crédito pagado" : "Sin cuotas pendientes"}</span>`;
   const avance = `\n      <div class="ltd-avance">\n        <div class="ltd-anillo">${anilloCuotasLtdSVG(prestamo)}\n          <div class="ltd-anillo-txt"><span>Cuotas</span><b>${pagadas} / ${plan.length}</b></div>\x3c!-- v541: sin "Completadas" --\x3e\n        </div>\n        <div class="ltd-nota-slot"><div class="loan-note"></div></div>\n      </div>`;
   let cuerpo;
-  const proxTile = proxima ? `<b>${proxValor}</b><small>${proxFecha}</small>` : `<b class="ltd-tile-ok">${prestamo.estado === "finalizado" ? "Crédito pagado" : "Sin pendientes"}</b>`;
+  const proxTile = proxima ? `<b>${proxValor}</b><small>${proxFecha}</small>` : `<b class="ltd-tile-ok">${prestamo.perdida ? "Cerrado con pérdida" : prestamo.refinanciado ? "Refinanciado" : prestamo.estado === "finalizado" ? "Crédito pagado" : "Sin pendientes"}</b>`;
   const cuotasTxt = prestamo.soloInteres ? "Interés " + formatearPesos(cuotaRealPrestamo(prestamo)) : (prestamo.cuotas || plan.length) + " × " + formatearPesos(cuotaRealPrestamo(prestamo));
   if (diseno === "oceano") {
     const totalPagar = Number(prestamo.totalAPagar) || plan.reduce((a, c) => a + (Number(c.total) || 0), 0);
@@ -22940,7 +23025,7 @@ function crearTarjetaPrestamoDiseno(prestamo, diseno) {
     const cardO = document.createElement("div");
     cardO.className = "card loan-card-full loan-card-" + estadoVisual + " ltd ltd-oceano";
     const colorDer = estadoVisual === "vencido" ? "#E5484D" : "#22B863";
-    cardO.innerHTML = `\n        <div class="ltd-cab lto-cab">\n          <svg class="lto-onda" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M71 0H100V38C93 40 78 40 60 36 67 30 69 12 71 0Z" fill="${colorDer}"/><path d="M71 0C69 12 67 30 60 35.5" fill="none" stroke="#B9C0F0" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/><path d="M0 45V36.5C25 33 55 34 100 37V45Z" fill="#fff"/></svg>\n          <div class="lto-cli">\n            <span class="lto-av">${IO.persona}</span>\n            <div class="lto-cli-txt"><div class="lto-cli-k"><span class="lto-av-mini">${IO.persona}</span>Cliente</div><div class="lto-nombre">${nombre}</div></div>\n          </div>\n          <div class="lto-cred${nCredito ? "" : " lto-sin-num"} ltk-estado-${estadoVisual}" role="button" title="Ver ticket del crédito"><span class="lto-cred-k">Crédito</span><span class="lto-cred-n"><small>#</small>${nCredito || 1}</span></div>\n        </div>\n        <div class="lto-grid">\n          <div class="lto-tile t1" role="button" aria-label="Ver recibo del crédito"><span class="lto-ic">${IO.monedas}</span><div class="lto-tx"><span class="lto-k">Monto aprobado</span><b class="lto-v">${formatearPesos(prestamo.valor)}</b></div></div>\n          <div class="lto-tile t2" role="button" aria-label="Ver cronograma de pagos"><span class="lto-ic">${IO.cal}</span><div class="lto-tx"><span class="lto-k">Plan de pago</span><b class="lto-v">${planTxt}</b></div></div>\n          <div class="lto-tile t3" role="button" aria-label="Ver plan de pago"><span class="lto-ic">${IO.calok}</span><div class="lto-tx"><span class="lto-k">Fecha inicio</span><b class="lto-v">${fechaIni}</b></div></div>\n          <div class="lto-tile t4"><span class="lto-ic">${IO.freq}</span><div class="lto-tx"><span class="lto-k">Frecuencia</span><b class="lto-pill">${frecuencia}</b></div></div>\n        </div>\n        <div class="lto-tot">\n          <div class="lto-tot-a"><span class="lto-ic">${IO.cal}</span><div class="lto-tx"><span class="lto-k">Próximo pago</span><b class="lto-v">${(() => { const px = proximaCuotaPendiente(prestamo); return px ? formatearFechaCorta(new Date(px.fechaISO)) : "Al día"; })()}</b></div></div>\n          <div class="lto-tot-b"><span class="lto-ic">${IO.billete}</span><div class="lto-tx"><span class="lto-k">Valor cuotas</span><b class="lto-v">${formatearPesos(cuotaRealPrestamo(prestamo))}</b></div></div>\n        </div>\n        <div class="lto-pag" role="button" aria-label="Ver resumen del crédito">\n          <div class="lto-pag-fila"><div class="lto-pag-t"><span class="lto-hp-k">Total a pagar</span><b class="lto-hp-v lto-pag-v">${formatearPesos(prestamo.soloInteres ? totalAPagarTarjetaSoloInteres(prestamo) : totalPagar)}</b></div><div class="lto-ha-pagado"><span class="lto-hp-k">Ha pagado</span><b class="lto-hp-v">${formatearPesos(abonado)}</b></div><div class="lto-pag-t lto-pag-d"><span class="lto-hp-k">Debe</span><b class="lto-hp-v lto-pag-v">${formatearPesos(saldo)}</b></div></div>\n          ${segsO}\n        </div>\n        <div class="lto-notas">\n          <div class="lto-notas-tit">${IO.nota}<span>Notas</span></div>\n          <div class="ltd-nota-slot"><div class="loan-note"></div></div>\n        </div>`;
+    cardO.innerHTML = `\n        <div class="ltd-cab lto-cab">\n          <svg class="lto-onda" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M71 0H100V38C93 40 78 40 60 36 67 30 69 12 71 0Z" fill="${colorDer}"/><path d="M71 0C69 12 67 30 60 35.5" fill="none" stroke="#B9C0F0" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/><path d="M0 45V36.5C25 33 55 34 100 37V45Z" fill="#fff"/></svg>\n          <div class="lto-cli">\n            <span class="lto-av">${IO.persona}</span>\n            <div class="lto-cli-txt"><div class="lto-cli-k"><span class="lto-av-mini">${IO.persona}</span>Cliente</div><div class="lto-nombre">${nombre}</div>${prestamo.perdida ? '<div class="ltd-perdida-pill">CERRADO CON PÉRDIDA</div>' : prestamo.refinanciado ? '<div class="ltd-perdida-pill ltd-refin-pill">REFINANCIADO</div>' : ""}</div>\n          </div>\n          <div class="lto-cred${nCredito ? "" : " lto-sin-num"} ltk-estado-${estadoVisual}${prestamo.perdida ? " ltk-perdida" : ""}" role="button" title="Ver ticket del crédito"><span class="lto-cred-k">Crédito</span><span class="lto-cred-n"><small>#</small>${nCredito || 1}</span></div>\n        </div>\n        <div class="lto-grid">\n          <div class="lto-tile t1" role="button" aria-label="Ver recibo del crédito"><span class="lto-ic">${IO.monedas}</span><div class="lto-tx"><span class="lto-k">Monto aprobado</span><b class="lto-v">${formatearPesos(prestamo.valor)}</b></div></div>\n          <div class="lto-tile t2" role="button" aria-label="Ver cronograma de pagos"><span class="lto-ic">${IO.cal}</span><div class="lto-tx"><span class="lto-k">Plan de pago</span><b class="lto-v">${planTxt}</b></div></div>\n          <div class="lto-tile t3" role="button" aria-label="Ver plan de pago"><span class="lto-ic">${IO.calok}</span><div class="lto-tx"><span class="lto-k">Fecha inicio</span><b class="lto-v">${fechaIni}</b></div></div>\n          <div class="lto-tile t4"><span class="lto-ic">${IO.freq}</span><div class="lto-tx"><span class="lto-k">Frecuencia</span><b class="lto-pill">${frecuencia}</b></div></div>\n        </div>\n        <div class="lto-tot">\n          <div class="lto-tot-a"><span class="lto-ic">${IO.cal}</span><div class="lto-tx"><span class="lto-k">Próximo pago</span><b class="lto-v">${(() => { const px = proximaCuotaPendiente(prestamo); return px ? formatearFechaCorta(new Date(px.fechaISO)) : "Al día"; })()}</b></div></div>\n          <div class="lto-tot-b"><span class="lto-ic">${IO.billete}</span><div class="lto-tx"><span class="lto-k">Valor cuotas</span><b class="lto-v">${formatearPesos(cuotaRealPrestamo(prestamo))}</b></div></div>\n        </div>\n        <div class="lto-pag" role="button" aria-label="Ver resumen del crédito">\n          <div class="lto-pag-fila"><div class="lto-pag-t"><span class="lto-hp-k">Total a pagar</span><b class="lto-hp-v lto-pag-v">${formatearPesos(prestamo.soloInteres ? totalAPagarTarjetaSoloInteres(prestamo) : totalPagar)}</b></div><div class="lto-ha-pagado"><span class="lto-hp-k">Ha pagado</span><b class="lto-hp-v">${formatearPesos(abonado)}</b></div><div class="lto-pag-t lto-pag-d"><span class="lto-hp-k">Debe</span><b class="lto-hp-v lto-pag-v">${formatearPesos(saldo)}</b></div></div>\n          ${segsO}\n        </div>\n        <div class="lto-notas">\n          <div class="lto-notas-tit">${IO.nota}<span>Notas</span></div>\n          <div class="ltd-nota-slot"><div class="loan-note"></div></div>\n        </div>`;
     if (estadoVisual === "vencido") {
       const diasMoraAlerta = diasMoraYAnticipadoPrestamo(prestamo).mora;
       if (diasMoraAlerta > 0) {
@@ -23159,7 +23244,7 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
   const ultimo = partes[partes.length - 1];
   const pagadas = plan.filter(c => estaCuotaPagada(prestamo, c.numero)).length;
   const totalCuotas = plan.length || prestamo.cuotas || 0;
-  const creditoPagado = prestamo.soloInteres ? prestamo.estado === "finalizado" : prestamo.estado === "finalizado" || totalCuotas > 0 && pagadas >= totalCuotas || (prestamo.totalAPagar || 0) > 0 && saldoPendientePrestamo(prestamo) <= 1;
+  const creditoPagado = cerradoSinCobro(prestamo) ? false : prestamo.soloInteres ? prestamo.estado === "finalizado" : prestamo.estado === "finalizado" || totalCuotas > 0 && pagadas >= totalCuotas || (prestamo.totalAPagar || 0) > 0 && saldoPendientePrestamo(prestamo) <= 1;
   const pesos = v => formatearPesos(v);
   const valor = partes.reduce((a, p) => a + (Number(p.monto) || 0), 0);
   let concepto = "—";
@@ -24933,7 +25018,7 @@ function actualizarResumenHistoricoCliente(clienteId) {
   const prestamosCliente = prestamosGuardados.filter(p => p.clienteId === clienteId);
   const finalizados = prestamosCliente.filter(p => p.estado === "finalizado");
   const activosHist = prestamosCliente.filter(p => p.estado === "activo");
-  const totalPrestadoHistorico = prestamosCliente.reduce((s, p) => s + (p.valor || 0), 0);
+  const totalPrestadoHistorico = prestamosCliente.reduce((s, p) => s + valorPrestadoReal(p), 0);
   const totalRecaudadoHistorico = prestamosCliente.reduce((s, p) => s + totalAbonadoPrestamo(p), 0);
   let cuotasPagadasCount = 0;
   let cuotasAtrasoCount = 0;
@@ -25052,15 +25137,16 @@ function renderizarTarjetaDetallePrestamo(prestamo) {
     if (prestamo.renovadoDesdeId) {
       const origen = prestamosGuardados.find(p => p.id === prestamo.renovadoDesdeId);
       const refOrigen = origen && mostrandoCodigoCredito() ? origen.codigo : origen ? "crédito del " + formatearFechaCorta(new Date(origen.fecha + "T00:00:00")) : "";
-      if (origen) return `<div class="loan-detail-footer-date" style="color:var(--primary); font-weight:600;">Renovación de ${escaparHtml(refOrigen)}</div>`;
+      if (origen) return `<div class="loan-detail-footer-date" style="color:var(--primary); font-weight:600;">${prestamo.esRefinanciacion ? "Refinanciación de " : "Renovación de "}${escaparHtml(refOrigen)}</div>`;
     }
     if (prestamo.renovadoHaciaId) {
       const destino = prestamosGuardados.find(p => p.id === prestamo.renovadoHaciaId);
       const refDestino = destino && mostrandoCodigoCredito() ? destino.codigo : destino ? "crédito del " + formatearFechaCorta(new Date(destino.fecha + "T00:00:00")) : "";
-      if (destino) return `<div class="loan-detail-footer-date" style="color:var(--primary); font-weight:600;">Renovado hacia ${escaparHtml(refDestino)}</div>`;
+      if (destino) return `<div class="loan-detail-footer-date" style="color:var(--primary); font-weight:600;">${prestamo.refinanciado ? "Refinanciado hacia " : "Renovado hacia "}${escaparHtml(refDestino)}</div>`;
     }
     return "";
   })()}\n        ${cuotasVencidas > 0 ? `\n        <div class="alerta-cuotas-vencidas">\n          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>\n          <span>${cuotasVencidas} ${cuotasVencidas === 1 ? "cuota vencida" : "cuotas vencidas"}</span>\n        </div>` : ""}\n        </div>\n      </div>\n    `;
+  actualizarBotonCierrePerdida();
   const badgeEstadoDetalle = loanDetailCardContainer.querySelector(".loan-detail-estado");
   if (badgeEstadoDetalle) {
     badgeEstadoDetalle.addEventListener("click", e => {
@@ -25973,7 +26059,7 @@ btnGuardarAbono.addEventListener("click", async () => {
   }
   const todasPagadas = prestamosGuardados[indice].soloInteres ? (sincronizarPrestamoSoloInteres(prestamosGuardados[indice]), 
   prestamoSoloInteresSaldado(prestamosGuardados[indice])) : prestamosGuardados[indice].plan.every(c => estaCuotaPagada(prestamosGuardados[indice], c.numero));
-  prestamosGuardados[indice].estado = todasPagadas ? "finalizado" : "activo";
+  prestamosGuardados[indice].estado = todasPagadas || cerradoSinCobro(prestamosGuardados[indice]) ? "finalizado" : "activo";
   if (todasPagadas && !prestamosGuardados[indice].fechaFinalizacion) {
     prestamosGuardados[indice].fechaFinalizacion = fechaISO;
     const clienteDelNivel = clientesGuardados.find(c => c.id === prestamosGuardados[indice].clienteId);
@@ -26095,7 +26181,7 @@ function canvasVistaPreviaAbono() {
     sincronizarPrestamoSoloInteres(copia);
     saldado = prestamoSoloInteresSaldado(copia);
   } else saldado = (copia.plan || []).every(c => estaCuotaPagada(copia, c.numero));
-  copia.estado = saldado ? "finalizado" : "activo";
+  copia.estado = saldado || cerradoSinCobro(copia) ? "finalizado" : "activo";
   const cuotaImagen = (copia.plan || []).find(c => c.numero === virtuales[0].cuota) || cuotaInicial;
   const original = generarCanvasComprobante(copia, cuotaImagen, virtuales);
   if (!original) return null;
@@ -26613,6 +26699,14 @@ const menuMasOpcionesPrestamoWrap = menuMasOpcionesPrestamoOverlay.querySelector
 });
 
 document.getElementById("btn-mas-opciones-prestamo").addEventListener("click", () => {
+  (function() {
+    const bp = document.getElementById("btn-cerrar-perdida"), tp = document.getElementById("txt-cerrar-perdida");
+    if (!bp || !tp) return;
+    const pp = prestamoEnDetalle;
+    const hay = !!pp && (pp.perdida || saldoPendientePrestamo(pp) > 0);
+    bp.style.display = hay ? "" : "none";
+    tp.textContent = pp && pp.perdida ? "Reabrir crédito" : "Cerrar con pérdida";
+  })();
   menuMasOpcionesPrestamoOverlay.style.display = "flex";
   menuMasOpcionesPrestamoWrap.classList.remove("action-sheet-anim");
   void menuMasOpcionesPrestamoWrap.offsetWidth;
@@ -26847,7 +26941,7 @@ document.getElementById("btn-guardar-editar-pago").addEventListener("click", () 
   pago.concepto = nuevoModoSel === "interes_mora" ? "interes_mora" : (document.getElementById("select-concepto-abono-editar").value || "").replace("auto", "");
   const todasPagadas = prestamo.soloInteres ? (prestamo.estado = "activo", sincronizarPrestamoSoloInteres(prestamo), 
   prestamoSoloInteresSaldado(prestamo)) : prestamo.plan.every(c => estaCuotaPagada(prestamo, c.numero));
-  prestamo.estado = todasPagadas ? "finalizado" : "activo";
+  prestamo.estado = todasPagadas || cerradoSinCobro(prestamo) ? "finalizado" : "activo";
   if (todasPagadas && !prestamo.fechaFinalizacion) {
     prestamo.fechaFinalizacion = pago.fecha;
     const clienteDelNivel = clientesGuardados.find(c => c.id === prestamo.clienteId);
@@ -28875,10 +28969,139 @@ btnEditarPrestamoDetalle.addEventListener("click", () => {
   abrirFormularioEdicionPrestamo(prestamoEnDetalle);
 });
 
+function refrescarTrasCierrePerdida(prestamo) {
+  guardarPrestamos(prestamosGuardados);
+  actualizarMoraCobradaDashboard();
+  actualizarCapitalCobradoDashboard();
+  actualizarInteresCobradoDashboard();
+  actualizarGananciasDashboard();
+  const cli = clientesGuardados.find(c => c.id === prestamo.clienteId) || clienteEnDetalle;
+  prestamoEnDetalle = null;
+  screenDetallePrestamo.style.display = "none";
+  if (cli) {
+    filtroEstadoHistorialCreditos = prestamo.estado === "finalizado" ? "finalizado" : "activo";
+    abrirDetalleCliente(cli);
+  }
+}
+
+function abrirCierrePerdida() {
+  const p = prestamoEnDetalle;
+  if (!p) return;
+  if (p.perdida) {
+    mostrarConfirmacion("Reabrir crédito", "El crédito volverá a estar activo con su saldo pendiente de " + formatearPesos(p.perdida.saldo || 0) + ". Los pagos no cambian.", "Reabrir", () => {
+      const original = prestamosGuardados.find(x => x.id === p.id) || p;
+      delete original.perdida;
+      delete original.fechaFinalizacion;
+      original.estado = "activo";
+      refrescarTrasCierrePerdida(original);
+      mostrarMensajeToast("Crédito reabierto");
+    });
+    return;
+  }
+  const saldo = saldoPendientePrestamo(p);
+  if (!(saldo > 0)) {
+    mostrarMensajeToast("Este crédito no tiene saldo pendiente");
+    return;
+  }
+  const pagado = totalAbonadoPrestamo(p);
+  const previo = document.getElementById("cierre-perdida-overlay");
+  if (previo) previo.remove();
+  const ov = document.createElement("div");
+  ov.id = "cierre-perdida-overlay";
+  ov.innerHTML = '<div class="cp-hoja"><div class="cp-titulo">Cerrar con pérdida</div>' + '<div class="cp-res"><div><span>Pagó</span><b>' + formatearPesos(pagado) + "</b></div>" + '<div><span>Saldo que se da de baja</span><b class="rojo">' + formatearPesos(saldo) + "</b></div></div>" + '<div class="cp-aviso">Se conservan todos los pagos y el historial. El saldo deja de contar como pendiente y el crédito queda en Pagados con etiqueta roja. Puedes reabrirlo después.</div>' + '<label class="cp-lbl">Nota (opcional)</label><textarea class="cp-nota" id="cp-nota" rows="2" placeholder="Ej: Cliente no volvió a pagar"></textarea>' + '<div class="cp-acc"><button type="button" class="cp-cancelar">Cancelar</button><button type="button" class="cp-ok">Cerrar crédito</button></div></div>';
+  document.body.appendChild(ov);
+  const cerrar = () => ov.remove();
+  ov.addEventListener("click", e => {
+    if (e.target === ov) cerrar();
+  });
+  ov.querySelector(".cp-cancelar").addEventListener("click", cerrar);
+  ov.querySelector(".cp-ok").addEventListener("click", () => {
+    const original = prestamosGuardados.find(x => x.id === p.id) || p;
+    const ahora = (new Date).toISOString();
+    original.perdida = { fecha: ahora, saldo: saldo, nota: (document.getElementById("cp-nota").value || "").trim() };
+    original.estado = "finalizado";
+    original.fechaFinalizacion = ahora;
+    cerrar();
+    refrescarTrasCierrePerdida(original);
+    mostrarMensajeToast("Crédito cerrado con pérdida");
+  });
+}
+
+function actualizarBotonCierrePerdida() {
+  const bq = document.getElementById("btn-fila-cerrar-perdida"), bl = document.getElementById("bloque-cierre-perdida"), ay = document.getElementById("txt-ayuda-cierre-perdida");
+  if (!bq || !bl) return;
+  const pp = prestamoEnDetalle;
+  bl.style.display = pp && (pp.perdida || saldoPendientePrestamo(pp) > 0 || pp.estado === "activo" && saldoPendientePrestamo(pp) > 0) ? "" : "none";
+  bq.textContent = pp && pp.perdida ? "Reabrir crédito" : "Cerrar con pérdida";
+  const br = document.getElementById("btn-fila-refinanciar"), ar = document.getElementById("txt-ayuda-refinanciar");
+  const verRf = !!pp && !cerradoSinCobro(pp) && pp.estado === "activo" && saldoPendientePrestamo(pp) > 0;
+  if (br) br.style.display = verRf ? "" : "none";
+  const bv = document.getElementById("btn-refinanciar-visible");
+  if (bv) bv.style.display = verRf ? "" : "none";
+  if (ar) ar.style.display = verRf ? "" : "none";
+  if (bl && pp && pp.refinanciado) bl.style.display = "none";
+  if (ay) ay.textContent = pp && pp.perdida ? "Este crédito está cerrado con pérdida. Reábrelo si el cliente vuelve a pagar." : "Para un cliente que dejó de pagar: da de baja el saldo pendiente y conserva todo lo pagado.";
+}
+
+document.getElementById("btn-mas-opciones-comprobante").addEventListener("click", actualizarBotonCierrePerdida);
+
+document.getElementById("btn-fila-cerrar-perdida").addEventListener("click", abrirCierrePerdida);
+
+document.getElementById("btn-refinanciar-visible").addEventListener("click", () => document.getElementById("btn-fila-refinanciar").click());
+
+document.getElementById("btn-fila-refinanciar").addEventListener("click", () => {
+  const p = prestamoEnDetalle;
+  if (!p) return;
+  const saldo = saldoPendientePrestamo(p);
+  if (!(saldo > 0)) {
+    mostrarMensajeToast("Este crédito no tiene saldo pendiente");
+    return;
+  }
+  mostrarConfirmacion("Refinanciar crédito", "Saldo a refinanciar: " + formatearPesos(saldo) + ". Se abrirá el formulario de crédito nuevo con ese valor para definir plazo, frecuencia e interés. El crédito actual se cierra como Refinanciado solo cuando guardes el nuevo, y todos sus pagos se conservan.", "Continuar", () => {
+    const cli = clientesGuardados.find(c => c.id === p.clienteId);
+    if (!cli) return;
+    clienteEnDetalle = cli;
+    resetFormularioPrestamo();
+    prestamoEditandoId = null;
+    renovacionPrestamoOrigenId = p.id;
+    window.refinanciacionPendiente = { origenId: p.id, saldo: saldo };
+    origenFormularioPrestamo = "detalleCliente";
+    document.getElementById("titulo-form-prestamo").textContent = "Refinanciar crédito";
+    document.getElementById("texto-btn-guardar-prestamo").textContent = "Guardar refinanciación";
+    loanClienteNombre.textContent = cli.nombre;
+    inputValorPrestamo.value = formatearMiles(saldo);
+    inputNotaPrestamo.value = "Refinanciación de " + (p.codigo || "crédito anterior") + ". Saldo anterior: " + formatearPesos(saldo);
+    campoNotaPrestamo.style.display = "flex";
+    btnAgregarNotaPrestamo.classList.add("active");
+    textoBtnNota.textContent = "Quitar Nota";
+    notaVisible = true;
+    sincronizarInteresCuota();
+    screenDetallePrestamo.style.display = "none";
+    screenDetalleCliente.style.display = "none";
+    screenNuevoPrestamo.style.display = "block";
+    screenNuevoPrestamo.classList.remove("screen-anim");
+    void screenNuevoPrestamo.offsetWidth;
+    screenNuevoPrestamo.classList.add("screen-anim");
+    bottomNav.style.display = "none";
+    window.scrollTo(0, 0);
+  });
+});
+
+document.getElementById("btn-cerrar-perdida").addEventListener("click", () => {
+  cerrarMenuMasOpcionesPrestamo();
+  abrirCierrePerdida();
+});
+
 btnEliminarPrestamoDetalle.addEventListener("click", () => {
   if (!prestamoEnDetalle) return;
   mostrarConfirmacion("Eliminar préstamo", "¿Seguro deseas borrar " + (mostrandoCodigoCredito() && prestamoEnDetalle.codigo ? "el préstamo " + prestamoEnDetalle.codigo : "este préstamo") + "? Esta acción no se puede deshacer.", "Eliminar", () => {
-    prestamosGuardados = prestamosGuardados.filter(p => p.id !== prestamoEnDetalle.id);
+    (function() {
+      const ref = prestamoEnDetalle;
+      let i = prestamosGuardados.indexOf(ref);
+      if (i === -1) i = prestamosGuardados.findIndex(p => p.id === ref.id && p.codigo === ref.codigo && p.fecha === ref.fecha && p.valor === ref.valor);
+      if (i === -1) i = prestamosGuardados.findIndex(p => p.id === ref.id);
+      if (i !== -1) prestamosGuardados.splice(i, 1);
+    })();
     guardarPrestamos(prestamosGuardados);
     actualizarMoraCobradaDashboard();
     actualizarCapitalCobradoDashboard();
@@ -30436,7 +30659,7 @@ function generarCanvasReciboClienteAnterior(cliente) {
     filas.push([ "Monto del préstamo", formatearPesos(prestamoRef.valor) ]);
     filas.push([ "Saldo pendiente", formatearPesos(saldoReciboPrestamo(prestamoRef)) ]);
     filas.push([ "Modalidad de pago", NOMBRES_FRECUENCIA[prestamoRef.frecuencia] || prestamoRef.frecuencia ]);
-    filas.push([ "Estado del crédito", prestamoRef.estado === "finalizado" ? "Finalizado" : "Activo" ]);
+    filas.push([ "Estado del crédito", prestamoRef.perdida ? "Cerrado con pérdida" : prestamoRef.refinanciado ? "Refinanciado" : prestamoRef.estado === "finalizado" ? "Finalizado" : "Activo" ]);
   }
   if (proxima) filas.push([ "Próxima cuota", formatearFechaCorta(new Date(proxima.cuota.fechaISO)) ]);
   const numeroRecibo = "REC-" + String(Date.now()).slice(-8);
@@ -30500,7 +30723,7 @@ function generarCanvasReciboClienteAnterior(cliente) {
   ctx.font = "12.5px Arial, sans-serif";
   ctx.fillText("Generado el " + formatearFechaCorta(new Date), cardX + anchoCard / 2, y + 48);
   ctx.textAlign = "left";
-  if (prestamoRef && prestamoRef.estado === "finalizado") {
+  if (prestamoRef && prestamoRef.estado === "finalizado" && !cerradoSinCobro(prestamoRef)) {
     dibujarSelloCreditoPagado(ctx, cardX, cardY, anchoCard, alturaCard);
   }
   ctx.restore();
@@ -30594,7 +30817,7 @@ function actualizarReportes() {
   const pagosPeriodo = pagosEnPeriodoReportes();
   const prestamosPorRuta = prestamosGuardados.filter(p => clienteCumpleFiltroRutas(p.clienteId));
   const totalPrestamos = prestamosPeriodo.length;
-  const totalPrestado = prestamosPeriodo.reduce((s, p) => s + (p.valor || 0), 0);
+  const totalPrestado = prestamosPeriodo.reduce((s, p) => s + valorPrestadoReal(p), 0);
   const porCobrar = prestamosPeriodo.filter(p => clienteEstaActivo(p.clienteId)).reduce((s, p) => s + saldoPendientePrestamo(p), 0);
   let montoVencido = 0;
   prestamosPeriodo.filter(p => clienteEstaActivo(p.clienteId)).forEach(prestamo => {
@@ -31737,7 +31960,7 @@ document.getElementById("btn-cerrar-caja").addEventListener("click", () => {
       prestamo.cuotaMostrada = Math.round(plan[plan.length - 1].total);
     }
     const fin = soloI ? (sincronizarPrestamoSoloInteres(prestamo), prestamoSoloInteresSaldado(prestamo)) : prestamo.plan.every(c => estaCuotaPagada(prestamo, c.numero));
-    prestamo.estado = fin ? "finalizado" : "activo";
+    prestamo.estado = fin || cerradoSinCobro(prestamo) ? "finalizado" : "activo";
     if (fin && prestamo.pagos.length) prestamo.fechaFinalizacion = prestamo.pagos[prestamo.pagos.length - 1].fecha;
     return {
       cliente,
@@ -32393,7 +32616,7 @@ function calcularMovimientosCajaDelDia(fechaClave) {
       entradas += pago.monto || 0;
     });
     if (prestamo.fecha === fechaClave) {
-      salidas += prestamo.valor || 0;
+      salidas += valorPrestadoReal(prestamo);
     }
   });
   movimientosCajaGuardados.filter(m => !m.anulado).forEach(m => {
@@ -35093,7 +35316,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1400"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1406"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
