@@ -24005,7 +24005,7 @@ function dibujarComprobanteTermico(datos) {
       {
         for (const ch of e[2]) {
           ctx.fillText(ch, xe, yy);
-          xe += limpia ? ch === " " ? 7 : ancho(ch, fE) + .2 : ancho(ch, fE) - .5;
+          xe += limpia ? ch === " " ? 4 : ancho(ch, fE) - .5 : ancho(ch, fE) - .5;
         }
       }
       ctx.fillStyle = TINTA;
@@ -35316,7 +35316,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1408"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1409"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
