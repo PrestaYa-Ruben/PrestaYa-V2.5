@@ -23516,7 +23516,29 @@ function marcadorAzul(ctx, xa, xb, cy, rh) {
 const WHATSAPP_PATH = "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z";
 
 function dibujarComprobanteTermico(datos) {
-  const filas = datos.filas, creditoPagado = !!datos.creditoPagado;
+  const creditoPagado = !!datos.creditoPagado;
+  const filasOrig = datos.filas;
+  const iMonto = datos.tabla ? -1 : filasOrig.findIndex(f => f && (f[0] === "ABONO RECIBIDO:" || f[0] === "PAGO RECIBIDO:") && /^\$/.test(String(f[1])));
+  const iMetodo = iMonto >= 0 ? filasOrig.findIndex(f => f && f[0] === "MÉTODO DE PAGO:") : -1;
+  const iCuotas = iMonto >= 0 ? filasOrig.findIndex(f => f && f[0] === "CUOTAS PAGADAS:") : -1;
+  const cajaMonto = iMonto >= 0 ? {
+    etiqueta: filasOrig[iMonto][0].replace(/:$/, ""),
+    monto: "$ " + String(filasOrig[iMonto][1]).replace(/^\$\s*/, ""),
+    sub: (() => {
+      const p = [];
+      if (iCuotas >= 0) {
+        const m = String(filasOrig[iCuotas][1]).match(/^(\d+)\s+de\s+(\d+)/);
+        if (m) p.push("Cuota " + m[1] + " de " + m[2]);
+      }
+      if (iMetodo >= 0) p.push(String(filasOrig[iMetodo][1]));
+      return p.join("  •  ");
+    })()
+  } : null;
+  const filas = filasOrig, filasR = cajaMonto ? filasOrig.filter((f, k) => k !== iMonto && k !== iMetodo).map(f => {
+    const m = f && f[0] === "CUOTAS PAGADAS:" ? String(f[1]).match(/^(\d+)\s+de\s+(\d+)$/) : null;
+    const falta = m ? Number(m[2]) - Number(m[1]) : 0;
+    return falta > 0 ? [ f[0], f[1] + " (Falta " + falta + (falta === 1 ? " cuota)" : " cuotas)") ].concat(f.slice(2)) : f;
+  }) : filasOrig;
   const W = 340, PAD = 22, X0 = PAD, X1 = W - PAD;
   const MONO = "PrestaYaMono, 'Courier Prime', 'Courier New', Courier, monospace";
   const SANS = "Inter, -apple-system, BlinkMacSystemFont, sans-serif";
@@ -23590,10 +23612,14 @@ function dibujarComprobanteTermico(datos) {
     }
     y += cmp ? 18 : 22;
   } else y += cmp ? 27 : 31;
-  plano.push([ "guiones", y ]);
+  if (cajaMonto) {
+    y += cajaMonto.sub ? 4 : 0;
+    plano.push([ "caja", y, cajaMonto ]);
+    y += 98;
+  } else plano.push([ "guiones", y ]);
   const yFilasIni = y;
   let trasDoc = false;
-  filas.forEach((f, i) => {
+  filasR.forEach((f, i) => {
     if (f[2] === "doc") {
       y += cmp ? 17 : 19;
       plano.push([ "fila", y, "", f[1], "doc" ]);
@@ -23634,10 +23660,10 @@ function dibujarComprobanteTermico(datos) {
     y += cmp ? 16 : 24;
     plano.push([ "guiones", y ]);
     if (datos.pie) pie.forEach((l, i) => {
-      y += i === 0 ? 28 : 16;
+      y += i === 0 ? 42 : 16;
       plano.push([ "pie", y, l ]);
     }); else {
-      y += 24;
+      y += 40;
       plano.push([ "pieEscudo", y, pie[0] ]);
       y += 16;
       plano.push([ "pieMsg", y, "Un pago puntual es un crédito" ]);
@@ -23659,7 +23685,7 @@ function dibujarComprobanteTermico(datos) {
     plano.push([ "codtxt", y, datoBarras ]);
   }
   if (creditoPagado) plano.unshift([ "sello", yFinFilas - 40 ]);
-  const H = Math.ceil(y + (cmp ? 38 : 48));
+  const H = Math.ceil(y + (cmp ? 46 : 56));
   const canvas = document.createElement("canvas");
   const ctx = prepararCanvasNitido(canvas, W, H, 3);
   ctx.fillStyle = PAPEL;
@@ -23748,7 +23774,9 @@ function dibujarComprobanteTermico(datos) {
   ctx.restore();
   const guiones = (yy, xMax) => {
     ctx.save();
-    ctx.globalAlpha = 1;
+    ctx.globalAlpha = .28;
+    ctx.shadowBlur = 0;
+    ctx.shadowColor = "transparent";
     ctx.fillStyle = DIV_C;
     const L = 3.5, G = 2.5, n = Math.floor((W - 2 * PAD + G) / (L + G)), x0 = (W - (n * L + (n - 1) * G)) / 2;
     for (let i = 0; i < n; i++) {
@@ -23763,7 +23791,53 @@ function dibujarComprobanteTermico(datos) {
     const [t, yy] = e;
     ctx.fillStyle = TINTA;
     ctx.textAlign = "left";
-    if (t === "guiones") guiones(yy, e[2]); else if (t === "barras") {
+    if (t === "guiones") guiones(yy, e[2]); else if (t === "caja") {
+      const cj = e[2], bx0 = 12, bx1 = W - 12, bTop = yy + 10, bH = 82;
+      ctx.save();
+      ctx.shadowBlur = 0;
+      ctx.shadowColor = "transparent";
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(bx0, bTop, bx1 - bx0, bH, 9) : ctx.rect(bx0, bTop, bx1 - bx0, bH);
+      ctx.fillStyle = "rgba(255,250,243,0.7)";
+      ctx.fill();
+      ctx.lineWidth = 1.4;
+      ctx.strokeStyle = "#E3CDA6";
+      ctx.stroke();
+      ctx.font = "bold 11.5px " + SANS;
+      const wTxt = ancho(cj.etiqueta, ctx.font), pw = wTxt + 40, ph = 22, px0 = (W - pw) / 2;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(px0, bTop - ph / 2, pw, ph, ph / 2) : ctx.rect(px0, bTop - ph / 2, pw, ph);
+      ctx.fillStyle = "#0B5A47";
+      ctx.fill();
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(px0 + 12, bTop + .5);
+      ctx.lineTo(px0 + 15.5, bTop + 4);
+      ctx.lineTo(px0 + 21.5, bTop - 3.5);
+      ctx.stroke();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(cj.etiqueta, px0 + 27, bTop + 4.2);
+      let pm = 36, fm = "bold " + pm + "px " + SANS;
+      while (ancho(cj.monto, fm) > bx1 - bx0 - 24 && pm > 18) {
+        pm -= 1;
+        fm = "bold " + pm + "px " + SANS;
+      }
+      ctx.font = fm;
+      ctx.fillStyle = "#0B5A47";
+      ctx.textAlign = "center";
+      ctx.fillText(cj.monto, W / 2, bTop + 46);
+      if (cj.sub) {
+        ctx.font = "11px " + SANS;
+        ctx.fillStyle = TINTA;
+        ctx.fillText(cj.sub, W / 2, bTop + 68, bx1 - bx0 - 16);
+      }
+      ctx.restore();
+    } else if (t === "barras") {
       const anchos = patBarras.split("").map(Number), mod = anchos.reduce((a, b) => a + b, 0);
       const m = Math.min(2, (W - 2 * PAD - 20) / mod), total = mod * m;
       let x = (W - total) / 2, barra = true;
@@ -23854,7 +23928,9 @@ function dibujarComprobanteTermico(datos) {
       const disp = X1 - xv;
       let fv = e[4] === "monto" ? (e[2] === "PAGO RECIBIDO:" || e[2] === "ABONO RECIBIDO:" ? "bold 22px " : "bold 16px ") + SANS : e[4] === "negrita" ? "bold 15px " + SANS : e[4] === "chico" ? "11.5px " + SANS : "15px " + SANS;
       let px = parseFloat(fv.match(/([\d.]+)px/)[1]);
-      while (ancho(e[3], fv) > disp && px > 9) {
+      const mParen = e[2] === "CUOTAS PAGADAS:" && !datos.moraRecibo ? String(e[3]).match(/^(.*?)\s*(\(Falta [^)]*\))$/) : null;
+      const anchoFila = f => mParen ? ancho(mParen[1], f) + 5 + ancho(mParen[2], "11px " + SANS) : ancho(e[3], f);
+      while (anchoFila(fv) > disp && px > 9) {
         px -= .5;
         fv = fv.replace(/[\d.]+px/, px + "px");
       }
@@ -23866,7 +23942,7 @@ function dibujarComprobanteTermico(datos) {
       const verCop = !!window.PY_MOSTRAR_TERMICO.cop;
       const wValor = esCop ? ancho(txtCop, fv) + (verCop ? ancho(" cop", fCop) : 0) : anchoV(e[3], fv);
       if (esCop) xv = X1 - wValor;
-      const resalta = e[2] === "CUOTAS PAGADAS:" && !datos.moraRecibo && !creditoPagado && e[3] !== "—" && e[3] !== "Sin plazo" || creditoPagado && e[2] === "SALDO RESTANTE:";
+      const resalta = !cajaMonto && (e[2] === "CUOTAS PAGADAS:" && !datos.moraRecibo && !creditoPagado && e[3] !== "—" && e[3] !== "Sin plazo" || creditoPagado && e[2] === "SALDO RESTANTE:");
       if (resalta) {
         ovaloManoAzul(ctx, xv - 8, xv + wValor + 8, yy - 4.5, 12);
       }
@@ -23883,12 +23959,13 @@ function dibujarComprobanteTermico(datos) {
         }
         ctx.restore();
       } else if (e[2] === "CUOTAS PAGADAS:" && !datos.moraRecibo && /\d/.test(e[3])) {
-        const segs = e[3].split(/(\d+)/).filter(Boolean), fb = "bold " + fv;
+        const segs = (mParen ? mParen[1] : e[3]).split(/(\d+)/).filter(Boolean), fb = "bold " + fv;
         let tot = 0;
         segs.forEach(g => {
           tot += ancho(g, /\d/.test(g) ? fb : fv);
         });
-        let xs = X1 - tot;
+        const fPar = "11px " + SANS, wPar = mParen ? ancho(mParen[2], fPar) + 5 : 0;
+        let xs = X1 - tot - wPar;
         ctx.save();
         ctx.shadowBlur = 0;
         ctx.shadowColor = "transparent";
@@ -23899,6 +23976,11 @@ function dibujarComprobanteTermico(datos) {
           ctx.fillText(g, xs, yy);
           xs += ancho(g, ctx.font);
         });
+        if (mParen) {
+          ctx.font = fPar;
+          ctx.fillStyle = TINTA;
+          ctx.fillText(mParen[2], xs + 5, yy);
+        }
         ctx.restore();
       } else if (e[4] === "doc") {
         ctx.save();
@@ -24093,6 +24175,14 @@ function dibujarComprobanteTermico(datos) {
       ctx.fillText(e[2], W / 2, yy);
     }
   });
+  ctx.save();
+  ctx.shadowBlur = 0;
+  ctx.shadowColor = "transparent";
+  ctx.font = "500 10px " + SANS;
+  ctx.textAlign = "center";
+  ctx.fillStyle = "rgba(6,33,54,0.5)";
+  ctx.fillText("Conservar este recibo para cualquier reclamo.", W / 2, H - 8);
+  ctx.restore();
   ctx.textAlign = "left";
   return canvas;
 }
@@ -35003,7 +35093,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1391"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1400"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
