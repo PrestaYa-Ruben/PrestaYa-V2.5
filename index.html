@@ -7157,7 +7157,7 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-
 @keyframes ltoSegIn{ from{ opacity:0; transform:scaleX(.15) scaleY(.6); } to{ opacity:1; transform:none; } }
 @keyframes ltoSegPulso{ 0%,100%{ box-shadow:0 0 0 0 rgba(217,45,32,0); transform:none; } 50%{ box-shadow:0 0 0 4px rgba(217,45,32,.28); transform:scale(1.07); } }
 @keyframes ltoNotaAbre{ from{ opacity:0; max-height:0; transform:translateY(-6px); } to{ opacity:1; max-height:260px; transform:none; } }
-html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-seg{ transform-origin:left center; animation:ltoSegIn .38s cubic-bezier(.2,.8,.3,1) both; animation-delay:calc(var(--i) * 70ms); }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-seg{ transform-origin:left center; animation:none; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-seg.vencida{ animation:ltoSegIn .38s cubic-bezier(.2,.8,.3,1) both, ltoSegPulso .9s ease-in-out 2; animation-delay:calc(var(--i) * 70ms), calc(var(--i) * 70ms + 650ms); }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-notas .loan-note-editando .loan-note-contenido{ overflow:hidden; animation:ltoNotaAbre .32s ease both; }
 @media (prefers-reduced-motion: reduce){ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-seg, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-seg.vencida, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-notas .loan-note-editando .loan-note-contenido{ animation:none !important; } }
@@ -8127,6 +8127,9 @@ html body .btn-accion-prestamo.editar, html body .btn-accion-prestamo.renovar, h
 #ayuda-i-overlay .ai-sub{ font-size:12px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#5A6880; margin:12px 0 3px; }
 #ayuda-i-overlay .ai-txt{ font-size:14.5px; line-height:1.45; color:#2A3550; }
 #ayuda-i-overlay .ai-ok{ width:100%; height:46px; margin-top:16px; border-radius:13px; border:0; background:#1F2F68; color:#fff; font:700 15px Inter,sans-serif; }
+/* v1420: fluidez en el detalle del cliente: sin animación en cascada de las cuotas */
+html body #screen-detalle-cliente#screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-seg, html body #screen-detalle-cliente#screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-seg.vencida, html body #screen-detalle-cliente#screen-detalle-cliente .card.loan-card-full.ltd.ltd-oceano .lto-seg.pagada{ animation:none !important; opacity:1; transform:none; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-seg.vencida{ animation:none !important; }
 /* v1418: envíos programados por WhatsApp en Pagan Hoy */
 .ph-card .ph-envio{ position:absolute; top:10px; right:54px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(37,160,90,.14); display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .ph-card .ph-envio svg{ width:18px; height:18px; stroke:#1E8A4C; }
@@ -23074,8 +23077,13 @@ function crearTarjetaPrestamoDiseno(prestamo, diseno) {
         cardO.querySelector(".lto-cab").insertAdjacentElement("afterend", franja);
       }
     }
+    const claveAjusteO = () => cardO.clientWidth + "|" + (document.fonts ? document.fonts.status : "") + "|" + cardO.textContent.length;
     const ajustarO = () => {
       if (window.innerWidth >= 430) return;
+      if (!cardO.clientWidth) return;
+      const kO = claveAjusteO();
+      if (cardO.__fitO === kO) return;
+      cardO.__fitO = kO;
       cardO.querySelectorAll(".lto-v, .lto-pag-t, .lto-nombre, .lto-pill").forEach(v => {
         if (!v.clientWidth) return;
         let tam = parseFloat(getComputedStyle(v).fontSize), guard = 0;
@@ -23086,6 +23094,10 @@ function crearTarjetaPrestamoDiseno(prestamo, diseno) {
       });
     };
     const ajustarPlanO = () => {
+      if (!cardO.clientWidth) return;
+      const kP = claveAjusteO();
+      if (cardO.__fitP === kP) return;
+      cardO.__fitP = kP;
       cardO.querySelectorAll(".lto-tile.t1 .lto-v, .lto-tile.t2 .lto-v, .lto-tile.t3 .lto-v, .lto-tile.t4 .lto-pill, .lto-tot-a .lto-v").forEach(v => {
         v.style.setProperty("white-space", "nowrap", "important");
         const caja = v.parentElement;
@@ -35063,9 +35075,11 @@ if ("serviceWorker" in navigator) {
       localStorage.removeItem(K);
     } catch (e) {}
   }
+  let tGuardar;
   new MutationObserver(() => {
     if (visible()) {
-      guardar();
+      clearTimeout(tGuardar);
+      tGuardar = setTimeout(guardar, 350);
       return;
     }
     setTimeout(() => {
@@ -35168,8 +35182,17 @@ if ("serviceWorker" in navigator) {
 
 (function() {
   const SELECTOR_MODALES = ".confirm-modal-overlay, .action-sheet-overlay, .menu-lateral-overlay, .menu-orden-overlay, #pin-bloqueo-overlay, [id$=\"-overlay\"], #modal-resumen-credito-cliente, #screen-editar-fecha-cuota";
+  let cacheModales = null;
+  function candidatosModales() {
+    if (!cacheModales) cacheModales = Array.from(document.querySelectorAll(SELECTOR_MODALES));
+    cacheModales = cacheModales.filter(el => el.isConnected);
+    Array.from(document.body.children).forEach(el => {
+      if (el.nodeType === 1 && el.matches(SELECTOR_MODALES) && cacheModales.indexOf(el) < 0) cacheModales.push(el);
+    });
+    return cacheModales;
+  }
   function modalesAbiertos() {
-    return Array.from(document.querySelectorAll(SELECTOR_MODALES)).filter(el => {
+    return candidatosModales().filter(el => {
       const cs = getComputedStyle(el);
       if (cs.display === "none" || cs.visibility === "hidden" || cs.position !== "fixed") return false;
       if (el.id === "check-exito-overlay" || parseFloat(cs.opacity) < .05 || cs.pointerEvents === "none") return false;
@@ -35201,11 +35224,11 @@ if ("serviceWorker" in navigator) {
       escuchandoBloqueo = false;
     }
   }
+  let tRev;
   function programar() {
-    if (!pendiente) {
-      pendiente = true;
-      requestAnimationFrame(revisar);
-    }
+    pendiente = true;
+    clearTimeout(tRev);
+    tRev = setTimeout(revisar, 40);
   }
   new MutationObserver(programar).observe(document.body, {
     subtree: true,
@@ -35552,7 +35575,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1419"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1422"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
