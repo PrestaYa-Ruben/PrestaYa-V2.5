@@ -19781,6 +19781,7 @@ function generarCanvasResumenPrestamo(prestamo, cliente) {
     codigo: String(prestamo.codigo || prestamo.id || ""),
     sinCodigo: ocultarCodigoEnRecibos(),
     titulo: "COMPROBANTE DEL CRÉDITO",
+    etiquetaCredito: prestamo.renovadoDesdeId ? prestamo.esRefinanciacion ? "CRÉDITO REFINANCIADO" : "CRÉDITO RENOVADO" : "",
     gracias: "¡Gracias por elegirnos!"
   });
 }
@@ -23735,6 +23736,12 @@ function dibujarComprobanteTermico(datos) {
   plano.push([ "marca", y ]);
   y += cmp ? 24 : 30;
   plano.push([ "titulo", y ]);
+  if (datos.etiquetaCredito) {
+    // v1429: capsula "CRÉDITO RENOVADO" / "CRÉDITO REFINANCIADO" bajo el título
+    y += 22;
+    plano.push([ "etiqCred", y, datos.etiquetaCredito ]);
+    y += 4;
+  }
   if (datos.msgPuntual) {
     y += cmp ? 19 : 22;
     plano.push([ "subTitulo", y, datos.msgPuntual ]);
@@ -24212,6 +24219,21 @@ function dibujarComprobanteTermico(datos) {
       ctx.lineWidth = 0;
       ctx.fillText(e[2], W / 2, yy + 1);
       ctx.textAlign = "left";
+    } else if (t === "etiqCred") {
+      ctx.save();
+      ctx.shadowBlur = 0;
+      ctx.shadowColor = "transparent";
+      ctx.font = "bold 10px " + SANS;
+      const txtE = String(e[2]), wE = ancho(txtE, ctx.font), pwE = wE + 30, phE = 18, pxE = (W - pwE) / 2, pyE = yy - phE / 2;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(pxE, pyE, pwE, phE, phE / 2) : ctx.rect(pxE, pyE, pwE, phE);
+      ctx.fillStyle = /REFINANCIADO/.test(txtE) ? "#1F3F7A" : "#0B5A47";
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillText(txtE, W / 2, yy + 3.6);
+      ctx.restore();
     } else if (t === "comNo") {
       ctx.save();
       ctx.shadowBlur = 0;
@@ -35585,7 +35607,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1428"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1429"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
