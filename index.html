@@ -19,9 +19,6 @@
   try {
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("arrancando");
-      // v1426: el logo queda en el mismo lugar que el de la pantalla de arranque de iOS (centro al 48% de la altura de la pantalla)
-      var H = window.screen && screen.height, ih = window.innerHeight;
-      if (H && ih && ih <= H + 1) document.documentElement.style.setProperty("--arr-bottom", Math.round(H * 0.52) + "px");
       setTimeout(function() {
         document.documentElement.classList.remove("arrancando");
       }, 4e3);
@@ -31,11 +28,8 @@
 </script>
 <style>
 html{ background:#F7F8FC; }
-#arranque-logo{ position:fixed; left:50%; top:auto; bottom:var(--arr-bottom,52%); width:30vw; max-width:150px; min-width:96px; aspect-ratio:1; transform:translate(-50%,50%); z-index:2147483647; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .28s ease, visibility 0s linear .28s; }
-#arranque-logo svg{ display:block; width:100%; height:100%; }
 html::after{ content:''; position:fixed; left:0; top:0; right:0; bottom:0; background:#F7F8FC; z-index:2147483646; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .28s ease, visibility 0s linear .28s; }
 html.arrancando::after{ opacity:1; visibility:visible; transition:none; }
-html.arrancando #arranque-logo{ opacity:1; visibility:visible; transition:none; }
 </style>
 <script>
 window.__deb = function(fn, ms){ var t = null; return function(){ var a = arguments, th = this; clearTimeout(t); t = setTimeout(function(){ t = null; fn.apply(th, a); }, ms || 160); }; };
@@ -8168,7 +8162,6 @@ html.bloqueo-fondo, html.bloqueo-fondo body{ overflow:hidden !important; }
 
 </head>
 <body>
-<div id="arranque-logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 387 387" width="100%" height="100%"><rect width="387" height="387" rx="81" fill="#1E2A5C"/><circle cx="193" cy="193" r="117.5" fill="none" stroke="#fff" stroke-width="13"/><path fill="#fff" fill-rule="evenodd" d="M222.9 137.4L215.1 135.1 205.4 133.9 148.9 134.1 148.6 251.6 149.1 252.4 179.1 252.1 179.4 211.1 205.1 210.9 213.4 209.9 221.4 207.9 228.4 204.9 233.9 201.1 237.4 197.9 241.6 192.1 244.9 184.1 246.1 176.9 246.1 167.6 244.6 159.6 241.6 152.6 237.9 147.4 232.4 142.4ZM179.1 156.4L180.4 155.6 200.4 155.9 205.4 157.1 208.9 159.1 212.9 163.6 214.6 169.1 214.9 172.9 214.1 177.9 211.4 183.1 207.1 186.6 201.4 188.6 195.6 189.1 179.6 188.9 179.1 188.4Z"/></svg></div>
 
 
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true" focusable="false">
@@ -35592,7 +35585,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1427"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1428"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
