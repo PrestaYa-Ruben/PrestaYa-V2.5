@@ -6971,10 +6971,9 @@ select.campo-resaltado-suave option{color:#111;-webkit-text-fill-color:#111;back
 #screen-nuevo-prestamo.np-arrastrando{ transition:none; border-radius:18px 18px 0 0; box-shadow:0 -8px 30px rgba(0,0,0,.28); }
 #screen-nuevo-prestamo.np-suelta{ transition:transform .32s cubic-bezier(.32,.72,0,1); }
 @media (prefers-reduced-motion:reduce){ #screen-nuevo-prestamo.screen-anim{ animation:none; } }
-#screen-detalle-cliente.push-ios{ z-index:2; }
-#screen-detalle-cliente.push-ios::before{ content:''; position:absolute; top:0; bottom:0; left:-24px; width:24px; pointer-events:none;
-  background:linear-gradient(to right, rgba(0,0,0,0), rgba(0,0,0,.16)); }
-html:has(#screen-detalle-cliente.push-ios), html:has(#screen-detalle-cliente.push-ios) body{ overflow-x:clip; }
+#screen-detalle-cliente.push-ios{ z-index:2; will-change:transform; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+#screen-detalle-cliente.push-ios::before{ content:none; } /* v1425: sin sombra lateral (ya no desliza de lado) */
+html, body{ overflow-x:clip; } /* v1423: fijo (antes se activaba con :has al abrir y cerrar el cliente) */
 @keyframes iosFondoEntra{ from{ background-color:rgba(20,30,60,0); } to{ background-color:rgba(20,30,60,.45); } }
 @keyframes iosHojaEntra{
   0%{ opacity:0; transform:translate3d(0,26px,0) scale(.94); }
@@ -17316,6 +17315,12 @@ function abrirDetalleCliente(cliente) {
   screenClientes.style.display = "none";
   bottomNav.style.display = "none";
   screenDetalleCliente.style.display = "block";
+  // v1424: se mide y ajusta todo ANTES de deslizar, para no trabajar durante la animación
+  try {
+    document.querySelectorAll("#lista-prestamos-cliente .loan-card-full").forEach(c => {
+      if (c.__preparar) c.__preparar();
+    });
+  } catch (e) {}
   screenDetalleCliente.classList.remove("screen-anim", "push-ios");
   void screenDetalleCliente.offsetWidth;
   screenDetalleCliente.classList.add(vieneDeLista ? "push-ios" : "screen-anim");
@@ -17323,38 +17328,39 @@ function abrirDetalleCliente(cliente) {
   screenDetalleCliente.style.pointerEvents = "none";
   setTimeout(() => {
     screenDetalleCliente.style.pointerEvents = "";
-  }, 450);
+  }, 300);
   if (vieneDeLista && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const elDet = screenDetalleCliente;
+    let asentado = false;
     const asentarDetalle = () => {
+      if (asentado) return; // v1423: una sola vez (antes se repetía y hacía parpadear la pantalla)
+      asentado = true;
       elDet.classList.remove("push-ios");
-      elDet.style.transform = "translate3d(0,0,0)";
-      void elDet.offsetWidth;
-      requestAnimationFrame(() => {
-        elDet.style.transform = "";
-        window.scrollTo(0, 0);
-      });
+      elDet.style.transform = "";
     };
+    // v1425: desvanecido + subida leve de 12px (antes deslizaba de derecha a izquierda)
     const animDet = elDet.animate([ {
-      transform: "translate3d(100%,0,0)"
+      opacity: 0,
+      transform: "translate3d(0,12px,0)"
     }, {
+      opacity: 1,
       transform: "translate3d(0,0,0)"
     } ], {
-      duration: 420,
-      easing: "cubic-bezier(.32,.72,0,1)",
+      duration: 240,
+      easing: "cubic-bezier(.22,.61,.36,1)",
       fill: "forwards"
     });
     animDet.onfinish = () => {
-      asentarDetalle();
       try {
         animDet.cancel();
       } catch (e) {}
+      asentarDetalle();
     };
     animDet.oncancel = () => {
       elDet.style.transform = "";
     };
     setTimeout(() => {
-      if (elDet.style.display !== "none") {
+      if (!asentado && elDet.style.display !== "none") {
         try {
           animDet.cancel();
         } catch (e) {}
@@ -23133,6 +23139,11 @@ function crearTarjetaPrestamoDiseno(prestamo, diseno) {
         const cb = cardO.querySelector(".lto-cab");
         if (cb) cardO.style.setProperty("--cabH", cb.offsetTop + cb.offsetHeight + 1 + "px");
       } catch (_) {}
+    };
+    cardO.__preparar = () => {
+      anclarCabO();
+      ajustarO();
+      ajustarPlanO();
     };
     anclarCabO();
     requestAnimationFrame(anclarCabO);
@@ -35385,6 +35396,7 @@ if ("serviceWorker" in navigator) {
   let ultimaClave = "";
   new MutationObserver(recs => {
     if (tocado) return;
+    if (nav.style.display === "none") return; // v1424: con la barra oculta no se mide nada (evita trabajo al abrir pantallas)
     if (recs.every(r => r.target === cristal)) return;
     const act = nav.querySelector(".nav-item.active");
     const actV = itemActual();
@@ -35575,7 +35587,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1422"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1425"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
