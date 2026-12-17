@@ -177,7 +177,7 @@ window.__deb = function(fn, ms){ var t = null; return function(){ var a = argume
       }
     };
   }
-  var ESP = "espejo", ESP_CLAVES = ["prestapp_clientes","prestapp_rutas","prestapp_rutas_colores","prestaya_pagan_aplazadas_v1","prestaya_pagan_cobradas_v1","prestapp_movimientos_caja","prestapp_recordatorios","prestapp_presupuestos_ruta","prestapp_cortes_caja","prestapp_nombre_negocio"], espT = null;
+  var ESP = "espejo", ESP_CLAVES = ["prestapp_clientes","prestapp_rutas","prestapp_rutas_colores","prestaya_pagan_aplazadas_v1","prestaya_pagan_cobradas_v1","prestapp_movimientos_caja","prestapp_recordatorios","prestaya_envios_prog_v1","prestapp_presupuestos_ruta","prestapp_cortes_caja","prestapp_nombre_negocio"], espT = null;
   function espejar() {
     espT = null;
     if (!db) return;
@@ -8116,6 +8116,49 @@ html body .lto-cred.ltk-perdida *{ color:#fff !important; }
 html body .btn-refinanciar{ width:100%; height:48px; border-radius:13px; border:1.5px solid #B7C7EE; background:#EAF0FD; color:#1F2F68; font:700 15px Inter,sans-serif; }
 html body .ltd-refin-pill{ background:#2F5DC7; }
 html body .btn-refinanciar-visible{ width:100%; height:44px; margin:10px 0 0; }
+/* v1416: iconos de ayuda (i) en botones del detalle del préstamo */
+html body .btn-ayuda-i{ position:absolute; top:-6px; right:-4px; width:17px; height:17px; border-radius:50%; background:rgba(255,255,255,.85); color:#7C88A8; font:italic 700 11px Georgia,serif; line-height:17px; text-align:center; text-transform:none; letter-spacing:0; box-shadow:none; border:1px solid #C5CCDC; cursor:pointer; z-index:2; }
+html body .btn-ayuda-i::after{ content:""; position:absolute; inset:-9px; }
+html body .btn-refinanciar .btn-ayuda-i{ top:50%; right:12px; transform:translateY(-50%); }
+html body .btn-accion-prestamo.editar, html body .btn-accion-prestamo.renovar, html body .btn-accion-prestamo.descuento, html body .btn-refinanciar{ position:relative; overflow:visible; }
+#ayuda-i-overlay{ position:fixed; inset:0; z-index:100001; background:rgba(10,20,45,.55); display:flex; align-items:center; justify-content:center; padding:24px; -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
+#ayuda-i-overlay .ai-caja{ width:100%; max-width:380px; background:#fff; color:#18202F; border-radius:20px; padding:20px 20px 16px; font-family:Inter,sans-serif; box-shadow:0 18px 50px rgba(0,0,0,.35); }
+#ayuda-i-overlay .ai-titulo{ font-size:19px; font-weight:800; color:#1F2F68; margin-bottom:10px; }
+#ayuda-i-overlay .ai-sub{ font-size:12px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:#5A6880; margin:12px 0 3px; }
+#ayuda-i-overlay .ai-txt{ font-size:14.5px; line-height:1.45; color:#2A3550; }
+#ayuda-i-overlay .ai-ok{ width:100%; height:46px; margin-top:16px; border-radius:13px; border:0; background:#1F2F68; color:#fff; font:700 15px Inter,sans-serif; }
+/* v1418: envíos programados por WhatsApp en Pagan Hoy */
+.ph-card .ph-envio{ position:absolute; top:10px; right:54px; width:34px; height:34px; border-radius:50%; border:none; background:rgba(37,160,90,.14); display:flex; align-items:center; justify-content:center; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ph-card .ph-envio svg{ width:18px; height:18px; stroke:#1E8A4C; }
+.ph-card .ph-envio::after{ content:''; position:absolute; inset:-6px; }
+.ph-card .ph-nombre{ padding-right:84px !important; }
+.ph-card .ph-envio-pill{ background:#E6F4EA; color:#1E7A45; cursor:pointer; }
+.ph-card .ph-envio-pill.lista{ background:#1E8A4C; color:#fff; font-weight:800; }
+.ph-card .ph-envio-pill.enviado{ background:#EEF1F6; color:#6B7A90; }
+#ph-envios-listos{ margin:0 0 12px; padding:10px 12px; border-radius:16px; background:#EAF7EE; border:1.5px solid #BFE3CB; }
+#ph-envios-listos .phe-titulo{ font:800 13px Inter,sans-serif; color:#1E7A45; margin:0 2px 6px; }
+#ph-envios-listos .phe-fila{ display:flex; align-items:center; gap:8px; padding:7px 0; border-top:1px solid #CFEAD8; }
+#ph-envios-listos .phe-info{ flex:1; min-width:0; display:flex; flex-direction:column; }
+#ph-envios-listos .phe-info b{ font:700 14.5px Inter,sans-serif; color:#18202F; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#ph-envios-listos .phe-info span{ font:500 12px Inter,sans-serif; color:#52665A; }
+#ph-envios-listos .phe-enviar{ height:36px; padding:0 16px; border-radius:11px; border:0; background:#1E8A4C; color:#fff; font:700 14px Inter,sans-serif; }
+#ph-envios-listos .phe-quitar{ width:30px; height:30px; border-radius:50%; border:0; background:transparent; color:#6B7A90; font-size:22px; line-height:1; }
+#envio-prog-overlay{ position:fixed; inset:0; z-index:100000; background:rgba(10,20,45,.55); display:flex; align-items:flex-end; justify-content:center; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+#envio-prog-overlay .ep-hoja{ width:100%; max-width:480px; max-height:92vh; overflow-y:auto; background:#fff; color:#18202F; border-radius:22px 22px 0 0; padding:18px 18px calc(18px + env(safe-area-inset-bottom)); font-family:Inter,sans-serif; }
+#envio-prog-overlay .ep-titulo{ font-size:19px; font-weight:800; color:#1F2F68; }
+#envio-prog-overlay .ep-sub{ font-size:13.5px; color:#5A6880; margin:2px 0 8px; font-weight:600; }
+#envio-prog-overlay .ep-lbl{ display:block; font-size:12.5px; font-weight:700; color:#5A6880; margin:10px 0 5px; }
+#envio-prog-overlay input{ width:100%; box-sizing:border-box; height:46px; border:1.5px solid #D5DBE8; border-radius:12px; padding:0 12px; font:500 16px Inter,sans-serif; background:#fff; color:#18202F; }
+#envio-prog-overlay .ep-aviso{ font-size:12px; color:#5A6880; line-height:1.4; margin:12px 0 8px; }
+#envio-prog-overlay .ep-msg{ display:block; width:100%; box-sizing:border-box; height:auto; font:500 14px/1.4 Inter,sans-serif; background:#F4F6FA; border:1.5px solid #D5DBE8; border-radius:12px; padding:10px 12px; color:#2A3550; resize:none; }
+#envio-prog-overlay .ep-restablecer{ float:right; border:0; background:none; color:#2F5DC7; font:700 12px Inter,sans-serif; padding:0; }
+#envio-prog-overlay .ep-hoja, #ayuda-i-overlay .ai-caja, #pago-rapido-overlay, #cierre-perdida-overlay, #envio-prog-overlay, #ayuda-i-overlay{ overscroll-behavior:contain; }
+html.bloqueo-fondo, html.bloqueo-fondo body{ overflow:hidden !important; }
+#envio-prog-overlay .ep-guardar{ width:100%; height:48px; margin-top:14px; border-radius:13px; border:0; background:#1E8A4C; color:#fff; font:700 15px Inter,sans-serif; }
+#envio-prog-overlay .ep-cal{ width:100%; height:44px; margin-top:8px; border-radius:13px; border:1.5px solid #B7C7EE; background:#EAF0FD; color:#1F2F68; font:700 14px Inter,sans-serif; }
+#envio-prog-overlay .ep-acc{ display:flex; gap:10px; margin-top:10px; }
+#envio-prog-overlay .ep-acc button{ flex:1; height:44px; border-radius:13px; border:1.5px solid #D5DBE8; background:#fff; color:#1F2F68; font:700 14px Inter,sans-serif; }
+#envio-prog-overlay .ep-quitar{ color:#B42318 !important; border-color:#E7B1AD !important; }
 </style>
 
 </head>
@@ -13646,7 +13689,7 @@ btnCerrarApariencia.addEventListener("click", () => {
   window.scrollTo(0, 0);
 });
 
-const RESPALDO_CLAVES = [ "prestapp_clientes", "prestapp_prestamos", "prestapp_rutas", "prestapp_rutas_colores", "prestaya_pagan_aplazadas_v1", "prestaya_pagan_cobradas_v1", "prestapp_movimientos_caja", "prestapp_recordatorios", "prestapp_tinte_dashboard", "prestapp_recibo_mostrar_saldo", "prestapp_recibo_mostrar_proximo", "prestapp_nombre_negocio", "prestapp_recibo_nota_pie", "prestapp_acento", "prestapp_tamano_texto", "prestapp_recibo_color_encabezado", "prestapp_recibo_mostrar_metodo", "prestapp_recibo_mostrar_descuento", "prestapp_recibo_mostrar_cuota", "prestapp_mostrar_codigo_credito", "prestapp_ocultar_codigo_recibo", "prestapp_presupuestos_ruta", "prestapp_orden_ajustes" ];
+const RESPALDO_CLAVES = [ "prestapp_clientes", "prestapp_prestamos", "prestapp_rutas", "prestapp_rutas_colores", "prestaya_pagan_aplazadas_v1", "prestaya_pagan_cobradas_v1", "prestapp_movimientos_caja", "prestapp_recordatorios", "prestaya_envios_prog_v1", "prestapp_tinte_dashboard", "prestapp_recibo_mostrar_saldo", "prestapp_recibo_mostrar_proximo", "prestapp_nombre_negocio", "prestapp_recibo_nota_pie", "prestapp_acento", "prestapp_tamano_texto", "prestapp_recibo_color_encabezado", "prestapp_recibo_mostrar_metodo", "prestapp_recibo_mostrar_descuento", "prestapp_recibo_mostrar_cuota", "prestapp_mostrar_codigo_credito", "prestapp_ocultar_codigo_recibo", "prestapp_presupuestos_ruta", "prestapp_orden_ajustes" ];
 
 const screenCopiaSeguridad = document.getElementById("screen-copia-seguridad");
 
@@ -17625,7 +17668,7 @@ function animarConteoNumero(elemento, valorInicial, valorFinal, duracionMs, form
   const token = (Number(elemento.dataset.odoToken) || 0) + 1;
   elemento.dataset.odoToken = String(token);
   elemento.classList.remove("odo");
-  const reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducir = true; // v1414: sin efecto de contador, el valor aparece directo
   if (reducir) {
     elemento.textContent = formato(valorFinal);
     elemento.dataset.valorAnimado = String(valorFinal);
@@ -17654,9 +17697,7 @@ function animarValorPesos(elemento, valorFinal, duracionMs) {
   }
   const tarjeta = elemento.closest(".card");
   if (tarjeta) {
-    tarjeta.classList.remove("card-rebote");
-    void tarjeta.offsetWidth;
-    tarjeta.classList.add("card-rebote");
+    // v1414: sin rebote
   }
   animarConteoNumero(elemento, valorInicial, valorFinal, duracionMs, formatearPesos);
 }
@@ -17671,9 +17712,7 @@ function animarValorEntero(elemento, valorFinal, duracionMs) {
   }
   const tarjeta = elemento.closest(".card");
   if (tarjeta) {
-    tarjeta.classList.remove("card-rebote");
-    void tarjeta.offsetWidth;
-    tarjeta.classList.add("card-rebote");
+    // v1414: sin rebote
   }
   animarConteoNumero(elemento, valorInicial, valorFinal, duracionMs, v => String(v));
 }
@@ -23121,7 +23160,7 @@ function crearTarjetaPrestamoDiseno(prestamo, diseno) {
       ajustarO();
       ajustarPlanO();
     }, 1200);
-    if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    if (false) { // v1415: sin efecto de contador en las tarjetas de crédito
       const contablesO = Array.from(cardO.querySelectorAll(".lto-tile.t1 .lto-v, .lto-tot .lto-v, .lto-pag-v"));
       contablesO.forEach(el => {
         el.style.visibility = "hidden";
@@ -30330,10 +30369,19 @@ function crearTarjetaPaganHoy(item) {
     origTxt = "Era " + o.getDate() + " " + (MESES_ABREV_MIN[o.getMonth()] || "").toLowerCase();
   }
   const ICO_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>';
-  card.innerHTML = `\n      <button type="button" class="ph-check" aria-label="Marcar como cobrada"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg></button>\n      <button type="button" class="ph-reloj" aria-label="Aplazar recordatorio"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></button>\n      <div class="ph-cuerpo">\n        <div class="ph-nombre">${escaparHtml(cliente.nombre)}</div>\n        <div class="ph-pills">\n          <span class="ph-pill ph-monto">${formatearPesos(cuota.total)}</span>\n          ${frec ? `<span class="ph-pill ph-frec">${frec}</span>` : ""}\n          ${aplazada ? `<span class="ph-pill ph-aplz">Aplazada${origTxt ? " · " + origTxt : ""}</span>` : ""}\n        </div>\n        ${nota ? `<div class="ph-nota"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg><span>${escaparHtml(nota)}</span></div>` : ""}\n        <div class="ph-pie">\n          <div class="ph-fecha">${ICO_CAL}${proxima}</div>\n          <div class="ph-n">${cuota.numero} de ${prestamo.cuotas}</div>\n        </div>\n      </div>\n    `;
+  card.innerHTML = `\n      <button type="button" class="ph-check" aria-label="Marcar como cobrada"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg></button>\n      <button type="button" class="ph-reloj" aria-label="Aplazar recordatorio"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></button>\n      <button type="button" class="ph-envio" aria-label="Programar recordatorio por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg></button>\n      <div class="ph-cuerpo">\n        <div class="ph-nombre">${escaparHtml(cliente.nombre)}</div>\n        <div class="ph-pills">\n          <span class="ph-pill ph-monto">${formatearPesos(cuota.total)}</span>\n          ${frec ? `<span class="ph-pill ph-frec">${frec}</span>` : ""}\n          ${pillEnvioPH(prestamo, cuota)}\n          ${aplazada ? `<span class="ph-pill ph-aplz">Aplazada${origTxt ? " · " + origTxt : ""}</span>` : ""}\n        </div>\n        ${nota ? `<div class="ph-nota"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg><span>${escaparHtml(nota)}</span></div>` : ""}\n        <div class="ph-pie">\n          <div class="ph-fecha">${ICO_CAL}${proxima}</div>\n          <div class="ph-n">${cuota.numero} de ${prestamo.cuotas}</div>\n        </div>\n      </div>\n    `;
   card.querySelector(".ph-reloj").addEventListener("click", e => {
     e.stopPropagation();
     abrirMenuAplazarPH(item);
+  });
+  card.querySelector(".ph-envio").addEventListener("click", e => {
+    e.stopPropagation();
+    abrirEnvioProgPH(item);
+  });
+  const pillEnvio = card.querySelector(".ph-envio-pill");
+  if (pillEnvio) pillEnvio.addEventListener("click", e => {
+    e.stopPropagation();
+    if (pillEnvio.classList.contains("lista")) enviarProgPH(claveAplazadaPH(prestamo, cuota)); else abrirEnvioProgPH(item);
   });
   card.querySelector(".ph-check").addEventListener("click", e => {
     e.stopPropagation();
@@ -30374,7 +30422,191 @@ function renderizarPaganHoy() {
     items.forEach(item => listaPaganHoy.appendChild(crearTarjetaPaganHoy(item)));
     actualizarBotonMoverPH();
   }
+  try { pintarListosEnvioPH(); } catch (e) { console.warn("[Envíos programados]", e); }
 }
+
+/* v1418: recordatorios programados por WhatsApp (semiautomático: avisa, tú envías con un toque) */
+const CLAVE_ENVIOS_PH = "prestaya_envios_prog_v1";
+function leerEnviosPH() {
+  try {
+    const o = JSON.parse(localStorage.getItem(CLAVE_ENVIOS_PH) || "{}");
+    return o && typeof o === "object" ? o : {};
+  } catch (e) { return {}; }
+}
+function guardarEnviosPH(o) {
+  try { localStorage.setItem(CLAVE_ENVIOS_PH, JSON.stringify(o)); } catch (e) {}
+}
+function cuandoEnvioMs(cuando) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(cuando || "");
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime() : NaN;
+}
+function textoCuandoEnvio(cuando) {
+  const ms = cuandoEnvioMs(cuando);
+  if (isNaN(ms)) return "";
+  const d = new Date(ms), hoy = new Date();
+  const mismoDia = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  const man = new Date(); man.setDate(man.getDate() + 1);
+  let h = d.getHours(); const mi = String(d.getMinutes()).padStart(2, "0"), ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12;
+  const dia = mismoDia(d, hoy) ? "Hoy" : mismoDia(d, man) ? "Mañana" : d.getDate() + " " + (MESES_ABREV_MIN[d.getMonth()] || "").toLowerCase();
+  return dia + " " + h + ":" + mi + " " + ap;
+}
+function pillEnvioPH(prestamo, cuota) {
+  const e = leerEnviosPH()[claveAplazadaPH(prestamo, cuota)];
+  if (!e) return "";
+  const lista = !e.enviado && cuandoEnvioMs(e.cuando) <= Date.now();
+  if (e.enviado) return '<span class="ph-pill ph-envio-pill enviado">✓ Enviado</span>';
+  return '<span class="ph-pill ph-envio-pill' + (lista ? " lista" : "") + '">' + (lista ? "Enviar ahora" : "⏰ " + textoCuandoEnvio(e.cuando)) + "</span>";
+}
+function numeroWAcliente(cliente) {
+  const n = (cliente.telefonoWhatsapp && cliente.telefonoWhatsapp.trim()) || (cliente.telefono && cliente.telefono.trim()) || "";
+  return n.replace(/[^\d]/g, "");
+}
+function datosEnvioPH(clave, e) {
+  const prestamo = prestamosGuardados.find(p => p.id === e.prestamoId);
+  const cliente = clientesGuardados.find(c => c.id === e.clienteId);
+  const cuota = prestamo ? (prestamo.plan || []).find(c => c.numero === e.numeroCuota) : null;
+  if (!prestamo || !cliente || !cuota) return null;
+  return { clave, e, prestamo, cliente, cuota };
+}
+function enviarProgPH(clave) {
+  const todos = leerEnviosPH(), e = todos[clave];
+  if (!e) return;
+  const d = datosEnvioPH(clave, e);
+  if (!d) return;
+  const tel = numeroWAcliente(d.cliente);
+  if (!tel) { mostrarMensajeToast("Este cliente no tiene teléfono"); return; }
+  const url = "https://wa.me/" + tel + "?text=" + encodeURIComponent(e.mensaje || mensajeRecordatorioCuota(d.prestamo, d.cuota));
+  e.enviado = true;
+  e.enviadoEn = new Date().toISOString();
+  guardarEnviosPH(todos);
+  window.open(url, "_blank");
+  renderizarPaganHoy();
+}
+function listosEnvioPH() {
+  const todos = leerEnviosPH(), ahora = Date.now(), out = [];
+  Object.keys(todos).forEach(k => {
+    const e = todos[k];
+    if (e.enviado || !(cuandoEnvioMs(e.cuando) <= ahora)) return;
+    const d = datosEnvioPH(k, e);
+    if (!d || estaCuotaPagada(d.prestamo, d.cuota.numero)) return;
+    out.push(d);
+  });
+  out.sort((a, b) => cuandoEnvioMs(a.e.cuando) - cuandoEnvioMs(b.e.cuando));
+  return out;
+}
+function pintarListosEnvioPH() {
+  let caja = document.getElementById("ph-envios-listos");
+  if (!caja) {
+    caja = document.createElement("div");
+    caja.id = "ph-envios-listos";
+    listaPaganHoy.parentNode.insertBefore(caja, listaPaganHoy);
+  }
+  const lista = listosEnvioPH();
+  caja.innerHTML = "";
+  caja.style.display = lista.length ? "block" : "none";
+  if (!lista.length) return;
+  const tit = document.createElement("div");
+  tit.className = "phe-titulo";
+  tit.textContent = lista.length === 1 ? "1 recordatorio listo para enviar" : lista.length + " recordatorios listos para enviar";
+  caja.appendChild(tit);
+  lista.forEach(d => {
+    const fila = document.createElement("div");
+    fila.className = "phe-fila";
+    const info = document.createElement("div");
+    info.className = "phe-info";
+    const n = document.createElement("b"); n.textContent = d.cliente.nombre;
+    const sub = document.createElement("span"); sub.textContent = "Cuota " + d.cuota.numero + " · " + formatearPesos(d.cuota.total) + " · " + textoCuandoEnvio(d.e.cuando);
+    info.appendChild(n); info.appendChild(sub);
+    const bw = document.createElement("button");
+    bw.type = "button"; bw.className = "phe-enviar"; bw.textContent = "Enviar";
+    bw.addEventListener("click", () => enviarProgPH(d.clave));
+    const bx = document.createElement("button");
+    bx.type = "button"; bx.className = "phe-quitar"; bx.setAttribute("aria-label", "Descartar"); bx.textContent = "×";
+    bx.addEventListener("click", () => {
+      const t = leerEnviosPH(); delete t[d.clave]; guardarEnviosPH(t); renderizarPaganHoy();
+    });
+    fila.appendChild(info); fila.appendChild(bw); fila.appendChild(bx);
+    caja.appendChild(fila);
+  });
+}
+function fechaLocalISO(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function archivoIcsEnvio(d, cuando) {
+  const ms = cuandoEnvioMs(cuando), f = new Date(ms), pad = n => String(n).padStart(2, "0");
+  const fmt = x => x.getFullYear() + pad(x.getMonth() + 1) + pad(x.getDate()) + "T" + pad(x.getHours()) + pad(x.getMinutes()) + "00";
+  const fin = new Date(ms + 15 * 60000);
+  const esc = t => String(t).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PrestaYa//ES", "BEGIN:VEVENT", "UID:prestaya-" + d.clave.replace("#", "-") + "-" + ms + "@prestaya", "DTSTAMP:" + fmt(new Date()) , "DTSTART:" + fmt(f), "DTEND:" + fmt(fin), "SUMMARY:" + esc("Enviar recordatorio de cuota a " + d.cliente.nombre), "DESCRIPTION:" + esc("Cuota " + d.cuota.numero + " · " + formatearPesos(d.cuota.total)), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + esc("Enviar recordatorio a " + d.cliente.nombre), "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+}
+async function compartirIcsEnvio(d, cuando) {
+  const texto = archivoIcsEnvio(d, cuando);
+  const nombre = "recordatorio-" + (d.cliente.nombre || "cliente").replace(/[^\w]+/g, "-").toLowerCase() + ".ics";
+  try {
+    const file = new File([texto], nombre, { type: "text/calendar" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: "Recordatorio" });
+      return;
+    }
+  } catch (err) { if (err && err.name === "AbortError") return; }
+  const url = URL.createObjectURL(new Blob([texto], { type: "text/calendar" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = nombre;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 4e3);
+}
+function abrirEnvioProgPH(item) {
+  const { cliente, prestamo, cuota } = item;
+  const clave = claveAplazadaPH(prestamo, cuota);
+  const actual = leerEnviosPH()[clave];
+  const prev = document.getElementById("envio-prog-overlay"); if (prev) prev.remove();
+  const ov = document.createElement("div");
+  ov.id = "envio-prog-overlay";
+  const cuandoBase = actual && !actual.enviado ? actual.cuando : fechaLocalISO(new Date()) + "T08:00";
+  ov.innerHTML = '<div class="ep-hoja" role="dialog" aria-modal="true"><div class="ep-titulo">Programar recordatorio</div><div class="ep-sub"></div><label class="ep-lbl">Fecha</label><input type="date" class="ep-fecha"><label class="ep-lbl">Hora</label><input type="time" class="ep-hora"><div class="ep-aviso">A esa hora la app te avisará aquí en Pagan Hoy para que envíes el WhatsApp con un toque. La app debe estar abierta o abrirla después de la hora. Para una alarma en el iPhone, usa “Agregar alarma al calendario”.</div><label class="ep-lbl">Mensaje <button type="button" class="ep-restablecer">Restablecer</button></label><textarea class="ep-msg" rows="5"></textarea><button type="button" class="ep-guardar">Guardar</button><button type="button" class="ep-cal">Agregar alarma al calendario</button><div class="ep-acc"><button type="button" class="ep-quitar">Quitar programación</button><button type="button" class="ep-cerrar">Cerrar</button></div></div>';
+  ov.querySelector(".ep-sub").textContent = cliente.nombre + " · Cuota " + cuota.numero + " · " + formatearPesos(cuota.total);
+  const msgBase = mensajeRecordatorioCuota(prestamo, cuota);
+  const inM = ov.querySelector(".ep-msg");
+  inM.value = actual && actual.mensaje ? actual.mensaje : msgBase;
+  ov.querySelector(".ep-restablecer").addEventListener("click", () => { inM.value = msgBase; });
+  const inF = ov.querySelector(".ep-fecha"), inH = ov.querySelector(".ep-hora");
+  inF.value = cuandoBase.slice(0, 10); inH.value = cuandoBase.slice(11, 16);
+  const cerrar = () => ov.remove();
+  const leerCuando = () => inF.value && inH.value ? inF.value + "T" + inH.value : "";
+  ov.querySelector(".ep-cerrar").addEventListener("click", cerrar);
+  ov.addEventListener("click", e => { if (e.target === ov) cerrar(); });
+  ov.querySelector(".ep-quitar").style.display = actual ? "" : "none";
+  ov.querySelector(".ep-quitar").addEventListener("click", () => {
+    const t = leerEnviosPH(); delete t[clave]; guardarEnviosPH(t); cerrar(); renderizarPaganHoy();
+  });
+  ov.querySelector(".ep-guardar").addEventListener("click", () => {
+    const c = leerCuando();
+    if (!c) { mostrarMensajeToast("Elige fecha y hora"); return; }
+    const t = leerEnviosPH();
+    const txtM = inM.value.trim();
+    t[clave] = { cuando: c, clienteId: cliente.id, prestamoId: prestamo.id, numeroCuota: cuota.numero, enviado: false };
+    if (txtM && txtM !== msgBase) t[clave].mensaje = txtM;
+    guardarEnviosPH(t);
+    cerrar();
+    renderizarPaganHoy();
+    mostrarMensajeToast("Programado: " + textoCuandoEnvio(c));
+  });
+  ov.querySelector(".ep-cal").addEventListener("click", () => {
+    const c = leerCuando();
+    if (!c) { mostrarMensajeToast("Elige fecha y hora"); return; }
+    compartirIcsEnvio({ clave, cliente, prestamo, cuota }, c);
+  });
+  document.body.appendChild(ov);
+}
+setInterval(() => { try { if (document.getElementById("screen-pagan-hoy").style.display !== "none") pintarListosEnvioPH(); } catch (e) {} }, 30000);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  try {
+    const n = listosEnvioPH().length;
+    if (n) { mostrarMensajeToast(n === 1 ? "Tienes 1 recordatorio listo para enviar (Pagan Hoy)" : "Tienes " + n + " recordatorios listos para enviar (Pagan Hoy)"); }
+    if (document.getElementById("screen-pagan-hoy").style.display !== "none") renderizarPaganHoy();
+  } catch (e) {}
+});
 
 function pendientesPH() {
   const co = leerCobradasPH();
@@ -34935,11 +35167,14 @@ if ("serviceWorker" in navigator) {
 })();
 
 (function() {
-  const SELECTOR_MODALES = ".confirm-modal-overlay, .action-sheet-overlay, .menu-lateral-overlay, .menu-orden-overlay, #pin-bloqueo-overlay";
+  const SELECTOR_MODALES = ".confirm-modal-overlay, .action-sheet-overlay, .menu-lateral-overlay, .menu-orden-overlay, #pin-bloqueo-overlay, [id$=\"-overlay\"], #modal-resumen-credito-cliente, #screen-editar-fecha-cuota";
   function modalesAbiertos() {
     return Array.from(document.querySelectorAll(SELECTOR_MODALES)).filter(el => {
       const cs = getComputedStyle(el);
-      return cs.display !== "none" && cs.visibility !== "hidden";
+      if (cs.display === "none" || cs.visibility === "hidden" || cs.position !== "fixed") return false;
+      if (el.id === "check-exito-overlay" || parseFloat(cs.opacity) < .05 || cs.pointerEvents === "none") return false;
+      const rc = el.getBoundingClientRect();
+      return rc.width >= window.innerWidth * .8 && rc.height >= window.innerHeight * .5;
     });
   }
   let pendiente = false;
@@ -35317,7 +35552,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1413"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1419"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
@@ -36168,6 +36403,54 @@ if ("serviceWorker" in navigator) {
   }, function() {
     arrancar();
   });
+})();
+</script>
+<script>
+/* v1416: iconos (i) con explicación en los botones del detalle del préstamo */
+(function(){
+  const AYUDA = {
+    editar: ["Editar", "Permite corregir los datos del crédito: monto, interés, cuotas, frecuencia y fechas.", "Úsalo cuando el crédito se registró con un dato equivocado o cuando acuerdan nuevas condiciones. Si ya tiene pagos, revisa que las cuotas queden bien después de guardar."],
+    renovar: ["Renovar", "Cierra este crédito dando por pagado el saldo que debe (queda como \"Saldado por renovación\") y abre uno nuevo para el mismo cliente.", "Úsalo cuando el cliente paga todo lo que debe y pide otro préstamo. Ten en cuenta que ese saldo cuenta como recaudado y el crédito nuevo cuenta completo como prestado."],
+    descuento: ["Descuento", "Rebaja el saldo del crédito sin que sea un pago. Queda registrado como descuento aplicado.", "Úsalo cuando decides perdonar una parte de la deuda, por ejemplo por pago anticipado o por acuerdo con el cliente."],
+    refinanciar: ["Refinanciar con el saldo", "Cierra este crédito y abre uno nuevo por lo que el cliente aún debe, con nuevas cuotas. Lo ya pagado se conserva en el historial y no se vuelve a contar como prestado.", "Úsalo cuando el cliente se atrasó o no puede pagar como acordaron y quieres darle un nuevo plan de pagos sin empezar de cero."]
+  };
+  function abrir(k) {
+    const d = AYUDA[k]; if (!d) return;
+    const prev = document.getElementById("ayuda-i-overlay"); if (prev) prev.remove();
+    const ov = document.createElement("div");
+    ov.id = "ayuda-i-overlay";
+    ov.innerHTML = '<div class="ai-caja" role="dialog" aria-modal="true"><div class="ai-titulo"></div><div class="ai-sub">Para qué sirve</div><div class="ai-txt ai-a"></div><div class="ai-sub">Cuándo usarlo</div><div class="ai-txt ai-b"></div><button type="button" class="ai-ok">Entendido</button></div>';
+    ov.querySelector(".ai-titulo").textContent = d[0];
+    ov.querySelector(".ai-a").textContent = d[1];
+    ov.querySelector(".ai-b").textContent = d[2];
+    const cerrar = () => ov.remove();
+    ov.querySelector(".ai-ok").addEventListener("click", cerrar);
+    ov.addEventListener("click", e => { if (e.target === ov) cerrar(); });
+    document.body.appendChild(ov);
+  }
+  function poner(el, k) {
+    if (!el || el.querySelector(".btn-ayuda-i")) return;
+    const i = document.createElement("span");
+    i.className = "btn-ayuda-i";
+    i.setAttribute("role", "button");
+    i.setAttribute("aria-label", "Qué hace " + AYUDA[k][0]);
+    i.textContent = "i";
+    const frenar = e => { e.stopPropagation(); e.preventDefault(); };
+    i.addEventListener("click", e => { frenar(e); abrir(k); });
+    ["touchstart", "touchend", "pointerdown", "mousedown"].forEach(t => i.addEventListener(t, e => e.stopPropagation()));
+    el.appendChild(i);
+  }
+  function iniciar() {
+    poner(document.getElementById("btn-editar-prestamo-detalle"), "editar");
+    poner(document.getElementById("btn-fila-renovar-credito"), "renovar");
+    poner(document.getElementById("btn-fila-aplicar-descuento"), "descuento");
+    poner(document.getElementById("btn-refinanciar-visible"), "refinanciar");
+    poner(document.getElementById("btn-fila-refinanciar"), "refinanciar");
+    [["editar", "editar"], ["renovar", "renovar"], ["descuento", "descuento"]].forEach(p => {
+      document.querySelectorAll("#acciones-prestamo-en-menu .btn-accion-prestamo." + p[0]).forEach(b => poner(b, p[1]));
+    });
+  }
+  iniciar();
 })();
 </script>
 </body>
