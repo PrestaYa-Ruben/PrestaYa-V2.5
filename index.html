@@ -19023,7 +19023,7 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
       const parcial = !sinCuota && !mora && !abono && (p.aplicarA === "capital_interes" || !p.aplicarA) && !estaCuotaPagada(pr, p.cuota);
       filas.push({ izq: sinCuota ? (mora ? "Prórroga" : (p.cuota != null ? "Abono C." + p.cuota : "Abono")) : "Cuota " + p.cuota, fecha: fmt(aISO(p.fecha)), monto: formatearPesos(p.monto), pill: parcial ? "Abono parcial" : nombreCorto(p), tono: mora ? "rojo" : (abono || parcial) ? "azul" : "verde" });
       // v1371: abono parcial → línea con lo que falta de esa cuota
-      if (!sinCuota && !mora) {
+      if (!sinCuota && !mora && !opc.historial) {
         const cq = plan.find(c => c.numero === p.cuota);
         const ultimo = pagos.filter(q => q.cuota === p.cuota && q.aplicarA !== "mora" && !esExtra(q)).pop() === p;
         if (cq && ultimo && !estaCuotaPagada(pr, cq.numero)) {
@@ -19032,7 +19032,8 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
         }
       }
     });
-    (datos.soloInteres ? [] : plan).filter(c => !estaCuotaPagada(pr, c.numero) && !pagos.some(p => p.cuota === c.numero && p.aplicarA !== "mora" && !esExtra(p))).forEach(c => {
+    // v1443: el historial compartido solo muestra lo pagado; las cuotas pendientes solo se listan en el resto de comprobantes
+    (datos.soloInteres || opc.historial ? [] : plan).filter(c => !estaCuotaPagada(pr, c.numero) && !pagos.some(p => p.cuota === c.numero && p.aplicarA !== "mora" && !esExtra(p))).forEach(c => {
       const abon = Math.min(c.total, sumaAbonadaCuota(pr, c.numero));
       const resta = Math.max(0, Math.round(c.total - abon));
       filas.push({ izq: "Cuota " + c.numero, fecha: (abon > 0 ? "Falta" : "Vence: " + fmt(c.fechaISO)), monto: formatearPesos(abon > 0 ? resta : c.total), pill: cuotaVencida(pr, c) ? "Vencida" : "Pendiente", tono: cuotaVencida(pr, c) ? "rojo" : "gris" });
@@ -23786,7 +23787,8 @@ function dibujarComprobanteTermico(datos) {
     const fuenteV = f[2] === "monto" ? "bold 16px " + SANS : f[2] === "negrita" ? "bold 15px " + SANS : "15px " + SANS;
     let lineasV = [ f[1] ];
     const wEt = ancho(f[0], "14px " + ETQ) + 8;
-    if (f[2] !== "chico" && f[2] !== "monto" && f[2] !== "sub") lineasV = envolver(f[1], fuenteV, X1 - X0 - wEt);
+    // v1444: "CUOTAS PAGADAS … (Falta N cuotas)" nunca se parte en otra línea: se acomoda a la izquierda y, si hace falta, se encoge
+    if (f[2] !== "chico" && f[2] !== "monto" && f[2] !== "sub" && !(f[0] === "CUOTAS PAGADAS:" && /\(Falta [^)]*\)$/.test(String(f[1])))) lineasV = envolver(f[1], fuenteV, X1 - X0 - wEt);
     if (f[2] === "sub") {
       y += 19;
       plano.push([ "sub", y, f[1] ]);
@@ -24086,7 +24088,8 @@ function dibujarComprobanteTermico(datos) {
       let fv = e[4] === "monto" ? (e[2] === "PAGO RECIBIDO:" || e[2] === "ABONO RECIBIDO:" ? "bold 22px " : "bold 16px ") + SANS : e[4] === "negrita" ? "bold 15px " + SANS : e[4] === "chico" ? "11.5px " + SANS : "15px " + SANS;
       let px = parseFloat(fv.match(/([\d.]+)px/)[1]);
       const mParen = e[2] === "CUOTAS PAGADAS:" && !datos.moraRecibo ? String(e[3]).match(/^(.*?)\s*(\(Falta [^)]*\))$/) : null;
-      const anchoFila = f => mParen ? ancho(mParen[1], f) + 5 + ancho(mParen[2], "9px " + SANS) : ancho(e[3], f);
+      const fParDe = pxM => Math.max(8, Math.min(11.5, pxM - 3.5)) + "px " + SANS;
+      const anchoFila = f => mParen ? ancho(mParen[1], f) + 5 + ancho(mParen[2], fParDe(parseFloat(f.match(/([\d.]+)px/)[1]))) : ancho(e[3], f);
       while (anchoFila(fv) > disp && px > 9) {
         px -= .5;
         fv = fv.replace(/[\d.]+px/, px + "px");
@@ -24122,7 +24125,7 @@ function dibujarComprobanteTermico(datos) {
         segs.forEach(g => {
           tot += ancho(g, /\d/.test(g) ? fb : fv);
         });
-        const fPar = "9px " + SANS, wPar = mParen ? ancho(mParen[2], fPar) + 5 : 0;
+        const fPar = fParDe(px), wPar = mParen ? ancho(mParen[2], fPar) + 5 : 0;
         let xs = X1 - tot - wPar;
         ctx.save();
         ctx.shadowBlur = 0;
@@ -35653,7 +35656,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1442"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1444"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
