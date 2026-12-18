@@ -8116,7 +8116,7 @@ html body .btn-refinanciar-visible{ width:100%; height:44px; margin:10px 0 0; }
 html body .btn-ayuda-i{ position:absolute; top:-6px; right:-4px; width:17px; height:17px; border-radius:50%; background:rgba(255,255,255,.85); color:#7C88A8; font:italic 700 11px Georgia,serif; line-height:17px; text-align:center; text-transform:none; letter-spacing:0; box-shadow:none; border:1px solid #C5CCDC; cursor:pointer; z-index:2; }
 html body .btn-ayuda-i::after{ content:""; position:absolute; inset:-9px; }
 html body .btn-refinanciar .btn-ayuda-i{ top:50%; right:12px; transform:translateY(-50%); }
-html body .btn-accion-prestamo.editar, html body .btn-accion-prestamo.renovar, html body .btn-accion-prestamo.descuento, html body .btn-refinanciar{ position:relative; overflow:visible; }
+html body .btn-accion-prestamo.editar, html body .btn-accion-prestamo.eliminar, html body .btn-accion-prestamo.renovar, html body .btn-accion-prestamo.descuento, html body .btn-refinanciar{ position:relative; overflow:visible; }
 #ayuda-i-overlay{ position:fixed; inset:0; z-index:100001; background:rgba(10,20,45,.55); display:flex; align-items:center; justify-content:center; padding:24px; -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
 #ayuda-i-overlay .ai-caja{ width:100%; max-width:380px; background:#fff; color:#18202F; border-radius:20px; padding:20px 20px 16px; font-family:Inter,sans-serif; box-shadow:0 18px 50px rgba(0,0,0,.35); }
 #ayuda-i-overlay .ai-titulo{ font-size:19px; font-weight:800; color:#1F2F68; margin-bottom:10px; }
@@ -8158,6 +8158,26 @@ html.bloqueo-fondo, html.bloqueo-fondo body{ overflow:hidden !important; }
 #envio-prog-overlay .ep-acc{ display:flex; gap:10px; margin-top:10px; }
 #envio-prog-overlay .ep-acc button{ flex:1; height:44px; border-radius:13px; border:1.5px solid #D5DBE8; background:#fff; color:#1F2F68; font:700 14px Inter,sans-serif; }
 #envio-prog-overlay .ep-quitar{ color:#B42318 !important; border-color:#E7B1AD !important; }
+/* v1431: tarjetas de clientes en beige muy sutil (las inhabilitadas conservan su gris) y botón flotante verde más abajo */
+html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente:not(.client-row-inhabilitado){ background:#FEFDFA !important; background-image:none !important; border-color:#EBE6D8 !important; }
+/* v1433: ambos botones suben sobre la barra inferior (se suma el área segura del iPhone) conservando 8px entre ellos */
+html body #screen-clientes #btn-abrir-busqueda-clientes.buscador-fab{ bottom:calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
+html body #screen-clientes #btn-agregar-cliente-fab.agregar-cliente-fab{ bottom:calc(154px + env(safe-area-inset-bottom, 0px)) !important; }
+/* v1434: nota del cliente bajo su nombre en el detalle del préstamo (mismo estilo que en la pantalla del cliente) */
+html body #screen-detalle-prestamo .loan-detail-nota{ margin:3px 0 6px; font-size:14px; line-height:1.3; font-style:italic; color:#5B6475; white-space:pre-line; overflow-wrap:anywhere; }
+/* v1435: tarjetas de cuotas pagadas más bajas (menos relleno y interlineado; mismo contenido) */
+html body #screen-detalle-prestamo .cuota-item.pagada{ padding-top:11px !important; }
+html body #screen-detalle-prestamo .cuota-item.pagada.con-chip-metodo{ padding-bottom:25px !important; }
+html body #screen-detalle-prestamo .cuota-item.pagada .cuota-monto{ line-height:24px !important; margin-bottom:1px !important; }
+html body #screen-detalle-prestamo .cuota-item.pagada .cuota-info .cuota-fecha{ line-height:16px !important; }
+html body #screen-detalle-prestamo .cuota-item.pagada .cuota-info .cuota-fecha-pago{ margin-top:1px !important; line-height:17px !important; }
+html body #screen-detalle-prestamo .cuota-item.pagada .cuota-puntualidad{ margin-top:0 !important; line-height:16px !important; }
+html body #screen-detalle-prestamo .cuota-item.pagada .chip-metodo-pago{ bottom:5px !important; }
+/* v1437: Refinanciar y Cerrar con pérdida en una misma línea (2 columnas); el icono (i) queda en la esquina como en los demás botones */
+html body .fila-refi-perdida{ display:flex; gap:10px; margin:10px 0 0; }
+html body .fila-refi-perdida > button{ flex:1 1 0; min-width:0; width:auto !important; height:46px !important; margin:0 !important; position:relative; overflow:visible; padding:0 8px; font-size:14px; line-height:1.15; }
+html body .fila-refi-perdida .btn-ayuda-i, html body .fila-refi-perdida .btn-refinanciar .btn-ayuda-i{ top:-6px !important; right:-4px !important; transform:none !important; }
+html body .btn-cierre-perdida{ position:relative; overflow:visible; }
 </style>
 
 </head>
@@ -8779,6 +8799,10 @@ html.bloqueo-fondo, html.bloqueo-fondo body{ overflow:hidden !important; }
     <button type="button" class="tab-button tab-pequeno tab-orange" data-filtro-cliente="pagan-hoy">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-2px; margin-right:3px;"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
       Pagan hoy (<span id="conteo-clientes-pagan-hoy">0</span>)
+    </button>
+    <button type="button" class="tab-button tab-pequeno tab-orange" data-filtro-cliente="pagan-manana">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-2px; margin-right:3px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      Pagan mañana (<span id="conteo-clientes-pagan-manana">0</span>)
     </button>
     <button type="button" class="tab-button tab-pequeno" data-filtro-cliente="con-credito">Con crédito</button>
     <button type="button" class="tab-button tab-pequeno" data-filtro-cliente="sin-credito">Sin crédito</button>
@@ -9660,7 +9684,10 @@ html.bloqueo-fondo, html.bloqueo-fondo body{ overflow:hidden !important; }
       <button type="button" class="btn-accion-prestamo renovar" id="btn-fila-renovar-credito">Renovar</button>
       <button type="button" class="btn-accion-prestamo descuento" id="btn-fila-aplicar-descuento">Descuento</button>
     </div>
-    <button type="button" class="btn-refinanciar btn-refinanciar-visible" id="btn-refinanciar-visible" style="display:none;">Refinanciar con el saldo</button>
+    <div class="fila-refi-perdida" id="fila-refi-perdida" style="display:none;">
+      <button type="button" class="btn-cierre-perdida btn-cierre-perdida-visible" id="btn-cerrar-perdida-visible" style="display:none;">Cerrar con pérdida</button>
+      <button type="button" class="btn-refinanciar btn-refinanciar-visible" id="btn-refinanciar-visible" style="display:none;">Refinanciar con el saldo</button>
+    </div>
     
     <div style="display:flex; flex-direction:row-reverse; align-items:center; justify-content:space-between; gap:10px; margin:0 0 14px;">
       
@@ -25212,7 +25239,7 @@ function renderizarTarjetaDetallePrestamo(prestamo) {
   const nombreCliente = clienteEnDetalle ? clienteEnDetalle.nombre : "";
   const estadoVisual = estadoVisualPrestamo(prestamo);
   const cuotasVencidas = contarCuotasVencidas(prestamo);
-  loanDetailCardContainer.innerHTML = `\n      <div class="card loan-detail-card">\n        <div class="loan-detail-top">\n          <div>\n            <div class="loan-detail-code">${prestamo.codigo || ""}</div>\n            <div class="loan-detail-client">${nombreCliente}</div>\n            <div class="loan-detail-ruta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>${escaparHtml(clienteEnDetalle && clienteEnDetalle.ruta ? String(clienteEnDetalle.ruta).toUpperCase() : "SIN RUTA")}</div>\n          </div>\n        </div>\n\n        <div class="loan-detail-amount-toggle" id="loan-detail-amount-toggle">\n          <div class="loan-detail-amount">${formatearPesos(prestamo.valor)}</div>\n          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>\n        </div>\n\n        <div class="loan-detail-collapsible">\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Tasa</div>\n            <div class="loan-detail-value">${Number(prestamo.tasa || 0).toFixed(2)}%</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Cuotas</div>\n            <div class="loan-detail-value">${prestamo.cuotas}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Frecuencia</div>\n            <div class="loan-detail-value">${nombreFrecuencia}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Cuota</div>\n            <div class="loan-detail-value">${formatearPesos(cuotaRealPrestamo(prestamo))}</div>\n          </div>\n        </div>\n\n        <hr class="loan-divider">\n\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Total a pagar</div>\n            <div class="loan-detail-value">${formatearPesos(prestamo.totalAPagar || 0)}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Total abonado</div>\n            <div class="loan-detail-value primary">${formatearPesos(totalAbonadoPrestamo(prestamo))}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Saldo pendiente</div>\n            <div class="loan-detail-value danger">${formatearPesos(saldo)}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Capital recuperado</div>\n            <div class="loan-detail-value success">${formatearPesos(capitalRecuperadoPrestamo(prestamo))}</div>\n          </div>\n          ${totalDescontadoPrestamo(prestamo) > 0 ? `\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Descuento aplicado</div>\n            <div class="loan-detail-value" style="color:var(--text-secondary);">${formatearPesos(totalDescontadoPrestamo(prestamo))}</div>\n          </div>` : ""}\n        </div>\n\n        <hr class="loan-divider">\n\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Interés total</div>\n            <div class="loan-detail-value success">${formatearPesos(interesTotalPrestamo(prestamo))}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Interés cobrado</div>\n            <div class="loan-detail-value success">${formatearPesos(interesCobradoPrestamo(prestamo))}</div>\n          </div>\n        </div>\n\n        ${(() => {
+  loanDetailCardContainer.innerHTML = `\n      <div class="card loan-detail-card">\n        <div class="loan-detail-top">\n          <div>\n            <div class="loan-detail-code">${prestamo.codigo || ""}</div>\n            <div class="loan-detail-client">${nombreCliente}</div>${clienteEnDetalle && clienteEnDetalle.notas && String(clienteEnDetalle.notas).trim() ? `<div class="loan-detail-nota">${escaparHtml(String(clienteEnDetalle.notas).trim())}</div>` : ""}\n            <div class="loan-detail-ruta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;vertical-align:-2px;margin-right:5px"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg>${escaparHtml(clienteEnDetalle && clienteEnDetalle.ruta ? String(clienteEnDetalle.ruta).toUpperCase() : "SIN RUTA")}</div>\n          </div>\n        </div>\n\n        <div class="loan-detail-amount-toggle" id="loan-detail-amount-toggle">\n          <div class="loan-detail-amount">${formatearPesos(prestamo.valor)}</div>\n          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>\n        </div>\n\n        <div class="loan-detail-collapsible">\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Tasa</div>\n            <div class="loan-detail-value">${Number(prestamo.tasa || 0).toFixed(2)}%</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Cuotas</div>\n            <div class="loan-detail-value">${prestamo.cuotas}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Frecuencia</div>\n            <div class="loan-detail-value">${nombreFrecuencia}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Cuota</div>\n            <div class="loan-detail-value">${formatearPesos(cuotaRealPrestamo(prestamo))}</div>\n          </div>\n        </div>\n\n        <hr class="loan-divider">\n\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Total a pagar</div>\n            <div class="loan-detail-value">${formatearPesos(prestamo.totalAPagar || 0)}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Total abonado</div>\n            <div class="loan-detail-value primary">${formatearPesos(totalAbonadoPrestamo(prestamo))}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Saldo pendiente</div>\n            <div class="loan-detail-value danger">${formatearPesos(saldo)}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Capital recuperado</div>\n            <div class="loan-detail-value success">${formatearPesos(capitalRecuperadoPrestamo(prestamo))}</div>\n          </div>\n          ${totalDescontadoPrestamo(prestamo) > 0 ? `\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Descuento aplicado</div>\n            <div class="loan-detail-value" style="color:var(--text-secondary);">${formatearPesos(totalDescontadoPrestamo(prestamo))}</div>\n          </div>` : ""}\n        </div>\n\n        <hr class="loan-divider">\n\n        <div class="loan-detail-grid">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Interés total</div>\n            <div class="loan-detail-value success">${formatearPesos(interesTotalPrestamo(prestamo))}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Interés cobrado</div>\n            <div class="loan-detail-value success">${formatearPesos(interesCobradoPrestamo(prestamo))}</div>\n          </div>\n        </div>\n\n        ${(() => {
     const dias = diasMoraYAnticipadoPrestamo(prestamo);
     return `\n        <div class="loan-detail-grid" style="margin-top:12px;">\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Mora acumulada</div>\n            <div class="loan-detail-value${dias.mora > 0 ? " danger" : ""}">${textoDiasConteo(dias.mora)}</div>\n          </div>\n          <div class="loan-detail-item">\n            <div class="loan-detail-label">Días anticipado</div>\n            <div class="loan-detail-value${dias.anticipado > 0 ? " success" : ""}">${textoDiasConteo(dias.anticipado)}</div>\n          </div>\n        </div>`;
   })()}\n\n        <div class="loan-detail-progress">\n          <div class="loan-detail-progress-header">\n            <span>Progreso</span>\n            <span>${cuotasPagadas} / ${prestamo.cuotas} cuotas (${porcentaje}%)</span>\n          </div>\n          <div class="loan-progress-track">\n            <div class="loan-progress-fill" style="width:${porcentaje}%"></div>\n          </div>\n        </div>\n\n        <div class="loan-detail-footer-date">Iniciado: ${fechaInicioTexto}${prestamo.estado === "finalizado" && prestamo.fechaFinalizacion ? " · Finalizado: " + formatearFechaCorta(new Date(prestamo.fechaFinalizacion)) : ""}</div>\n        ${(() => {
@@ -29115,6 +29142,7 @@ function actualizarBotonCierrePerdida() {
   const pp = prestamoEnDetalle;
   bl.style.display = pp && (pp.perdida || saldoPendientePrestamo(pp) > 0 || pp.estado === "activo" && saldoPendientePrestamo(pp) > 0) ? "" : "none";
   bq.textContent = pp && pp.perdida ? "Reabrir crédito" : "Cerrar con pérdida";
+  if (typeof window.__ponerAyudaI === "function") window.__ponerAyudaI(bq, pp && pp.perdida ? "reabrir" : "perdida");
   const br = document.getElementById("btn-fila-refinanciar"), ar = document.getElementById("txt-ayuda-refinanciar");
   const verRf = !!pp && !cerradoSinCobro(pp) && pp.estado === "activo" && saldoPendientePrestamo(pp) > 0;
   if (br) br.style.display = verRf ? "" : "none";
@@ -29122,12 +29150,22 @@ function actualizarBotonCierrePerdida() {
   if (bv) bv.style.display = verRf ? "" : "none";
   if (ar) ar.style.display = verRf ? "" : "none";
   if (bl && pp && pp.refinanciado) bl.style.display = "none";
+  const verPerd = !!pp && !pp.refinanciado && (!!pp.perdida || saldoPendientePrestamo(pp) > 0);
+  const bpv = document.getElementById("btn-cerrar-perdida-visible"), filaRP = document.getElementById("fila-refi-perdida");
+  if (bpv) {
+    bpv.style.display = verPerd ? "" : "none";
+    bpv.textContent = pp && pp.perdida ? "Reabrir crédito" : "Cerrar con pérdida";
+    if (typeof window.__ponerAyudaI === "function") window.__ponerAyudaI(bpv, pp && pp.perdida ? "reabrir" : "perdida");
+  }
+  if (filaRP) filaRP.style.display = verRf || verPerd ? "flex" : "none";
   if (ay) ay.textContent = pp && pp.perdida ? "Este crédito está cerrado con pérdida. Reábrelo si el cliente vuelve a pagar." : "Para un cliente que dejó de pagar: da de baja el saldo pendiente y conserva todo lo pagado.";
 }
 
 document.getElementById("btn-mas-opciones-comprobante").addEventListener("click", actualizarBotonCierrePerdida);
 
 document.getElementById("btn-fila-cerrar-perdida").addEventListener("click", abrirCierrePerdida);
+
+document.getElementById("btn-cerrar-perdida-visible").addEventListener("click", () => document.getElementById("btn-fila-cerrar-perdida").click());
 
 document.getElementById("btn-refinanciar-visible").addEventListener("click", () => document.getElementById("btn-fila-refinanciar").click());
 
@@ -31599,6 +31637,8 @@ function clientesFiltrados() {
     const termino = buscadorClientes ? buscadorClientes.value.trim().toLowerCase() : "";
     const hoyClave = claveFechaConOffset(0);
     const idsPaganHoy = new Set(clientesPaganHoy().map(item => item.cliente.id));
+    // v1430: "Pagan mañana" = cuotas que caen mañana (respeta cuotas aplazadas, igual que la pantalla Pagan hoy)
+    const idsPaganManana = filtroClienteActivo === "pagan-manana" ? new Set(clientesPaganHoyEfectivo(claveFechaConOffset(1)).map(item => item.cliente.id)) : null;
     return clientesGuardados.filter(c => {
       const terminoSA = quitarAcentos(termino);
       const coincideTexto = !termino || quitarAcentos((c.nombre || "").toLowerCase()).includes(terminoSA) || (c.telefono || "").toLowerCase().includes(termino) || textoNotasClienteBusqueda(c).includes(terminoSA);
@@ -31625,6 +31665,9 @@ function clientesFiltrados() {
       }
       if (filtroClienteActivo === "pagan-hoy") {
         return idsPaganHoy.has(c.id);
+      }
+      if (filtroClienteActivo === "pagan-manana") {
+        return idsPaganManana.has(c.id);
       }
       if (filtroClienteActivo === "vencidos") {
         return prestamosGuardados.some(p => p.clienteId === c.id && p.estado === "activo" && (p.plan || []).some(cuota => cuotaVencida(p, cuota)));
@@ -31658,6 +31701,8 @@ function actualizarContadoresFiltroClientes() {
   const vencidos = clientesGuardados.filter(c => coincideRuta(c) && prestamosGuardados.some(p => p.clienteId === c.id && p.estado === "activo" && (p.plan || []).some(cuota => cuotaVencida(p, cuota)))).length;
   document.getElementById("conteo-clientes-pagaron-hoy").textContent = pagaronHoy;
   document.getElementById("conteo-clientes-pagan-hoy").textContent = paganHoy;
+  const conteoManana = document.getElementById("conteo-clientes-pagan-manana");
+  if (conteoManana) conteoManana.textContent = new Set(clientesPaganHoyEfectivo(claveFechaConOffset(1)).filter(item => !item.cliente.alertaRiesgo).map(item => item.cliente.id)).size;
   document.getElementById("conteo-clientes-vencidos").textContent = vencidos;
   const conteoRiesgo = document.getElementById("conteo-clientes-alto-riesgo");
   if (conteoRiesgo) conteoRiesgo.textContent = clientesGuardados.filter(c => (!rutasFiltroActivas || rutasFiltroActivas.has(c.ruta || "")) && c.alertaRiesgo && c.estadoCliente !== "inhabilitado").length;
@@ -35607,7 +35652,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1429"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1438"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
@@ -36467,6 +36512,9 @@ if ("serviceWorker" in navigator) {
     editar: ["Editar", "Permite corregir los datos del crédito: monto, interés, cuotas, frecuencia y fechas.", "Úsalo cuando el crédito se registró con un dato equivocado o cuando acuerdan nuevas condiciones. Si ya tiene pagos, revisa que las cuotas queden bien después de guardar."],
     renovar: ["Renovar", "Cierra este crédito dando por pagado el saldo que debe (queda como \"Saldado por renovación\") y abre uno nuevo para el mismo cliente.", "Úsalo cuando el cliente paga todo lo que debe y pide otro préstamo. Ten en cuenta que ese saldo cuenta como recaudado y el crédito nuevo cuenta completo como prestado."],
     descuento: ["Descuento", "Rebaja el saldo del crédito sin que sea un pago. Queda registrado como descuento aplicado.", "Úsalo cuando decides perdonar una parte de la deuda, por ejemplo por pago anticipado o por acuerdo con el cliente."],
+    eliminar: ["Eliminar crédito", "Borra este crédito de forma definitiva, con sus cuotas, pagos y recibos. No se puede deshacer. Solo se borra este crédito: el cliente y sus otros créditos se conservan.", "Úsalo solo si el crédito se creó por error o está repetido. Lo pagado en él deja de contarse en los totales de Inicio (capital, interés y ganancias cobrados). Para cerrar un crédito normal usa Renovar, Refinanciar o Cerrar con pérdida. Si tienes dudas, haz un respaldo antes.", "Qué pasa al eliminarlo", "Cuándo usarlo"],
+    perdida: ["Cerrar con pérdida", "Da de baja el saldo que el cliente no pagó y cierra el crédito como \"Cerrado con pérdida\". Se conservan todos los pagos y el historial; el saldo deja de contar como pendiente y el crédito pasa a finalizados.", "Úsalo cuando ya no esperas cobrar lo que falta, por ejemplo si el cliente dejó de pagar. Antes de confirmar te muestra lo pagado y el saldo que se da de baja, y puedes dejar una nota. Si el cliente vuelve a pagar, lo puedes reabrir.", "Qué pasa al cerrarlo", "Cuándo usarlo"],
+    reabrir: ["Reabrir crédito", "Devuelve a activo un crédito que estaba cerrado con pérdida, con su saldo pendiente. Los pagos no cambian.", "Úsalo si el cliente vuelve a pagar o si cerraste el crédito por error."],
     refinanciar: ["Refinanciar con el saldo", "Cierra este crédito y abre uno nuevo por lo que el cliente aún debe, con nuevas cuotas. Lo ya pagado se conserva en el historial y no se vuelve a contar como prestado.", "Úsalo cuando el cliente se atrasó o no puede pagar como acordaron y quieres darle un nuevo plan de pagos sin empezar de cero."]
   };
   function abrir(k) {
@@ -36476,6 +36524,9 @@ if ("serviceWorker" in navigator) {
     ov.id = "ayuda-i-overlay";
     ov.innerHTML = '<div class="ai-caja" role="dialog" aria-modal="true"><div class="ai-titulo"></div><div class="ai-sub">Para qué sirve</div><div class="ai-txt ai-a"></div><div class="ai-sub">Cuándo usarlo</div><div class="ai-txt ai-b"></div><button type="button" class="ai-ok">Entendido</button></div>';
     ov.querySelector(".ai-titulo").textContent = d[0];
+    const subs = ov.querySelectorAll(".ai-sub");
+    if (d[3]) subs[0].textContent = d[3];
+    if (d[4]) subs[1].textContent = d[4];
     ov.querySelector(".ai-a").textContent = d[1];
     ov.querySelector(".ai-b").textContent = d[2];
     const cerrar = () => ov.remove();
@@ -36484,24 +36535,31 @@ if ("serviceWorker" in navigator) {
     document.body.appendChild(ov);
   }
   function poner(el, k) {
-    if (!el || el.querySelector(".btn-ayuda-i")) return;
+    if (!el) return;
+    const prevI = el.querySelector(".btn-ayuda-i");
+    if (prevI) { if (prevI.__k === k) return; prevI.remove(); }
     const i = document.createElement("span");
     i.className = "btn-ayuda-i";
     i.setAttribute("role", "button");
     i.setAttribute("aria-label", "Qué hace " + AYUDA[k][0]);
     i.textContent = "i";
     const frenar = e => { e.stopPropagation(); e.preventDefault(); };
+    i.__k = k;
     i.addEventListener("click", e => { frenar(e); abrir(k); });
     ["touchstart", "touchend", "pointerdown", "mousedown"].forEach(t => i.addEventListener(t, e => e.stopPropagation()));
     el.appendChild(i);
   }
+  window.__ponerAyudaI = poner;
   function iniciar() {
     poner(document.getElementById("btn-editar-prestamo-detalle"), "editar");
+    poner(document.getElementById("btn-fila-eliminar-prestamo"), "eliminar");
     poner(document.getElementById("btn-fila-renovar-credito"), "renovar");
     poner(document.getElementById("btn-fila-aplicar-descuento"), "descuento");
     poner(document.getElementById("btn-refinanciar-visible"), "refinanciar");
     poner(document.getElementById("btn-fila-refinanciar"), "refinanciar");
-    [["editar", "editar"], ["renovar", "renovar"], ["descuento", "descuento"]].forEach(p => {
+    poner(document.getElementById("btn-cerrar-perdida-visible"), "perdida");
+    poner(document.getElementById("btn-fila-cerrar-perdida"), "perdida");
+    [["editar", "editar"], ["eliminar", "eliminar"], ["renovar", "renovar"], ["descuento", "descuento"]].forEach(p => {
       document.querySelectorAll("#acciones-prestamo-en-menu .btn-accion-prestamo." + p[0]).forEach(b => poner(b, p[1]));
     });
   }
