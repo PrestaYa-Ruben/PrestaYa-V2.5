@@ -8159,7 +8159,9 @@ html.bloqueo-fondo, html.bloqueo-fondo body{ overflow:hidden !important; }
 #envio-prog-overlay .ep-acc button{ flex:1; height:44px; border-radius:13px; border:1.5px solid #D5DBE8; background:#fff; color:#1F2F68; font:700 14px Inter,sans-serif; }
 #envio-prog-overlay .ep-quitar{ color:#B42318 !important; border-color:#E7B1AD !important; }
 /* v1431: tarjetas de clientes en beige muy sutil (las inhabilitadas conservan su gris) y botón flotante verde más abajo */
-html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente:not(.client-row-inhabilitado){ background:#FEFDFA !important; background-image:none !important; border-color:#EBE6D8 !important; }
+html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente:not(.client-row-inhabilitado){ background:#FEFDFA !important; background-image:none !important; border-color:#D3C9AF !important; }
+/* v1439: borde más marcado (el ancho necesita más prioridad que otras reglas de la tarjeta; la franja lateral izquierda no se toca) */
+html body #screen-clientes#screen-clientes#screen-clientes#screen-clientes .card.client-row.client-row-cliente:not(.client-row-inhabilitado){ border-top-width:1.5px !important; border-right-width:1.5px !important; border-bottom-width:1.5px !important; }
 /* v1433: ambos botones suben sobre la barra inferior (se suma el área segura del iPhone) conservando 8px entre ellos */
 html body #screen-clientes #btn-abrir-busqueda-clientes.buscador-fab{ bottom:calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
 html body #screen-clientes #btn-agregar-cliente-fab.agregar-cliente-fab{ bottom:calc(154px + env(safe-area-inset-bottom, 0px)) !important; }
@@ -8178,6 +8180,9 @@ html body .fila-refi-perdida{ display:flex; gap:10px; margin:10px 0 0; }
 html body .fila-refi-perdida > button{ flex:1 1 0; min-width:0; width:auto !important; height:46px !important; margin:0 !important; position:relative; overflow:visible; padding:0 8px; font-size:14px; line-height:1.15; }
 html body .fila-refi-perdida .btn-ayuda-i, html body .fila-refi-perdida .btn-refinanciar .btn-ayuda-i{ top:-6px !important; right:-4px !important; transform:none !important; }
 html body .btn-cierre-perdida{ position:relative; overflow:visible; }
+/* v1440: icono (i) al final de la fila "Inhabilitar / Habilitar" del menú Más opciones del cliente */
+html body #btn-toggle-estado-cliente{ position:relative; }
+html body #btn-toggle-estado-cliente .btn-ayuda-i{ top:50% !important; right:14px !important; transform:translateY(-50%) !important; }
 </style>
 
 </head>
@@ -8815,7 +8820,7 @@ html body .btn-cierre-perdida{ position:relative; overflow:visible; }
     <button type="button" class="tab-button tab-pequeno tab-red" data-filtro-cliente="alto-riesgo">
       Alto Riesgo (<span id="conteo-clientes-alto-riesgo">0</span>)
     </button>
-    <button type="button" class="tab-button tab-pequeno tab-red" data-filtro-cliente="inhabilitados">Inhabilitados</button>
+    <button type="button" class="tab-button tab-pequeno tab-red" data-filtro-cliente="cerrados-perdida">Cerrados con pérdida</button>
   </div>
 
   
@@ -12052,13 +12057,6 @@ html body .btn-cierre-perdida{ position:relative; overflow:visible; }
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
         </div>
         <span>Resumen Histórico</span>
-      </div>
-
-      <div class="action-sheet-item" id="btn-toggle-estado-cliente">
-        <div class="icon-container orange">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="icono-toggle-estado-cliente" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"></line></svg>
-        </div>
-        <span id="texto-btn-toggle-estado-cliente">Inhabilitar</span>
       </div>
 
       
@@ -15711,14 +15709,7 @@ function actualizarBadgeEstadoCliente(cliente) {
   const badge = document.getElementById("cliente-estado-badge");
   const inhabilitado = cliente.estadoCliente === "inhabilitado";
   badge.className = "cliente-estado-badge " + (inhabilitado ? "inhabilitado" : "activo");
-  badge.innerHTML = '<span class="dot"></span>' + (inhabilitado ? "INHABILITADO" : "ACTIVO");
-  const btn = document.getElementById("btn-toggle-estado-cliente");
-  const texto = document.getElementById("texto-btn-toggle-estado-cliente");
-  const icono = document.getElementById("icono-toggle-estado-cliente");
-  btn.classList.toggle("btn-toggle-estado-inhabilitar", !inhabilitado);
-  btn.classList.toggle("btn-toggle-estado-habilitar", inhabilitado);
-  texto.textContent = inhabilitado ? "Habilitar" : "Inhabilitar";
-  icono.innerHTML = inhabilitado ? '<path d="M20 6 9 17l-5-5"></path>' : '<circle cx="12" cy="12" r="10"></circle><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"></line>';
+  badge.innerHTML = '<span class="dot"></span>' + (inhabilitado ? "CERRADO CON PÉRDIDA" : "ACTIVO");
 }
 
 function refrescarTrasCambioEstadoCliente() {
@@ -15729,36 +15720,6 @@ function refrescarTrasCambioEstadoCliente() {
   actualizarCobros();
   renderizarClientes(clientesFiltrados());
 }
-
-document.getElementById("btn-toggle-estado-cliente").addEventListener("click", () => {
-  if (!clienteEnDetalle) return;
-  const inhabilitadoActualmente = clienteEnDetalle.estadoCliente === "inhabilitado";
-  if (inhabilitadoActualmente) {
-    mostrarConfirmacion("¿Habilitar nuevamente este cliente?", "Sus saldos pendientes volverán a formar parte de la cartera financiera.", "Habilitar cliente", () => {
-      clienteEnDetalle.estadoCliente = "activo";
-      if (!Array.isArray(clienteEnDetalle.historialEstado)) clienteEnDetalle.historialEstado = [];
-      clienteEnDetalle.historialEstado.push({
-        estado: "activo",
-        fecha: (new Date).toISOString()
-      });
-      guardarClientes(clientesGuardados);
-      actualizarBadgeEstadoCliente(clienteEnDetalle);
-      refrescarTrasCambioEstadoCliente();
-    });
-  } else {
-    mostrarConfirmacion("¿Deseas inhabilitar este cliente?", "El cliente conservará todo su historial y sus créditos, pero sus saldos pendientes serán excluidos temporalmente de la cartera financiera activa.", "Inhabilitar cliente", () => {
-      clienteEnDetalle.estadoCliente = "inhabilitado";
-      if (!Array.isArray(clienteEnDetalle.historialEstado)) clienteEnDetalle.historialEstado = [];
-      clienteEnDetalle.historialEstado.push({
-        estado: "inhabilitado",
-        fecha: (new Date).toISOString()
-      });
-      guardarClientes(clientesGuardados);
-      actualizarBadgeEstadoCliente(clienteEnDetalle);
-      refrescarTrasCambioEstadoCliente();
-    });
-  }
-});
 
 function iniciales(nombre) {
   return nombre.split(" ").filter(Boolean).slice(0, 2).map(p => p[0].toUpperCase()).join("");
@@ -16116,7 +16077,7 @@ function construirBloqueTarjetaCliente(cliente, prestamosActivos) {
   const ruta = (cliente.ruta || "").trim();
   const bloque = document.createElement("div");
   bloque.className = "crn";
-  const inhab = cliente.estadoCliente === "inhabilitado" ? '<span class="chip-inhabilitado">INHABILITADO</span>' : "";
+  const inhab = cliente.estadoCliente === "inhabilitado" ? '<span class="chip-inhabilitado">CON PÉRDIDA</span>' : "";
   const contador = prestamosActivos.length ? '<span class="crn-creditos" aria-label="' + prestamosActivos.length + ' préstamo(s) activo(s)">' + prestamosActivos.length + "</span>" : "";
   const cab = '<div class="crn-fila-sup">' + (ruta ? '<div class="crn-ruta">' + ICO_PERSONA + "<span>" + esc(ruta) + '</span><i class="crn-punto"></i></div>' : "<div></div>") + contador + "</div>" + '<div class="crn-nombre">' + esc(cliente.nombre) + inhab + "</div>" + ((cliente.notas || "").trim() ? '<div class="crn-nota">' + esc((cliente.notas || "").trim()) + "</div>" : "");
   if (!prestamosActivos.length) {
@@ -16189,7 +16150,7 @@ function crearTarjetaCliente(cliente) {
   if (cliente.estadoCliente === "inhabilitado") {
     const chipInhabilitado = document.createElement("span");
     chipInhabilitado.className = "chip-inhabilitado";
-    chipInhabilitado.textContent = "INHABILITADO";
+    chipInhabilitado.textContent = "CON PÉRDIDA";
     name.appendChild(chipInhabilitado);
   }
   const phone = document.createElement("div");
@@ -16849,6 +16810,24 @@ let rutasGuardadas = cargarRutas();
 let rutasFiltroActivas = null;
 
 let clientesGuardados = cargarClientes();
+
+// v1441: ya no existe "Inhabilitar" manual. Los inhabilitados antiguos sin pérdida vuelven a activos; los cerrados con pérdida quedan inhabilitados.
+(function () {
+  try {
+    let cambio = false;
+    clientesGuardados.forEach(c => {
+      const suyos = prestamosGuardados.filter(p => p.clienteId === c.id);
+      const cerrado = suyos.some(p => p.perdida) && !suyos.some(p => p.estado === "activo");
+      const nuevo = cerrado ? "inhabilitado" : "activo";
+      if ((c.estadoCliente === "inhabilitado" ? "inhabilitado" : "activo") !== nuevo) {
+        c.estadoCliente = nuevo; cambio = true;
+        if (!Array.isArray(c.historialEstado)) c.historialEstado = [];
+        c.historialEstado.push({ estado: nuevo, fecha: (new Date).toISOString(), motivo: "migracion-v1441" });
+      }
+    });
+    if (cambio) guardarClientes(clientesGuardados);
+  } catch (e) { console.error("[Migración v1441]", e); }
+})();
 
 renderizarClientes(clientesGuardados);
 
@@ -18795,7 +18774,7 @@ btnAbrirNuevoPrestamo.addEventListener("click", () => {
     return;
   }
   if (clienteEnDetalle.estadoCliente === "inhabilitado") {
-    alert("Este cliente está inhabilitado. Habilítalo primero para poder registrarle un nuevo préstamo.");
+    alert("Este cliente tiene un crédito cerrado con pérdida. Reabre ese crédito primero para poder registrarle un nuevo préstamo.");
     return;
   }
   resetFormularioPrestamo();
@@ -26022,7 +26001,7 @@ toggleCompartirAbono.addEventListener("click", () => {
 function abrirAgregarAbono(prestamo, numeroCuotaPreseleccionada) {
   const clienteDelPrestamo = clientesGuardados.find(c => c.id === prestamo.clienteId);
   if (clienteDelPrestamo && clienteDelPrestamo.estadoCliente === "inhabilitado") {
-    alert("Este cliente está inhabilitado. Habilítalo primero para poder registrarle abonos.");
+    alert("Este cliente tiene un crédito cerrado con pérdida. Reabre ese crédito primero para poder registrarle abonos.");
     return;
   }
   prestamoEnDetalle = prestamo;
@@ -29093,6 +29072,21 @@ function refrescarTrasCierrePerdida(prestamo) {
   }
 }
 
+// v1441: al cerrar con pérdida el cliente queda inhabilitado solo; al reabrir (y sin otra pérdida) vuelve a activo
+function cambiarEstadoClientePorPerdida(clienteId) {
+  const c = clientesGuardados.find(x => x.id === clienteId);
+  if (!c) return;
+  const cerrado = clienteCerradoConPerdida(c);
+  const nuevo = cerrado ? "inhabilitado" : "activo";
+  if ((c.estadoCliente === "inhabilitado" ? "inhabilitado" : "activo") === nuevo) return;
+  c.estadoCliente = nuevo;
+  if (!Array.isArray(c.historialEstado)) c.historialEstado = [];
+  c.historialEstado.push({ estado: nuevo, fecha: (new Date).toISOString(), motivo: "perdida" });
+  guardarClientes(clientesGuardados);
+  if (clienteEnDetalle && clienteEnDetalle.id === c.id) { clienteEnDetalle.estadoCliente = nuevo; actualizarBadgeEstadoCliente(clienteEnDetalle); }
+  refrescarTrasCambioEstadoCliente();
+}
+
 function abrirCierrePerdida() {
   const p = prestamoEnDetalle;
   if (!p) return;
@@ -29102,6 +29096,7 @@ function abrirCierrePerdida() {
       delete original.perdida;
       delete original.fechaFinalizacion;
       original.estado = "activo";
+      cambiarEstadoClientePorPerdida(original.clienteId);
       refrescarTrasCierrePerdida(original);
       mostrarMensajeToast("Crédito reabierto");
     });
@@ -29130,6 +29125,7 @@ function abrirCierrePerdida() {
     original.perdida = { fecha: ahora, saldo: saldo, nota: (document.getElementById("cp-nota").value || "").trim() };
     original.estado = "finalizado";
     original.fechaFinalizacion = ahora;
+    cambiarEstadoClientePorPerdida(original.clienteId);
     cerrar();
     refrescarTrasCierrePerdida(original);
     mostrarMensajeToast("Crédito cerrado con pérdida");
@@ -31632,6 +31628,12 @@ let ordenClientesAZ = true;
 
 let ordenClientes = "az";
 
+// v1441: cliente "cerrado con pérdida" = tiene algún crédito cerrado con pérdida y ningún crédito activo
+function clienteCerradoConPerdida(c) {
+  const suyos = prestamosGuardados.filter(p => p.clienteId === c.id);
+  return suyos.some(p => p.perdida) && !suyos.some(p => p.estado === "activo");
+}
+
 function clientesFiltrados() {
   try {
     const termino = buscadorClientes ? buscadorClientes.value.trim().toLowerCase() : "";
@@ -31644,10 +31646,9 @@ function clientesFiltrados() {
       const coincideTexto = !termino || quitarAcentos((c.nombre || "").toLowerCase()).includes(terminoSA) || (c.telefono || "").toLowerCase().includes(termino) || textoNotasClienteBusqueda(c).includes(terminoSA);
       const coincideRuta = !rutasFiltroActivas || rutasFiltroActivas.has(c.ruta || "");
       if (!coincideTexto || !coincideRuta) return false;
-      if (filtroClienteActivo === "inhabilitados") {
-        return c.estadoCliente === "inhabilitado";
-      }
+      if (filtroClienteActivo === "cerrados-perdida") return clienteCerradoConPerdida(c);
       if (c.estadoCliente === "inhabilitado") return false;
+      if (clienteCerradoConPerdida(c)) return false;
       const tieneCreditoActivo = prestamosGuardados.some(p => p.clienteId === c.id && p.estado === "activo");
       if (filtroClienteActivo === "alto-riesgo") {
         return !!c.alertaRiesgo;
@@ -35652,7 +35653,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1438"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1442"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
@@ -36513,6 +36514,8 @@ if ("serviceWorker" in navigator) {
     renovar: ["Renovar", "Cierra este crédito dando por pagado el saldo que debe (queda como \"Saldado por renovación\") y abre uno nuevo para el mismo cliente.", "Úsalo cuando el cliente paga todo lo que debe y pide otro préstamo. Ten en cuenta que ese saldo cuenta como recaudado y el crédito nuevo cuenta completo como prestado."],
     descuento: ["Descuento", "Rebaja el saldo del crédito sin que sea un pago. Queda registrado como descuento aplicado.", "Úsalo cuando decides perdonar una parte de la deuda, por ejemplo por pago anticipado o por acuerdo con el cliente."],
     eliminar: ["Eliminar crédito", "Borra este crédito de forma definitiva, con sus cuotas, pagos y recibos. No se puede deshacer. Solo se borra este crédito: el cliente y sus otros créditos se conservan.", "Úsalo solo si el crédito se creó por error o está repetido. Lo pagado en él deja de contarse en los totales de Inicio (capital, interés y ganancias cobrados). Para cerrar un crédito normal usa Renovar, Refinanciar o Cerrar con pérdida. Si tienes dudas, haz un respaldo antes.", "Qué pasa al eliminarlo", "Cuándo usarlo"],
+    inhabilitar: ["Inhabilitar cliente", "Deja al cliente en pausa sin borrar nada: conserva su historial y sus créditos. Sus saldos pendientes dejan de contar en la cartera y en los totales de Inicio, no aparece en Pagan hoy ni en los recordatorios, y no se le pueden registrar abonos ni créditos nuevos. En la lista solo se ve en el filtro Inhabilitados.", "Úsalo con un cliente al que no vas a cobrar por ahora, por ejemplo si dejó de pagar o no lo localizas, para que no distorsione tu cartera. Es reversible: con Habilitar todo vuelve a la normalidad.", "Qué pasa al inhabilitarlo", "Cuándo usarlo"],
+    habilitar: ["Habilitar cliente", "Vuelve a poner al cliente en la cartera: sus saldos pendientes cuentan otra vez en los totales, aparece en Pagan hoy y en los recordatorios, y se le pueden registrar abonos y créditos nuevos.", "Úsalo cuando vuelvas a cobrarle, por ejemplo si retomó los pagos o si lo inhabilitaste por error."],
     perdida: ["Cerrar con pérdida", "Da de baja el saldo que el cliente no pagó y cierra el crédito como \"Cerrado con pérdida\". Se conservan todos los pagos y el historial; el saldo deja de contar como pendiente y el crédito pasa a finalizados.", "Úsalo cuando ya no esperas cobrar lo que falta, por ejemplo si el cliente dejó de pagar. Antes de confirmar te muestra lo pagado y el saldo que se da de baja, y puedes dejar una nota. Si el cliente vuelve a pagar, lo puedes reabrir.", "Qué pasa al cerrarlo", "Cuándo usarlo"],
     reabrir: ["Reabrir crédito", "Devuelve a activo un crédito que estaba cerrado con pérdida, con su saldo pendiente. Los pagos no cambian.", "Úsalo si el cliente vuelve a pagar o si cerraste el crédito por error."],
     refinanciar: ["Refinanciar con el saldo", "Cierra este crédito y abre uno nuevo por lo que el cliente aún debe, con nuevas cuotas. Lo ya pagado se conserva en el historial y no se vuelve a contar como prestado.", "Úsalo cuando el cliente se atrasó o no puede pagar como acordaron y quieres darle un nuevo plan de pagos sin empezar de cero."]
