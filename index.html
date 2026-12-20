@@ -9916,7 +9916,6 @@ html body #btn-toggle-estado-cliente .btn-ayuda-i{ top:50% !important; right:14p
           <option value="capital_interes" selected>Capital y interés</option>
           <option value="abono">Abono</option>
           <option value="solo_interes">Solo interés</option>
-          <option value="mora">Posponer fecha</option>
           <option value="interes_mora">Interés por mora</option>
           <option value="solo_capital">Solo capital</option>
         </select>
@@ -23404,7 +23403,7 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
   const esAbonoCapital = !!(partes.length && partes.every(p => (Number(p.capitalPagado) || 0) > 0 && !(Number(p.interesPagado) > 0) && p.aplicarA !== "mora"));
   const esSoloInteresRecibo = !esMoraRecibo && partes.length > 0 && partes.every(p => p && p.aplicarA === "solo_interes");
   const usaPago = !!prestamo.soloInteres && !esAbonoCapital || esMoraRecibo;
-  const filas = [ [ "NOMBRE:", nombreParaRecibo(cliente.nombre) ], ...filaDocumentoRecibo(cliente), [ usaPago || adicional > 0 || pendAnteriores.length || multiExacto ? "PAGO RECIBIDO:" : "ABONO RECIBIDO:", pesos(multiExacto || pagoTotalConParcial ? valor : pendientePagado ? valor - pendientePagado : valor), "monto" ], ...esMoraRecibo ? [ [ "POR CONCEPTO DE:", esInteresMoraRecibo ? "Intereses" : "Posponer fecha" ] ] : [], ...esSoloInteresRecibo ? [ [ "POR CONCEPTO DE:", "Pago de intereses" ] ] : [], ...window.PY_MOSTRAR_TERMICO.abonadoA ? [ [ "ABONADO A:", concepto ] ] : [], ...pendientePagado ? [ [ "PENDIENTE PAGADO:", pesos(pendientePagado) ] ] : adicional ? [ [ "ADELANTO PROX. CUOTA:", pesos(adicional) ] ] : [], ...faltaCuota && !pendAnteriores.length ? [ [ numCuotaFalta ? "PENDIENTE DE CUOTA #" + numCuotaFalta + ":" : "PENDIENTE DE CUOTA:", pesos(faltaCuota) ] ] : [], ...pendAnteriores.length ? [ [ "SALDO ATRASADO:", pesos(pendAnteriores.reduce((t, x) => t + x[1], 0) + faltaCuota) ] ] : [], ...adicional && proximaCuotaPendiente(prestamo) ? [ [ "VALOR PRÓXIMA CUOTA:", pesos(pendienteDeCuota(prestamo, proximaCuotaPendiente(prestamo))) ] ] : [], ...numeroCreditoCliente(prestamo) ? [ [ "CRÉDITO:", "# " + numeroCreditoCliente(prestamo) ] ] : [], [ usaPago ? "FECHA DE PAGO:" : "FECHA DE ABONO:", ultimo ? fechaDiaCT(ultimo.fecha) : "—" ], ...esPagoInteres ? [] : [ [ "CUOTAS PAGADAS:", prestamo.soloInteres ? "Sin plazo" : cuotaRecibo + " de " + totalCuotas ] ], ...obtenerReciboMostrarMetodo() ? [ [ "MÉTODO DE PAGO:", ultimo ? {
+  const filas = [ [ "NOMBRE:", nombreParaRecibo(cliente.nombre) ], ...filaDocumentoRecibo(cliente), [ usaPago || adicional > 0 || pendAnteriores.length || multiExacto ? "PAGO RECIBIDO:" : "ABONO RECIBIDO:", pesos(multiExacto || pagoTotalConParcial ? valor : pendientePagado ? valor - pendientePagado : valor), "monto" ], ...esMoraRecibo ? [ [ "POR CONCEPTO DE:", esInteresMoraRecibo ? "Intereses" : "Posponer fecha" ] ] : [], ...esSoloInteresRecibo ? [ [ "POR CONCEPTO DE:", "Pago de intereses" ] ] : [], ...window.PY_MOSTRAR_TERMICO.abonadoA ? [ [ "ABONADO A:", concepto ] ] : [], ...pendientePagado ? [ [ "PENDIENTE PAGADO:", pesos(pendientePagado) ] ] : [], ...faltaCuota && !pendAnteriores.length ? [ [ numCuotaFalta ? "PENDIENTE DE CUOTA #" + numCuotaFalta + ":" : "PENDIENTE DE CUOTA:", pesos(faltaCuota) ] ] : [], ...pendAnteriores.length ? [ [ "SALDO ATRASADO:", pesos(pendAnteriores.reduce((t, x) => t + x[1], 0) + faltaCuota) ] ] : [], ...adicional && proximaCuotaPendiente(prestamo) ? [ [ "VALOR PRÓXIMA CUOTA:", pesos(pendienteDeCuota(prestamo, proximaCuotaPendiente(prestamo))) ] ] : [], ...numeroCreditoCliente(prestamo) ? [ [ "CRÉDITO:", "# " + numeroCreditoCliente(prestamo) ] ] : [], [ usaPago ? "FECHA DE PAGO:" : "FECHA DE ABONO:", ultimo ? fechaDiaCT(ultimo.fecha) : "—" ], ...esPagoInteres ? [] : [ [ "CUOTAS PAGADAS:", prestamo.soloInteres ? "Sin plazo" : cuotaRecibo + " de " + totalCuotas ] ], ...obtenerReciboMostrarMetodo() ? [ [ "MÉTODO DE PAGO:", ultimo ? {
     efectivo: "Efectivo",
     transferencia: "Transferencia"
   }[ultimo.metodoPago] || ultimo.metodoPago || "Efectivo" : "—" ] ] : [], ...(mostrarReciboSaldo() || totalCuotas > 0 && !prestamo.soloInteres && cuotaRecibo / totalCuotas >= .5) && !ocultarSP || creditoPagado || esPagoInteres || prestamo.soloInteres ? [ [ "SALDO RESTANTE:", pesos(saldoReciboPrestamo(prestamo)), prestamo.soloInteres ? "negrita" : undefined ] ] : [], ...mostrarReciboProximo() && !ocultarSP && !esInteresMoraRecibo ? [ [ esMoraRecibo ? "NUEVA FECHA DE PAGO:" : "PRÓXIMO PAGO:", (() => {
@@ -23435,8 +23434,23 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
       filas.splice(iC + (iP < iC ? 0 : 1), 0, fp);
     }
   }
+  // v1445: "¿Cómo se aplicó tu pago?" = lo que este pago puso en cada cuota
+  const aplicacion = [];
+  if (ultimo && !prestamo.soloInteres && !esMoraRecibo && !esAbonoCapital && !esSoloInteresRecibo && !esPagoInteres && partes.every(p => p && p.aplicarA !== "mora" && p.aplicarA !== "solo_interes" && p.concepto !== "pago_interes")) {
+    const mapaAp = new Map();
+    partes.forEach(p => {
+      if (p.cuota === undefined || p.cuota === null) return;
+      mapaAp.set(p.cuota, (mapaAp.get(p.cuota) || 0) + (Number(p.monto) || 0));
+    });
+    Array.from(mapaAp.keys()).sort((a, b) => a - b).forEach(n => {
+      const m = mapaAp.get(n);
+      if (!(m > 0)) return;
+      aplicacion.push(estaCuotaPagada(prestamo, n) ? "Cuota " + n + ": " + pesos(m) + " (Pagada)" : "Abono a Cuota " + n + ": " + pesos(m));
+    });
+  }
   return {
     filas,
+    aplicacion,
     fechaHora,
     msgPuntual,
     moraRecibo: esMoraRecibo,
@@ -23686,7 +23700,13 @@ function dibujarComprobanteTermico(datos) {
       return p.join("  •  ");
     })()
   } : null;
-  const filas = filasOrig, filasR = cajaMonto ? filasOrig.filter((f, k) => k !== iMonto && k !== iMetodo).map(f => {
+  // v1447: "VALOR PRÓXIMA CUOTA" pasa al final de "¿Cómo se aplicó tu pago?" cuando ese bloque se muestra
+  const iProx = cajaMonto && datos.aplicacion && datos.aplicacion.length ? filasOrig.findIndex(f => f && f[0] === "VALOR PRÓXIMA CUOTA:") : -1;
+  if (iProx >= 0) cajaMonto.proxima = String(filasOrig[iProx][1]);
+  // v1448: "POR CONCEPTO DE" (solo interés, posponer fecha, interés por mora) pasa a la caja, bajo el método de pago
+  const iConc = cajaMonto ? filasOrig.findIndex(f => f && f[0] === "POR CONCEPTO DE:") : -1;
+  if (iConc >= 0) cajaMonto.concepto = String(filasOrig[iConc][1]);
+  const filas = filasOrig, filasR = cajaMonto ? filasOrig.filter((f, k) => k !== iMonto && k !== iMetodo && k !== iProx && k !== iConc).map(f => {
     const m = f && f[0] === "CUOTAS PAGADAS:" ? String(f[1]).match(/^(\d+)\s+de\s+(\d+)$/) : null;
     const falta = m ? Number(m[2]) - Number(m[1]) : 0;
     return falta > 0 ? [ f[0], f[1] + " (Falta " + falta + (falta === 1 ? " cuota)" : " cuotas)") ].concat(f.slice(2)) : f;
@@ -23772,8 +23792,17 @@ function dibujarComprobanteTermico(datos) {
   } else y += cmp ? 27 : 31;
   if (cajaMonto) {
     y += cajaMonto.sub ? 4 : 0;
+    let extraCaja = cajaMonto.concepto ? 18 : 0;
+    cajaMonto.dc = extraCaja;
+    if (datos.aplicacion && datos.aplicacion.length) {
+      const fA = "10.5px " + SANS, maxA = X1 - X0 - 60, uno = datos.aplicacion.join("   +   ");
+      cajaMonto.aplicLineas = ancho(uno, fA) <= maxA ? [ uno ] : datos.aplicacion.map((t, k) => (k ? "+  " : "") + t);
+      extraCaja += 12 + 16 + cajaMonto.aplicLineas.length * 14 + 2 + (cajaMonto.proxima ? 22 : 0);
+      cajaMonto.extra = extraCaja;
+    }
+    cajaMonto.extra = extraCaja;
     plano.push([ "caja", y, cajaMonto ]);
-    y += 76;
+    y += 76 + extraCaja;
   } else plano.push([ "guiones", y ]);
   const yFilasIni = y;
   let trasDoc = false;
@@ -23951,7 +23980,7 @@ function dibujarComprobanteTermico(datos) {
     ctx.fillStyle = TINTA;
     ctx.textAlign = "left";
     if (t === "guiones") guiones(yy, e[2]); else if (t === "caja") {
-      const cj = e[2], bx0 = 46, bx1 = W - 46, bTop = yy + 10, bH = 60;
+      const cj = e[2], bx0 = 46, bx1 = W - 46, bTop = yy + 10, bH = 60 + (cj.extra || 0);
       ctx.save();
       ctx.shadowBlur = 0;
       ctx.shadowColor = "transparent";
@@ -23994,6 +24023,38 @@ function dibujarComprobanteTermico(datos) {
         ctx.font = "10.5px " + SANS;
         ctx.fillStyle = TINTA;
         ctx.fillText(cj.sub, W / 2, bTop + 51, bx1 - bx0 - 10);
+      }
+      const dc = cj.dc || 0;
+      if (cj.concepto) {
+        ctx.textAlign = "left";
+        const fL = "10.5px " + SANS, fV = "bold 10.5px " + SANS, tL = "Por concepto de: ";
+        ctx.font = fL;
+        const wL = ancho(tL, fL), wV = ancho(cj.concepto, fV), x0 = W / 2 - (wL + wV) / 2;
+        ctx.fillStyle = TINTA;
+        ctx.fillText(tL, x0, bTop + 67);
+        ctx.font = fV;
+        ctx.fillText(cj.concepto, x0 + wL, bTop + 67);
+        ctx.textAlign = "center";
+      }
+      if (cj.aplicLineas) {
+        ctx.strokeStyle = "rgba(29,29,29,0.14)";
+        ctx.lineWidth = .8;
+        ctx.beginPath();
+        ctx.moveTo(bx0 + 16, bTop + 62 + dc);
+        ctx.lineTo(bx1 - 16, bTop + 62 + dc);
+        ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.fillStyle = TINTA;
+        ctx.font = "bold 11.5px " + SANS;
+        ctx.fillText("¿CÓMO SE APLICÓ TU PAGO?", W / 2, bTop + 79 + dc);
+        ctx.font = "10.5px " + SANS;
+        ctx.fillStyle = "#4A4F57";
+        cj.aplicLineas.forEach((t, k) => ctx.fillText(t, W / 2, bTop + 94 + dc + k * 14, bx1 - bx0 - 12));
+        if (cj.proxima) {
+          ctx.font = "bold 11px " + SANS;
+          ctx.fillStyle = TINTA;
+          ctx.fillText("Valor próxima cuota: " + cj.proxima, W / 2, bTop + 94 + dc + cj.aplicLineas.length * 14 + 6, bx1 - bx0 - 12);
+        }
       }
       ctx.restore();
     } else if (t === "barras") {
@@ -35656,7 +35717,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1444"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1449"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
