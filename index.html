@@ -8188,6 +8188,24 @@ html body #btn-toggle-estado-cliente .btn-ayuda-i{ top:50% !important; right:14p
 /* v1460: solo interés — cuota de interés pagada en naranja (distinto del verde azulado de cuotas y del azul de abono a capital) */
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-seg.si-int.pagada{ background:linear-gradient(180deg,#FFAB40,#F57C00) !important; background-image:linear-gradient(180deg,#FFAB40,#F57C00) !important; border-color:#C2410C !important; color:#fff !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-seg.si-int.parcial:not(.vencida){ background:linear-gradient(90deg,#F57C00 0,#F57C00 var(--pp),#EDF2F7 var(--pp),#EDF2F7 100%) !important; border-color:#F57C00 !important; color:#2D3748 !important; }
+/* v1462: tarjeta de crédito a SOLO INTERÉS en naranja (principal #D95D00, vibrante #E65100, acento #C2410C) */
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-cab{ background:linear-gradient(135deg,#E36A08 0%,#D95D00 55%,#C2410C 100%) !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-onda path:nth-child(1){ fill:#C2410C !important; opacity:.55; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-av{ background:rgba(120,40,0,.30) !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja:not(.loan-card-vencido){ border-color:#E65100 !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-ic{ color:#C2410C !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-k{ color:#B9825F !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-tot-b .lto-k, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-tot-b .lto-v, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-ha-pagado .lto-hp-k, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-ha-pagado .lto-hp-v{ color:#E65100 !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-tot-b .lto-ic{ color:#C2410C !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-notas{ background:#FFF1E6 !important; border-color:#F6CBA8 !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-notas-tit, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-notas-tit svg{ color:#C2410C !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja .lto-si-badge{ position:absolute; right:14px; bottom:-9px; z-index:5; padding:3px 11px 4px; border-radius:999px; font-size:11.5px; font-weight:800; letter-spacing:.4px; line-height:1.1; color:#fff; text-shadow:0 1px 1px rgba(120,60,0,.35); background:linear-gradient(180deg,#E9B64F,#D4962A); border:1.5px solid #F3CB7C; box-shadow:0 2px 4px rgba(150,70,0,.28); white-space:nowrap; pointer-events:none; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-ic, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-ic svg, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-tot-b .lto-ic, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-tot-b .lto-ic svg{ color:#C2410C !important; stroke:#C2410C !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-k, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-tot-a .lto-k, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-tile .lto-k{ color:#B9825F !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-tot-b .lto-k, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-tot-b .lto-v, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-ha-pagado .lto-hp-k, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-ha-pagado .lto-hp-v{ color:#E65100 !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-notas-tit, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-notas-tit span, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-notas-tit svg{ color:#C2410C !important; stroke:#C2410C !important; }
+/* v1464: etiqueta "A CUOTAS" en el mismo lugar que la de solo interés */
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-cu-badge{ position:absolute; right:14px; bottom:-9px; z-index:5; padding:3px 11px 4px; border-radius:999px; font-size:11.5px; font-weight:800; letter-spacing:.4px; line-height:1.1; color:#fff; text-shadow:0 1px 1px rgba(0,40,40,.35); background:linear-gradient(180deg,#1AA39A,#007A78); border:1.5px solid #7ED3CC; box-shadow:0 2px 4px rgba(0,80,80,.28); white-space:nowrap; pointer-events:none; }
 </style>
 
 </head>
@@ -22550,12 +22568,12 @@ function abrirComprobanteRapidoCliente() {
   const hoyISO = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
   const maxCred = Math.max(activos.length, 1);
   let chips = "";
-  for (let i = 1; i <= maxCred; i++) chips += '<button type="button" class="pr-chip' + (i === 1 ? " on" : "") + '" data-n="' + i + '">' + i + "</button>";
+  for (let i = 1; i <= maxCred; i++) chips += '<button type="button" class="pr-chip' + (i === maxCred ? " on" : "") + '" data-n="' + i + '">' + i + "</button>";
   const ov = document.createElement("div");
   ov.id = "pago-rapido-overlay";
-  ov.innerHTML = '<div class="pr-hoja"><div class="pr-titulo">Comprobante rápido</div>' + '<div class="pr-aviso">Solo genera la imagen. No registra pagos ni cambia tus créditos.</div>' + '<div class="pr-seg"><button type="button" class="pr-tipo on" data-t="pago">Pagar</button><button type="button" class="pr-tipo" data-t="abono">Abonar</button></div>' + '<label class="pr-lbl">Valor recibido</label><input class="pr-input" id="pr-valor" inputmode="numeric" placeholder="$0" autocomplete="off">' + '<label class="pr-lbl">Fecha</label><input class="pr-input" id="pr-fecha" type="date" value="' + hoyISO + '">' + '<label class="pr-lbl">Método de pago</label><select class="pr-input" id="pr-metodo"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option></select>' + '<div id="pr-cred-bloque"><label class="pr-lbl">Créditos pagados</label><div class="pr-chips">' + chips + "</div></div>" + '<div class="pr-pend">Pendiente actual: <b>' + formatearPesos(pendiente) + "</b></div>" + '<div class="pr-acciones"><button type="button" class="pr-cancelar">Cancelar</button><button type="button" class="pr-generar">Generar comprobante</button></div></div>';
+  ov.innerHTML = '<div class="pr-hoja"><div class="pr-titulo">Comprobante rápido</div>' + '<div class="pr-aviso">Solo genera la imagen. No registra pagos ni cambia tus créditos.</div>' + '<div class="pr-seg"><button type="button" class="pr-tipo on" data-t="pago">Pagar</button><button type="button" class="pr-tipo" data-t="abono">Abonar</button></div>' + '<label class="pr-lbl">Valor recibido</label><input class="pr-input" id="pr-valor" inputmode="numeric" placeholder="$0" autocomplete="off">' + '<label class="pr-lbl">Fecha</label><input class="pr-input" id="pr-fecha" type="date" value="' + hoyISO + '">' + '<label class="pr-lbl">Método de pago</label><select class="pr-input" id="pr-metodo"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option><option value="consignacion">Consignación</option></select>' + '<div id="pr-cred-bloque"><label class="pr-lbl">Créditos pagados</label><div class="pr-chips">' + chips + "</div></div>" + '<div class="pr-pend">Pendiente actual: <b>' + formatearPesos(pendiente) + "</b></div>" + '<div class="pr-acciones"><button type="button" class="pr-cancelar">Cancelar</button><button type="button" class="pr-generar">Generar comprobante</button></div></div>';
   document.body.appendChild(ov);
-  let tipo = "pago", nCred = 1;
+  let tipo = "pago", nCred = maxCred;
   const cerrar = () => ov.remove();
   ov.addEventListener("click", e => {
     if (e.target === ov) cerrar();
@@ -22590,8 +22608,22 @@ function abrirComprobanteRapidoCliente() {
     if (tipo === "pago") filas.push([ "CRÉDITOS PAGADOS:", String(nCred) ]);
     filas.push([ "MÉTODO DE PAGO:", nombresMetodoPago[metodo] || (metodo === "transferencia" ? "Transferencia" : "Efectivo") ]);
     filas.push([ "TOTAL PENDIENTE:", formatearPesos(totalPend) ]);
+    // v1466: "¿Cómo se aplicó tu pago?" también en el comprobante rápido (Crédito N: $valor (Pagado))
+    const aplicacionRapida = [];
+    if (tipo === "pago") {
+      let resto = valor;
+      activos.slice(0, nCred).forEach((p, k, arr) => {
+        if (resto <= 0) return;
+        const saldo = Math.round(saldoPendientePrestamo(p));
+        const ultimo = k === arr.length - 1;
+        const aplica = ultimo ? resto : Math.min(resto, saldo);
+        resto -= aplica;
+        aplicacionRapida.push("Crédito " + (k + 1) + ": " + formatearPesos(aplica) + (aplica >= saldo - 1 ? " (Pagado)" : " (Abono)"));
+      });
+    }
     const canvas = dibujarComprobanteTermico({
       filas,
+      aplicacion: aplicacionRapida,
       fechaHora: "",
       msgPuntual: "",
       titulo: tipo === "pago" ? "COMPROBANTE DE PAGO" : "COMPROBANTE DE ABONO",
@@ -23085,9 +23117,9 @@ function crearTarjetaPrestamoDiseno(prestamo, diseno) {
       return `<i class="lto-seg ${estO(c)}${pp ? " parcial" : ""}${prestamo.soloInteres ? " si-int" : ""}" style="--i:${i}${pp ? ";--pp:" + pp + "%" : ""}" data-cuota="${c.numero}" role="button" aria-label="Cuota ${c.numero}">${c.numero}</i>`;
     }).join("") + "</div>" : `<div class="lto-barra"><i style="width:${pct}%"></i></div>`;
     const cardO = document.createElement("div");
-    cardO.className = "card loan-card-full loan-card-" + estadoVisual + " ltd ltd-oceano";
+    cardO.className = "card loan-card-full loan-card-" + estadoVisual + " ltd ltd-oceano" + (prestamo.soloInteres ? " ltd-si-naranja" : "");
     const colorDer = estadoVisual === "vencido" ? "#E5484D" : "#22B863";
-    cardO.innerHTML = `\n        <div class="ltd-cab lto-cab">\n          <svg class="lto-onda" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M71 0H100V38C93 40 78 40 60 36 67 30 69 12 71 0Z" fill="${colorDer}"/><path d="M71 0C69 12 67 30 60 35.5" fill="none" stroke="#B9C0F0" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/><path d="M0 45V36.5C25 33 55 34 100 37V45Z" fill="#fff"/></svg>\n          <div class="lto-cli">\n            <span class="lto-av">${IO.persona}</span>\n            <div class="lto-cli-txt"><div class="lto-cli-k"><span class="lto-av-mini">${IO.persona}</span>Cliente</div><div class="lto-nombre">${nombre}</div>${prestamo.perdida ? '<div class="ltd-perdida-pill">CERRADO CON PÉRDIDA</div>' : prestamo.refinanciado ? '<div class="ltd-perdida-pill ltd-refin-pill">REFINANCIADO</div>' : ""}</div>\n          </div>\n          <div class="lto-cred${nCredito ? "" : " lto-sin-num"} ltk-estado-${estadoVisual}${prestamo.perdida ? " ltk-perdida" : ""}" role="button" title="Ver ticket del crédito"><span class="lto-cred-k">Crédito</span><span class="lto-cred-n"><small>#</small>${nCredito || 1}</span></div>\n        </div>\n        <div class="lto-grid">\n          <div class="lto-tile t1" role="button" aria-label="Ver recibo del crédito"><span class="lto-ic">${IO.monedas}</span><div class="lto-tx"><span class="lto-k">Monto aprobado</span><b class="lto-v">${formatearPesos(prestamo.valor)}</b></div></div>\n          <div class="lto-tile t2" role="button" aria-label="Ver cronograma de pagos"><span class="lto-ic">${IO.cal}</span><div class="lto-tx"><span class="lto-k">Plan de pago</span><b class="lto-v">${planTxt}</b></div></div>\n          <div class="lto-tile t3" role="button" aria-label="Ver plan de pago"><span class="lto-ic">${IO.calok}</span><div class="lto-tx"><span class="lto-k">Fecha inicio</span><b class="lto-v">${fechaIni}</b></div></div>\n          <div class="lto-tile t4"><span class="lto-ic">${IO.freq}</span><div class="lto-tx"><span class="lto-k">Frecuencia</span><b class="lto-pill">${frecuencia}</b></div></div>\n        </div>\n        <div class="lto-tot">\n          <div class="lto-tot-a"><span class="lto-ic">${IO.cal}</span><div class="lto-tx"><span class="lto-k">Próximo pago</span><b class="lto-v">${(() => { const px = proximaCuotaPendiente(prestamo); return px ? formatearFechaCorta(new Date(px.fechaISO)) : "Al día"; })()}</b></div></div>\n          <div class="lto-tot-b"><span class="lto-ic">${IO.billete}</span><div class="lto-tx"><span class="lto-k">Valor cuotas</span><b class="lto-v">${formatearPesos(cuotaRealPrestamo(prestamo))}</b></div></div>\n        </div>\n        <div class="lto-pag" role="button" aria-label="Ver resumen del crédito">\n          <div class="lto-pag-fila"><div class="lto-pag-t"><span class="lto-hp-k">Total a pagar</span><b class="lto-hp-v lto-pag-v">${formatearPesos(prestamo.soloInteres ? totalAPagarTarjetaSoloInteres(prestamo) : totalPagar)}</b></div><div class="lto-ha-pagado"><span class="lto-hp-k">Ha pagado</span><b class="lto-hp-v">${formatearPesos(abonado)}</b></div><div class="lto-pag-t lto-pag-d"><span class="lto-hp-k">Debe</span><b class="lto-hp-v lto-pag-v">${formatearPesos(saldo)}</b></div></div>\n          ${segsO}\n        </div>\n        <div class="lto-notas">\n          <div class="lto-notas-tit">${IO.nota}<span>Notas</span></div>\n          <div class="ltd-nota-slot"><div class="loan-note"></div></div>\n        </div>`;
+    cardO.innerHTML = `\n        <div class="ltd-cab lto-cab">\n          <svg class="lto-onda" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M71 0H100V38C93 40 78 40 60 36 67 30 69 12 71 0Z" fill="${colorDer}"/><path d="M71 0C69 12 67 30 60 35.5" fill="none" stroke="#B9C0F0" stroke-width="1.4" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".9"/><path d="M0 45V36.5C25 33 55 34 100 37V45Z" fill="#fff"/></svg>\n          <div class="lto-cli">\n            <span class="lto-av">${IO.persona}</span>\n            <div class="lto-cli-txt"><div class="lto-cli-k"><span class="lto-av-mini">${IO.persona}</span>Cliente</div><div class="lto-nombre">${nombre}</div>${prestamo.perdida ? '<div class="ltd-perdida-pill">CERRADO CON PÉRDIDA</div>' : prestamo.refinanciado ? '<div class="ltd-perdida-pill ltd-refin-pill">REFINANCIADO</div>' : ""}</div>\n          </div>\n          <div class="lto-cred${nCredito ? "" : " lto-sin-num"} ltk-estado-${estadoVisual}${prestamo.perdida ? " ltk-perdida" : ""}" role="button" title="Ver ticket del crédito"><span class="lto-cred-k">Crédito</span><span class="lto-cred-n"><small>#</small>${nCredito || 1}</span></div>${prestamo.soloInteres ? '<span class="lto-si-badge">SOLO INTERÉS</span>' : '<span class="lto-cu-badge">A CUOTAS</span>'}\n        </div>\n        <div class="lto-grid">\n          <div class="lto-tile t1" role="button" aria-label="Ver recibo del crédito"><span class="lto-ic">${IO.monedas}</span><div class="lto-tx"><span class="lto-k">Monto aprobado</span><b class="lto-v">${formatearPesos(prestamo.valor)}</b></div></div>\n          <div class="lto-tile t2" role="button" aria-label="Ver cronograma de pagos"><span class="lto-ic">${IO.cal}</span><div class="lto-tx"><span class="lto-k">Plan de pago</span><b class="lto-v">${planTxt}</b></div></div>\n          <div class="lto-tile t3" role="button" aria-label="Ver plan de pago"><span class="lto-ic">${IO.calok}</span><div class="lto-tx"><span class="lto-k">Fecha inicio</span><b class="lto-v">${fechaIni}</b></div></div>\n          <div class="lto-tile t4"><span class="lto-ic">${IO.freq}</span><div class="lto-tx"><span class="lto-k">Frecuencia</span><b class="lto-pill">${frecuencia}</b></div></div>\n        </div>\n        <div class="lto-tot">\n          <div class="lto-tot-a"><span class="lto-ic">${IO.cal}</span><div class="lto-tx"><span class="lto-k">Próximo pago</span><b class="lto-v">${(() => { const px = proximaCuotaPendiente(prestamo); return px ? formatearFechaCorta(new Date(px.fechaISO)) : "Al día"; })()}</b></div></div>\n          <div class="lto-tot-b"><span class="lto-ic">${IO.billete}</span><div class="lto-tx"><span class="lto-k">Valor cuotas</span><b class="lto-v">${formatearPesos(cuotaRealPrestamo(prestamo))}</b></div></div>\n        </div>\n        <div class="lto-pag" role="button" aria-label="Ver resumen del crédito">\n          <div class="lto-pag-fila"><div class="lto-pag-t"><span class="lto-hp-k">Total a pagar</span><b class="lto-hp-v lto-pag-v">${formatearPesos(prestamo.soloInteres ? totalAPagarTarjetaSoloInteres(prestamo) : totalPagar)}</b></div><div class="lto-ha-pagado"><span class="lto-hp-k">Ha pagado</span><b class="lto-hp-v">${formatearPesos(abonado)}</b></div><div class="lto-pag-t lto-pag-d"><span class="lto-hp-k">Debe</span><b class="lto-hp-v lto-pag-v">${formatearPesos(saldo)}</b></div></div>\n          ${segsO}\n        </div>\n        <div class="lto-notas">\n          <div class="lto-notas-tit">${IO.nota}<span>Notas</span></div>\n          <div class="ltd-nota-slot"><div class="loan-note"></div></div>\n        </div>`;
     if (estadoVisual === "vencido") {
       const diasMoraAlerta = diasMoraYAnticipadoPrestamo(prestamo).mora;
       if (diasMoraAlerta > 0) {
@@ -23474,6 +23506,7 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
     aplicacion,
     cuotaNormal,
     conceptoCaja,
+    soloInteres: !!prestamo.soloInteres,
     fechaHora,
     msgPuntual,
     moraRecibo: esMoraRecibo,
@@ -23746,6 +23779,8 @@ function dibujarComprobanteTermico(datos) {
   // v1448: "POR CONCEPTO DE" (solo interés, posponer fecha, interés por mora) pasa a la caja, bajo el método de pago
   const iConc = cajaMonto ? filasOrig.findIndex(f => f && f[0] === "POR CONCEPTO DE:") : -1;
   if (iConc >= 0) cajaMonto.concepto = String(filasOrig[iConc][1]); else if (cajaMonto && datos.conceptoCaja) cajaMonto.concepto = datos.conceptoCaja;
+  // v1463: comprobante de crédito a solo interés → píldora, valor y concepto en naranja
+  if (cajaMonto && datos.soloInteres) cajaMonto.naranja = true;
   const filas = filasOrig, filasR = cajaMonto ? filasOrig.filter((f, k) => k !== iMonto && k !== iMetodo && k !== iProx && k !== iConc).map(f => {
     const m = f && f[0] === "CUOTAS PAGADAS:" ? String(f[1]).match(/^(\d+)\s+de\s+(\d+)$/) : null;
     const falta = m ? Number(m[2]) - Number(m[1]) : 0;
@@ -24035,7 +24070,7 @@ function dibujarComprobanteTermico(datos) {
       const wTxt = ancho(cj.etiqueta, ctx.font), pw = wTxt + 34, ph = 18, px0 = (W - pw) / 2;
       ctx.beginPath();
       ctx.roundRect ? ctx.roundRect(px0, bTop - ph / 2, pw, ph, ph / 2) : ctx.rect(px0, bTop - ph / 2, pw, ph);
-      ctx.fillStyle = "#0B5A47";
+      ctx.fillStyle = cj.naranja ? "#E65100" : "#0B5A47";
       ctx.fill();
       ctx.strokeStyle = "#FFFFFF";
       ctx.lineWidth = 1.7;
@@ -24056,7 +24091,7 @@ function dibujarComprobanteTermico(datos) {
         fm = "bold " + pm + "px " + SANS;
       }
       ctx.font = fm;
-      ctx.fillStyle = "#0B5A47";
+      ctx.fillStyle = cj.naranja ? "#E65100" : "#0B5A47";
       ctx.textAlign = "center";
       ctx.fillText(cj.monto, W / 2, bTop + 35);
       if (cj.sub) {
@@ -24073,6 +24108,7 @@ function dibujarComprobanteTermico(datos) {
         ctx.fillStyle = TINTA;
         ctx.fillText(tL, x0, bTop + 67);
         ctx.font = fV;
+        if (cj.naranja) ctx.fillStyle = "#E65100";
         ctx.fillText(cj.concepto, x0 + wL, bTop + 67);
         ctx.textAlign = "center";
       }
@@ -35758,7 +35794,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1461"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1466"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
