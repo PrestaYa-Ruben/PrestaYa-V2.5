@@ -8206,6 +8206,12 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detal
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-notas-tit, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-notas-tit span, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano.ltd-si-naranja.ltd-si-naranja .lto-notas-tit svg{ color:#C2410C !important; stroke:#C2410C !important; }
 /* v1464: etiqueta "A CUOTAS" en el mismo lugar que la de solo interés */
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detalle-cliente,#diseno-tarjeta-opciones) .card.loan-card-full.ltd.ltd-oceano .lto-cu-badge{ position:absolute; right:14px; bottom:-9px; z-index:5; padding:3px 11px 4px; border-radius:999px; font-size:11.5px; font-weight:800; letter-spacing:.4px; line-height:1.1; color:#fff; text-shadow:0 1px 1px rgba(0,40,40,.35); background:linear-gradient(180deg,#1AA39A,#007A78); border:1.5px solid #7ED3CC; box-shadow:0 2px 4px rgba(0,80,80,.28); white-space:nowrap; pointer-events:none; }
+/* v1467: el aviso de confirmación respeta los saltos de línea */
+#confirm-modal-mensaje{ white-space:pre-line; text-align:left; }
+/* v1468: solo interés — cuota pagada en rojo (como el recargo) */
+html body #screen-detalle-prestamo #pagos-lista .pago-item.si-int{ background:#FDECEC !important; border-color:#EFB4B4 !important; }
+html body #screen-detalle-prestamo #pagos-lista .pago-item.si-int .pago-meta .pago-pagada-el{ color:inherit !important; font-weight:inherit !important; letter-spacing:normal !important; }
+html body #screen-detalle-prestamo #pagos-lista .pago-item.si-int .pago-meta .recargo-label{ color:var(--danger) !important; font-weight:700 !important; }
 </style>
 
 </head>
@@ -20221,6 +20227,16 @@ btnGuardarPrestamo.addEventListener("click", () => {
   function continuarGuardado() {
     ejecutarGuardadoPrestamo(datos, plan, totalAPagar, cuotaMostrada);
   }
+  // v1467: aviso antes de pasar a solo interés un crédito a cuotas que ya tiene pagos
+  if (prestamoEditandoId !== null && datos.soloInteres) {
+    const previo = prestamosGuardados.find(p => p.id === prestamoEditandoId);
+    if (previo && !previo.soloInteres && (previo.pagos || []).length) {
+      const capDentro = (previo.pagos || []).filter(x => x && x.aplicarA !== "mora").reduce((t, x) => t + (Number(x.capitalPagado) || 0), 0);
+      const capPend = Math.max((datos.valor || 0) - capDentro, 0);
+      mostrarConfirmacion("Pasar a solo interés", "Este crédito se creó a cuotas y ya tiene pagos. Al pasarlo a solo interés:\n\n" + "• Se conservan todos los pagos y comprobantes.\n" + "• Las cuotas futuras del plan se eliminan. Las ya pagadas pasan a ser “Interés pagado”.\n" + "• El capital que venía dentro de las cuotas pagadas (" + formatearPesos(capDentro) + ") cuenta como capital devuelto: el capital pendiente quedaría en " + formatearPesos(capPend) + ".\n" + "• El valor de cada cuota pagada se recalcula como interés sobre el capital; la diferencia con lo que el cliente pagó se descuenta del saldo.\n\n" + "Al guardar podrás deshacer el cambio.", "Sí, pasar a solo interés", continuarGuardado);
+      return;
+    }
+  }
   if (prestamoEditandoId === null) {
     const ruta = clienteEnDetalle.ruta || "";
     const presupuesto = obtenerPresupuestosRuta()[ruta] || 0;
@@ -25630,8 +25646,10 @@ function renderizarListaPagos(prestamo) {
     const esAbono = pago.aplicarA === "abono";
     const esAbonoParcial = !esRecargoMora && !esAbono && !completanCuota.has(pago.id);
     const item = document.createElement("div");
-    item.className = "pago-item pago-item-clickable" + (esRecargoMora ? " recargo" : "") + (esAbono || esAbonoParcial ? " abono" : "");
-    item.innerHTML = `\n        <div class="cuota-numero${esRecargoMora ? " recargo" : ""}${esAbono || esAbonoParcial ? " abono" : ""}">${esRecargoMora ? "R" : esAbono || esAbonoParcial ? "A" : pago.cuota}</div>\n        <div class="cuota-info">\n          <div class="pago-monto">${formatearPesos(pago.monto)}</div>\n          <div class="pago-meta">${pago.aplicarA === "capital" ? '<span class="abono-label">Abono a capital</span> · ' + formatearFechaCorta(new Date(pago.fecha)) : esAbonoParcial ? '<span class="abono-label">Abono a cuota ' + pago.cuota + "</span> · " + formatearFechaCorta(new Date(pago.fecha)) : (esRecargoMora ? '<span class="recargo-label">Recargo</span>' : esAbono ? '<span class="abono-label">Abono</span>' : "Cuota " + pago.cuota) + ' · <span class="pago-pagada-el">Pagada el ' + formatearFechaCorta(new Date(pago.fecha)) + "</span>"}</div>\n          ${!esRecargoMora && !esAbono ? `<div class="pago-desglose"><span class="pago-desglose-capital">Capital: ${formatearPesos(pago.capitalPagado || 0)}</span><span class="pago-desglose-interes">Interés: ${formatearPesos(pago.interesPagado || 0)}</span></div>` : ""}\n          ${pago.nota ? `<div class="pago-nota"></div>` : ""}\n        </div>\n        <div class="cuota-accion mas" role="button" aria-label="Más opciones">\n          ${iconoMasVerticalMini()}\n        </div>\n      `;
+    // v1468: en solo interés la cuota pagada se ve en rojo y dice "Interés N"
+    const esInteresSI = !!prestamo.soloInteres && !esRecargoMora && !esAbono && !esAbonoParcial && pago.aplicarA !== "capital";
+    item.className = "pago-item pago-item-clickable" + (esRecargoMora ? " recargo" : "") + (esAbono || esAbonoParcial ? " abono" : "") + (esInteresSI ? " si-int" : "");
+    item.innerHTML = `\n        <div class="cuota-numero${esRecargoMora ? " recargo" : ""}${esAbono || esAbonoParcial ? " abono" : ""}${esInteresSI ? " recargo" : ""}">${esRecargoMora ? "R" : esAbono || esAbonoParcial ? "A" : pago.cuota}</div>\n        <div class="cuota-info">\n          <div class="pago-monto">${formatearPesos(pago.monto)}</div>\n          <div class="pago-meta">${pago.aplicarA === "capital" ? '<span class="abono-label">Abono a capital</span> · ' + formatearFechaCorta(new Date(pago.fecha)) : esAbonoParcial ? '<span class="abono-label">Abono a cuota ' + pago.cuota + "</span> · " + formatearFechaCorta(new Date(pago.fecha)) : (esRecargoMora ? '<span class="recargo-label">Recargo</span>' : esAbono ? '<span class="abono-label">Abono</span>' : esInteresSI ? '<span class="recargo-label">Interés ' + pago.cuota + "</span>" : "Cuota " + pago.cuota) + ' · <span class="pago-pagada-el">Pagada el ' + formatearFechaCorta(new Date(pago.fecha)) + "</span>"}</div>\n          ${!esRecargoMora && !esAbono ? `<div class="pago-desglose"><span class="pago-desglose-capital">Capital: ${formatearPesos(pago.capitalPagado || 0)}</span><span class="pago-desglose-interes">Interés: ${formatearPesos(pago.interesPagado || 0)}</span></div>` : ""}\n          ${pago.nota ? `<div class="pago-nota"></div>` : ""}\n        </div>\n        <div class="cuota-accion mas" role="button" aria-label="Más opciones">\n          ${iconoMasVerticalMini()}\n        </div>\n      `;
     if (pago.nota) {
       item.querySelector(".pago-nota").textContent = pago.nota;
     }
@@ -35794,7 +35812,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1466"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1468"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
