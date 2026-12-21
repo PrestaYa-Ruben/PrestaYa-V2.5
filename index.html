@@ -9997,6 +9997,22 @@ html body #screen-detalle-prestamo #pagos-lista .pago-item.si-int .pago-meta .re
         <textarea class="field-input field-textarea" id="input-nota-abono" rows="2"></textarea>
       </div>
 
+      <div id="bloque-descuento-abono" style="display:none;">
+        <hr class="loan-divider">
+        <div class="mora-toggle-row sin-margen">
+          <div class="mora-toggle-text">
+            <div class="mora-toggle-title">Descuento de intereses</div>
+            <div class="mora-toggle-subtitle" id="sub-descuento-abono">No cobrar parte del interés pendiente</div>
+          </div>
+          <button type="button" class="toggle-switch" id="toggle-descuento-abono" role="switch" aria-checked="false" aria-label="Aplicar descuento de intereses"></button>
+        </div>
+        <div class="form-field sin-margen" id="campos-descuento-abono" style="display:none;">
+          <label class="field-label" for="input-descuento-abono">Valor del descuento</label>
+          <input class="field-input" id="input-descuento-abono" type="text" inputmode="numeric" placeholder="$0" autocomplete="off">
+          <button type="button" class="add-note-btn" id="btn-descuento-todo-interes" style="margin-top:8px;"><span>Descontar todo el interés pendiente</span></button>
+        </div>
+      </div>
+
       <hr class="loan-divider">
 
       
@@ -10044,6 +10060,7 @@ html body #screen-detalle-prestamo #pagos-lista .pago-item.si-int .pago-meta .re
       <div class="resumen-final-abono" id="resumen-final-abono">
         <div class="rfa-titulo">Resumen del abono</div>
         <div class="rfa-fila"><span>Fecha de abono</span><b id="rfa-fecha">—</b></div>
+        <div class="rfa-fila" id="rfa-fila-desc" style="display:none;"><span>Descuento de intereses</span><b id="rfa-desc">$0</b></div>
         <div class="rfa-fila"><span>Valor abonado</span><b id="rfa-valor">$0</b></div>
         <div class="rfa-fila"><span>Abono aplicado a</span><b id="rfa-aplicado">—</b></div>
         <div class="rfa-fila"><span>Número de cuota</span><b id="rfa-cuota">—</b></div>
@@ -18230,7 +18247,9 @@ function sincronizarPrestamoSoloInteres(prestamo) {
     for (let i = plan.length - 1; i >= 0; i--) {
       const c = plan[i];
       if (diaLocalSoloInteres(c.fechaISO) <= diaSaldo) continue;
-      if (tienePagosDeInteresSoloInteres(prestamo, c.numero) || descuentoDeCuota(prestamo, c.numero) > 0) continue;
+      // v1469: un pago solo de capital atado a la cuota no la protege; solo cuenta si ya se pagó interés en ella
+      const interesYaPagadoCuota = pagosDe(prestamo).filter(p => p.cuota === c.numero && p.aplicarA !== "mora").reduce((t, p) => t + (p.interesPagado || 0), 0);
+      if (interesYaPagadoCuota > SI_TOLERANCIA || descuentoDeCuota(prestamo, c.numero) > 0) continue;
       if (tieneAlgunPagoAtadoSoloInteres(prestamo, c.numero) || plan.length === 1) {
         c.capital = 0;
         c.interes = 0;
@@ -23523,6 +23542,7 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
     cuotaNormal,
     conceptoCaja,
     soloInteres: !!prestamo.soloInteres,
+    descuentoInteres: (partes.find(x => x && x.descuentoInteres) || {}).descuentoInteres || 0,
     fechaHora,
     msgPuntual,
     moraRecibo: esMoraRecibo,
@@ -23797,6 +23817,7 @@ function dibujarComprobanteTermico(datos) {
   if (iConc >= 0) cajaMonto.concepto = String(filasOrig[iConc][1]); else if (cajaMonto && datos.conceptoCaja) cajaMonto.concepto = datos.conceptoCaja;
   // v1463: comprobante de crédito a solo interés → píldora, valor y concepto en naranja
   if (cajaMonto && datos.soloInteres) cajaMonto.naranja = true;
+  if (cajaMonto && datos.descuentoInteres) cajaMonto.descuento = "Descuento de intereses: " + formatearPesos(datos.descuentoInteres);
   const filas = filasOrig, filasR = cajaMonto ? filasOrig.filter((f, k) => k !== iMonto && k !== iMetodo && k !== iProx && k !== iConc).map(f => {
     const m = f && f[0] === "CUOTAS PAGADAS:" ? String(f[1]).match(/^(\d+)\s+de\s+(\d+)$/) : null;
     const falta = m ? Number(m[2]) - Number(m[1]) : 0;
@@ -23883,7 +23904,7 @@ function dibujarComprobanteTermico(datos) {
   } else y += cmp ? 27 : 31;
   if (cajaMonto) {
     y += cajaMonto.sub ? 4 : 0;
-    let extraCaja = cajaMonto.concepto ? 18 : 0;
+    let extraCaja = (cajaMonto.concepto ? 18 : 0) + (cajaMonto.descuento ? 15 : 0);
     cajaMonto.dc = extraCaja;
     if (datos.aplicacion && datos.aplicacion.length) {
       const fA = "10.5px " + SANS, maxA = X1 - X0 - 60, uno = datos.aplicacion.join("   +   ");
@@ -24127,6 +24148,12 @@ function dibujarComprobanteTermico(datos) {
         if (cj.naranja) ctx.fillStyle = "#E65100";
         ctx.fillText(cj.concepto, x0 + wL, bTop + 67);
         ctx.textAlign = "center";
+      }
+      if (cj.descuento) {
+        ctx.textAlign = "center";
+        ctx.font = "bold 10.5px " + SANS;
+        ctx.fillStyle = "#B45309";
+        ctx.fillText(cj.descuento, W / 2, bTop + 67 + (cj.concepto ? 16 : 0), bx1 - bx0 - 12);
       }
       if (cj.aplicLineas) {
         ctx.strokeStyle = "rgba(29,29,29,0.14)";
@@ -26156,6 +26183,96 @@ toggleCompartirAbono.addEventListener("click", () => {
   toggleCompartirAbono.setAttribute("aria-checked", String(compartirAlGuardarAbono));
 });
 
+// v1470: descuento de intereses desde "Agregar abono" (solo interés)
+function interesPendienteDescontableSI(prestamo) {
+  if (!prestamo || !prestamo.soloInteres) return 0;
+  return Math.max(0, Math.round((prestamo.plan || []).filter(c => !estaCuotaPagada(prestamo, c.numero)).reduce((t, c) => t + Math.max(0, (c.total || 0) - sumaAbonadaCuota(prestamo, c.numero)), 0)));
+}
+
+function aplicarDescuentoInteresSI(prestamo, valor, motivo) {
+  const plan = prestamo.plan || [];
+  const disponible = c => Math.max(0, (c.total || 0) - sumaAbonadaCuota(prestamo, c.numero));
+  const pendientes = plan.filter(c => !estaCuotaPagada(prestamo, c.numero));
+  let restante = valor;
+  const afectadas = [];
+  for (let i = pendientes.length - 1; i >= 0 && restante > 0; i--) {
+    const c = pendientes[i];
+    const quitar = Math.min(restante, disponible(c));
+    if (quitar <= 0) continue;
+    const dI = Math.min(quitar, c.interes);
+    c.interes -= dI;
+    const dC = quitar - dI;
+    c.capital -= dC;
+    c.total = c.capital + c.interes;
+    afectadas.push({ cuota: c.numero, monto: quitar, interes: dI, capital: dC });
+    restante -= quitar;
+  }
+  if (!prestamo.descuentos) prestamo.descuentos = [];
+  prestamo.descuentos.push({
+    id: "desc_" + Date.now(),
+    monto: valor,
+    motivo: motivo || "Descuento de intereses",
+    cuota: afectadas.length ? afectadas[0].cuota : plan[plan.length - 1].numero,
+    cuotas: afectadas,
+    fecha: (new Date).toISOString()
+  });
+  return afectadas;
+}
+
+function descuentoAbonoActivo() {
+  const t = document.getElementById("toggle-descuento-abono");
+  return !!(t && t.classList.contains("on"));
+}
+
+function valorDescuentoAbono() {
+  return descuentoAbonoActivo() ? numeroDesdeCampo(document.getElementById("input-descuento-abono").value) : 0;
+}
+
+function actualizarDescuentoAbonoUI() {
+  const v = valorDescuentoAbono();
+  const f = document.getElementById("rfa-fila-desc");
+  if (f) {
+    f.style.display = v > 0 ? "" : "none";
+    document.getElementById("rfa-desc").textContent = "−" + formatearPesos(v);
+  }
+}
+
+function prepararDescuentoAbono(prestamo) {
+  const bloque = document.getElementById("bloque-descuento-abono");
+  const t = document.getElementById("toggle-descuento-abono");
+  const maxI = interesPendienteDescontableSI(prestamo);
+  t.classList.remove("on", "toggle-verde");
+  t.setAttribute("aria-checked", "false");
+  document.getElementById("campos-descuento-abono").style.display = "none";
+  document.getElementById("input-descuento-abono").value = "";
+  document.getElementById("sub-descuento-abono").textContent = "Interés pendiente: " + formatearPesos(maxI) + " · no se cobra";
+  bloque.style.display = prestamo.soloInteres && maxI > 0 ? "" : "none";
+  actualizarDescuentoAbonoUI();
+}
+
+document.getElementById("toggle-descuento-abono").addEventListener("click", () => {
+  const t = document.getElementById("toggle-descuento-abono");
+  const on = !t.classList.contains("on");
+  t.classList.toggle("on", on);
+  t.classList.toggle("toggle-verde", on);
+  t.setAttribute("aria-checked", String(on));
+  document.getElementById("campos-descuento-abono").style.display = on ? "" : "none";
+  if (on) document.getElementById("input-descuento-abono").focus();
+  actualizarDescuentoAbonoUI();
+});
+
+document.getElementById("input-descuento-abono").addEventListener("input", e => {
+  const n = numeroDesdeCampo(e.target.value);
+  e.target.value = n > 0 ? formatearMiles(n) : "";
+  actualizarDescuentoAbonoUI();
+});
+
+document.getElementById("btn-descuento-todo-interes").addEventListener("click", () => {
+  if (!prestamoEnDetalle) return;
+  document.getElementById("input-descuento-abono").value = formatearMiles(interesPendienteDescontableSI(prestamoEnDetalle));
+  actualizarDescuentoAbonoUI();
+});
+
 function abrirAgregarAbono(prestamo, numeroCuotaPreseleccionada) {
   const clienteDelPrestamo = clientesGuardados.find(c => c.id === prestamo.clienteId);
   if (clienteDelPrestamo && clienteDelPrestamo.estadoCliente === "inhabilitado") {
@@ -26204,6 +26321,7 @@ function abrirAgregarAbono(prestamo, numeroCuotaPreseleccionada) {
     inputValorAbono.value = formatearMiles(Math.round(capitalPendienteSoloInteres(prestamo)));
   }
   actualizarPantallaAbono();
+  prepararDescuentoAbono(prestamo);
   screenDetallePrestamo.style.display = "none";
   bottomNav.style.display = "none";
   screenAgregarAbono.style.display = "block";
@@ -26228,7 +26346,8 @@ btnGuardarAbono.addEventListener("click", async () => {
   const cuotaInicial = cuotaSeleccionadaAbono();
   if (!cuotaInicial) return;
   const valorIngresado = numeroDesdeCampo(inputValorAbono.value);
-  if (valorIngresado <= 0) {
+  const valorDesc = valorDescuentoAbono();
+  if (valorIngresado <= 0 && !(valorDesc > 0)) {
     alert("Escribe el valor del abono.");
     inputValorAbono.focus();
     return;
@@ -26237,10 +26356,31 @@ btnGuardarAbono.addEventListener("click", async () => {
   if (indice === -1) return;
   if (!prestamosGuardados[indice].pagos) prestamosGuardados[indice].pagos = [];
   const modo = modoAplicarSel();
-  if (prestamosGuardados[indice].soloInteres && modo !== "mora") {
-    const exceso = excesoAbonoSoloInteres(prestamosGuardados[indice], valorIngresado, modo);
+  // v1470: validar el descuento y guardar copia para poder deshacer
+  let copiaAntesDescuentoAbono = null;
+  if (valorDesc > 0) {
+    const maxDesc = interesPendienteDescontableSI(prestamosGuardados[indice]);
+    if (valorDesc > maxDesc) {
+      alert("El descuento no puede ser mayor al interés pendiente (" + formatearPesos(maxDesc) + ").");
+      document.getElementById("input-descuento-abono").focus();
+      return;
+    }
+    const cliDesc = clientesGuardados.find(c => c.id === prestamosGuardados[indice].clienteId) || null;
+    copiaAntesDescuentoAbono = {
+      prestamoId: prestamosGuardados[indice].id,
+      prestamo: JSON.parse(JSON.stringify(prestamosGuardados[indice])),
+      cliente: cliDesc ? JSON.parse(JSON.stringify(cliDesc)) : null
+    };
+  }
+  if (prestamosGuardados[indice].soloInteres && modo !== "mora" && valorIngresado > 0) {
+    let baseExceso = prestamosGuardados[indice];
+    if (valorDesc > 0) {
+      baseExceso = JSON.parse(JSON.stringify(baseExceso));
+      aplicarDescuentoInteresSI(baseExceso, valorDesc, "");
+    }
+    const exceso = excesoAbonoSoloInteres(baseExceso, valorIngresado, modo);
     if (exceso > SI_TOLERANCIA) {
-      alert("El valor excede lo que debe en " + formatearPesos(exceso) + '. Lo máximo en "' + (nombresAplicarA[modo] || modo) + '" es ' + formatearPesos(deudaSegunModoSoloInteres(prestamosGuardados[indice], modo)) + ".");
+      alert("El valor excede lo que debe en " + formatearPesos(exceso) + '. Lo máximo en "' + (nombresAplicarA[modo] || modo) + '" es ' + formatearPesos(deudaSegunModoSoloInteres(baseExceso, modo)) + ".");
       inputValorAbono.focus();
       return;
     }
@@ -26250,7 +26390,10 @@ btnGuardarAbono.addEventListener("click", async () => {
   const nota = inputNotaAbono.value.trim();
   const conceptoSel = esInteresMoraSel() ? "interes_mora" : ((document.getElementById("select-concepto-abono") || {}).value || "").replace("auto", "");
   const pagosCreados = [];
-  if (modo === "mora") {
+  if (valorDesc > 0) aplicarDescuentoInteresSI(prestamosGuardados[indice], valorDesc, "");
+  if (valorIngresado <= 0) {
+    // v1470: solo descuento, sin abono
+  } else if (modo === "mora") {
     const nuevoPago = {
       id: Date.now(),
       cuota: cuotaInicial.numero,
@@ -26303,6 +26446,7 @@ btnGuardarAbono.addEventListener("click", async () => {
       pagosCreados.push(nuevoPago);
     }
   }
+  if (valorDesc > 0 && pagosCreados[0]) pagosCreados[0].descuentoInteres = valorDesc;
   const todasPagadas = prestamosGuardados[indice].soloInteres ? (sincronizarPrestamoSoloInteres(prestamosGuardados[indice]), 
   prestamoSoloInteresSaldado(prestamosGuardados[indice])) : prestamosGuardados[indice].plan.every(c => estaCuotaPagada(prestamosGuardados[indice], c.numero));
   prestamosGuardados[indice].estado = todasPagadas || cerradoSinCobro(prestamosGuardados[indice]) ? "finalizado" : "activo";
@@ -26323,7 +26467,7 @@ btnGuardarAbono.addEventListener("click", async () => {
   actualizarGananciasDashboard();
   mostrarCheckExito();
   let datosComprobanteAbono = null;
-  if (compartirAlGuardarAbono) {
+  if (compartirAlGuardarAbono && pagosCreados.length) {
     const prestamoActualizado = prestamosGuardados[indice];
     const primerPago = pagosCreados[0];
     const cuotaImagen = (prestamoActualizado.plan || []).find(c => c.numero === primerPago.cuota) || cuotaInicial;
@@ -26340,6 +26484,7 @@ btnGuardarAbono.addEventListener("click", async () => {
   }
   cerrarAgregarAbono();
   if (datosComprobanteAbono) abrirMenuAbonoRegistrado(datosComprobanteAbono);
+  if (copiaAntesDescuentoAbono) mostrarDeshacerDescuento(copiaAntesDescuentoAbono, valorDesc, valorIngresado > 0 ? "Descuento de " + formatearPesos(valorDesc) + " y abono aplicados" : null);
 });
 
 const btnVistaPreviaAbono = document.getElementById("btn-vista-previa-abono");
@@ -26363,15 +26508,25 @@ function canvasVistaPreviaAbono() {
   const real = prestamosGuardados.find(p => p.id === prestamoEnDetalle.id);
   if (!real) return null;
   const modo = modoAplicarSel();
+  // v1471: la vista previa también aplica el descuento de intereses
+  const valorDescPrev = valorDescuentoAbono();
+  const copia = JSON.parse(JSON.stringify(real));
+  if (valorDescPrev > 0) {
+    const maxDescPrev = interesPendienteDescontableSI(real);
+    if (valorDescPrev > maxDescPrev) {
+      alert("El descuento no puede ser mayor al interés pendiente (" + formatearPesos(maxDescPrev) + ").");
+      return null;
+    }
+    aplicarDescuentoInteresSI(copia, valorDescPrev, "");
+  }
   if (real.soloInteres && modo !== "mora") {
-    const exceso = excesoAbonoSoloInteres(real, valorIngresado, modo);
+    const exceso = excesoAbonoSoloInteres(copia, valorIngresado, modo);
     if (exceso > SI_TOLERANCIA) {
-      alert("El valor excede lo que debe en " + formatearPesos(exceso) + '. Lo máximo en "' + (nombresAplicarA[modo] || modo) + '" es ' + formatearPesos(deudaSegunModoSoloInteres(real, modo)) + ".");
+      alert("El valor excede lo que debe en " + formatearPesos(exceso) + '. Lo máximo en "' + (nombresAplicarA[modo] || modo) + '" es ' + formatearPesos(deudaSegunModoSoloInteres(copia, modo)) + ".");
       inputValorAbono.focus();
       return null;
     }
   }
-  const copia = JSON.parse(JSON.stringify(real));
   if (!copia.pagos) copia.pagos = [];
   const fechaISO = new Date(inputFechaAbono.value + "T00:00:00").toISOString();
   const metodo = selectMetodoPago.value, nota = inputNotaAbono.value.trim();
@@ -26421,6 +26576,7 @@ function canvasVistaPreviaAbono() {
       concepto: conceptoSel
     });
   }
+  if (valorDescPrev > 0 && virtuales[0]) virtuales[0].descuentoInteres = valorDescPrev;
   virtuales.forEach(v => copia.pagos.push(v));
   let saldado;
   if (copia.soloInteres) {
@@ -29173,9 +29329,9 @@ function ocultarDeshacerDescuento() {
   copiaParaDeshacerDescuento = null;
 }
 
-function mostrarDeshacerDescuento(copia, valor) {
+function mostrarDeshacerDescuento(copia, valor, texto) {
   copiaParaDeshacerDescuento = copia;
-  document.getElementById("deshacer-descuento-texto").textContent = "Descuento de " + formatearPesos(valor) + " aplicado";
+  document.getElementById("deshacer-descuento-texto").textContent = texto || "Descuento de " + formatearPesos(valor) + " aplicado";
   toastDeshacerDescuento.classList.add("visible");
   clearTimeout(temporizadorDeshacerDescuento);
   temporizadorDeshacerDescuento = setTimeout(ocultarDeshacerDescuento, SEGUNDOS_DESHACER_DESCUENTO * 1e3);
@@ -35812,7 +35968,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1468"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1471"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
