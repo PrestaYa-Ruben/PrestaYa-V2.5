@@ -7910,8 +7910,10 @@ html body .bottom-nav #pagan-hoy-badge{ font-weight:500 !important; letter-spaci
 .seg-metodo{ display:flex; gap:8px; }
 .seg-metodo-btn{ flex:1; height:46px; border-radius:12px; border:1.5px solid #D5DAE8; background:#fff; color:#4A5272; font-size:16px; font-weight:600; font-family:inherit; -webkit-tap-highlight-color:transparent; }
 .seg-metodo-btn:active{ transform:scale(.97); }
+.seg-metodo{ gap:6px; }
+.seg-metodo-btn{ padding:0 2px; font-size:14.5px; min-width:0; white-space:nowrap; }
 .seg-metodo-btn.activo[data-m="efectivo"]{ background:linear-gradient(135deg,#3E9E61,#186634); border-color:#186634; color:#fff; }
-.seg-metodo-btn.activo[data-m="transferencia"]{ background:linear-gradient(135deg,#8B7CF6,#6C4FE0); border-color:#6C4FE0; color:#fff; }
+.seg-metodo-btn.activo[data-m="transferencia"],.seg-metodo-btn.activo[data-m="consignacion"]{ background:linear-gradient(135deg,#8B7CF6,#6C4FE0); border-color:#6C4FE0; color:#fff; }
 /* v1342: mini tarjetas Total prestado / Total recaudado */
 .stat-card.tinte-indigo{ background:#EFEBFD; border-color:#B7A9F0; }
 .stat-card.tinte-indigo .icon-container{ background:#DCD3FA; color:#6C4FE0; }
@@ -9938,10 +9940,12 @@ html body #btn-toggle-estado-cliente .btn-ayuda-i{ top:50% !important; right:14p
         <div class="seg-metodo" id="seg-metodo-pago" role="radiogroup" aria-label="Método de pago">
           <button type="button" class="seg-metodo-btn activo" data-m="efectivo" role="radio" aria-checked="true">Efectivo</button>
           <button type="button" class="seg-metodo-btn" data-m="transferencia" role="radio" aria-checked="false">Transferencia</button>
+          <button type="button" class="seg-metodo-btn" data-m="consignacion" role="radio" aria-checked="false">Consignación</button>
         </div>
         <select class="field-input field-select campo-resaltado-suave campo-metodo-pago" id="select-metodo-pago" style="display:none;" tabindex="-1" aria-hidden="true">
           <option value="efectivo" selected>Efectivo</option>
           <option value="transferencia">Transferencia</option>
+          <option value="consignacion">Consignación</option>
         </select>
       </div>
 
@@ -10313,6 +10317,7 @@ html body #btn-toggle-estado-cliente .btn-ayuda-i{ top:50% !important; right:14p
       <select class="field-input" id="select-metodo-editar-pago">
         <option value="efectivo">Efectivo</option>
         <option value="transferencia">Transferencia</option>
+        <option value="consignacion">Consignación</option>
       </select>
     </div>
 
@@ -23403,9 +23408,10 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
   const esAbonoCapital = !!(partes.length && partes.every(p => (Number(p.capitalPagado) || 0) > 0 && !(Number(p.interesPagado) > 0) && p.aplicarA !== "mora"));
   const esSoloInteresRecibo = !esMoraRecibo && partes.length > 0 && partes.every(p => p && p.aplicarA === "solo_interes");
   const usaPago = !!prestamo.soloInteres && !esAbonoCapital || esMoraRecibo;
-  const filas = [ [ "NOMBRE:", nombreParaRecibo(cliente.nombre) ], ...filaDocumentoRecibo(cliente), [ usaPago || adicional > 0 || pendAnteriores.length || multiExacto ? "PAGO RECIBIDO:" : "ABONO RECIBIDO:", pesos(multiExacto || pagoTotalConParcial ? valor : pendientePagado ? valor - pendientePagado : valor), "monto" ], ...esMoraRecibo ? [ [ "POR CONCEPTO DE:", esInteresMoraRecibo ? "Intereses" : "Posponer fecha" ] ] : [], ...esSoloInteresRecibo ? [ [ "POR CONCEPTO DE:", "Pago de intereses" ] ] : [], ...window.PY_MOSTRAR_TERMICO.abonadoA ? [ [ "ABONADO A:", concepto ] ] : [], ...pendientePagado ? [ [ "PENDIENTE PAGADO:", pesos(pendientePagado) ] ] : [], ...faltaCuota && !pendAnteriores.length ? [ [ numCuotaFalta ? "PENDIENTE DE CUOTA #" + numCuotaFalta + ":" : "PENDIENTE DE CUOTA:", pesos(faltaCuota) ] ] : [], ...pendAnteriores.length ? [ [ "SALDO ATRASADO:", pesos(pendAnteriores.reduce((t, x) => t + x[1], 0) + faltaCuota) ] ] : [], ...adicional && proximaCuotaPendiente(prestamo) ? [ [ "VALOR PRÓXIMA CUOTA:", pesos(pendienteDeCuota(prestamo, proximaCuotaPendiente(prestamo))) ] ] : [], ...numeroCreditoCliente(prestamo) ? [ [ "CRÉDITO:", "# " + numeroCreditoCliente(prestamo) ] ] : [], [ usaPago ? "FECHA DE PAGO:" : "FECHA DE ABONO:", ultimo ? fechaDiaCT(ultimo.fecha) : "—" ], ...esPagoInteres ? [] : [ [ "CUOTAS PAGADAS:", prestamo.soloInteres ? "Sin plazo" : cuotaRecibo + " de " + totalCuotas ] ], ...obtenerReciboMostrarMetodo() ? [ [ "MÉTODO DE PAGO:", ultimo ? {
+  const filas = [ [ "NOMBRE:", nombreParaRecibo(cliente.nombre) ], ...filaDocumentoRecibo(cliente), [ usaPago || adicional > 0 || pendAnteriores.length || multiExacto ? "PAGO RECIBIDO:" : "ABONO RECIBIDO:", pesos(multiExacto || pagoTotalConParcial ? valor : pendientePagado ? valor - pendientePagado : valor), "monto" ], ...esMoraRecibo ? [ [ "POR CONCEPTO DE:", esInteresMoraRecibo ? "Pago de intereses" : "Posponer fecha" ] ] : [], ...esSoloInteresRecibo ? [ [ "POR CONCEPTO DE:", "Pago de intereses" ] ] : [], ...window.PY_MOSTRAR_TERMICO.abonadoA ? [ [ "ABONADO A:", concepto ] ] : [], ...pendientePagado ? [ [ "PENDIENTE PAGADO:", pesos(pendientePagado) ] ] : [], ...faltaCuota && !pendAnteriores.length ? [ [ numCuotaFalta ? "PENDIENTE DE CUOTA #" + numCuotaFalta + ":" : "PENDIENTE DE CUOTA:", pesos(faltaCuota) ] ] : [], ...pendAnteriores.length ? [ [ "SALDO ATRASADO:", pesos(pendAnteriores.reduce((t, x) => t + x[1], 0) + faltaCuota) ] ] : [], ...adicional && proximaCuotaPendiente(prestamo) ? [ [ "VALOR PRÓXIMA CUOTA:", pesos(pendienteDeCuota(prestamo, proximaCuotaPendiente(prestamo))) ] ] : [], ...numeroCreditoCliente(prestamo) ? [ [ "CRÉDITO:", "# " + numeroCreditoCliente(prestamo) ] ] : [], [ usaPago ? "FECHA DE PAGO:" : "FECHA DE ABONO:", ultimo ? fechaDiaCT(ultimo.fecha) : "—" ], ...esPagoInteres ? [] : [ [ "CUOTAS PAGADAS:", prestamo.soloInteres ? "Sin plazo" : cuotaRecibo + " de " + totalCuotas ] ], ...obtenerReciboMostrarMetodo() ? [ [ "MÉTODO DE PAGO:", ultimo ? {
     efectivo: "Efectivo",
-    transferencia: "Transferencia"
+    transferencia: "Transferencia",
+    consignacion: "Consignación"
   }[ultimo.metodoPago] || ultimo.metodoPago || "Efectivo" : "—" ] ] : [], ...(mostrarReciboSaldo() || totalCuotas > 0 && !prestamo.soloInteres && cuotaRecibo / totalCuotas >= .5) && !ocultarSP || creditoPagado || esPagoInteres || prestamo.soloInteres ? [ [ "SALDO RESTANTE:", pesos(saldoReciboPrestamo(prestamo)), prestamo.soloInteres ? "negrita" : undefined ] ] : [], ...mostrarReciboProximo() && !ocultarSP && !esInteresMoraRecibo ? [ [ esMoraRecibo ? "NUEVA FECHA DE PAGO:" : "PRÓXIMO PAGO:", (() => {
     let px = proximaCuotaPendiente(prestamo);
     if (esMoraRecibo && ultimo) {
@@ -23448,9 +23454,18 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
       aplicacion.push(estaCuotaPagada(prestamo, n) ? "Cuota " + n + ": " + pesos(m) + " (Pagada)" : "Abono a Cuota " + n + ": " + pesos(m));
     });
   }
+  // v1452: pago exacto de una sola cuota normal → la caja no repite "Cuota X de N"
+  const cuotaNormal = (() => {
+    if (aplicacion.length !== 1 || !/\(Pagada\)$/.test(aplicacion[0])) return false;
+    const cs = Array.from(new Set(partes.map(p => p.cuota)));
+    if (cs.length !== 1) return false;
+    const cp = plan.find(c => c.numero === cs[0]);
+    return !!cp && Math.abs(valor - cp.total) <= 1;
+  })();
   return {
     filas,
     aplicacion,
+    cuotaNormal,
     fechaHora,
     msgPuntual,
     moraRecibo: esMoraRecibo,
@@ -23692,11 +23707,16 @@ function dibujarComprobanteTermico(datos) {
     monto: "$ " + String(filasOrig[iMonto][1]).replace(/^\$\s*/, ""),
     sub: (() => {
       const p = [];
-      if (iCuotas >= 0) {
+      // v1450: en "Interés por mora" no se muestra "Cuota X de N" en la caja
+      const esIntMora = filasOrig.some(f => f && f[0] === "POR CONCEPTO DE:" && f[1] === "Pago de intereses") && !!datos.moraRecibo;
+      if (iCuotas >= 0 && !esIntMora && !datos.cuotaNormal) {
         const m = String(filasOrig[iCuotas][1]).match(/^(\d+)\s+de\s+(\d+)/);
         if (m) p.push("Cuota " + m[1] + " de " + m[2]);
       }
-      if (iMetodo >= 0) p.push(String(filasOrig[iMetodo][1]));
+      if (iMetodo >= 0) {
+        const mt = String(filasOrig[iMetodo][1]);
+        p.push(mt === "Efectivo" ? "En efectivo" : mt === "Transferencia" ? "Por transferencia" : mt === "Consignación" ? "Por consignación" : mt);
+      }
       return p.join("  •  ");
     })()
   } : null;
@@ -24027,7 +24047,7 @@ function dibujarComprobanteTermico(datos) {
       const dc = cj.dc || 0;
       if (cj.concepto) {
         ctx.textAlign = "left";
-        const fL = "10.5px " + SANS, fV = "bold 10.5px " + SANS, tL = "Por concepto de: ";
+        const fL = "10.5px " + SANS, fV = "bold 10.5px " + SANS, tL = "";
         ctx.font = fL;
         const wL = ancho(tL, fL), wV = ancho(cj.concepto, fV), x0 = W / 2 - (wL + wV) / 2;
         ctx.fillStyle = TINTA;
@@ -26746,6 +26766,7 @@ const imagenComprobanteImg = document.getElementById("imagen-comprobante-img");
 const nombresMetodoPago = {
   efectivo: "Efectivo",
   transferencia: "Transferencia",
+  consignacion: "Consignación",
   nequi: "Nequi",
   bancolombia: "Bancolombia",
   davivienda: "Davivienda"
@@ -31243,7 +31264,7 @@ function actualizarReportes() {
   document.getElementById("reportes-utilidad-neta").textContent = formatearPesos(utilidadNeta);
   let efectivo = 0, transferencia = 0, otro = 0;
   pagosPeriodo.forEach(({pago}) => {
-    if (pago.metodoPago === "efectivo") efectivo += pago.monto || 0; else if (pago.metodoPago === "transferencia") transferencia += pago.monto || 0; else otro += pago.monto || 0;
+    if (pago.metodoPago === "efectivo") efectivo += pago.monto || 0; else if (pago.metodoPago === "transferencia" || pago.metodoPago === "consignacion") transferencia += pago.monto || 0; else otro += pago.monto || 0;
   });
   document.getElementById("reportes-medio-efectivo").textContent = formatearPesos(efectivo);
   document.getElementById("reportes-medio-transferencia").textContent = formatearPesos(transferencia);
@@ -35717,7 +35738,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1449"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1454"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
