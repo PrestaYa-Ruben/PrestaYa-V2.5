@@ -8212,6 +8212,16 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones):is(#screen-detal
 html body #screen-detalle-prestamo #pagos-lista .pago-item.si-int{ background:#FDECEC !important; border-color:#EFB4B4 !important; }
 html body #screen-detalle-prestamo #pagos-lista .pago-item.si-int .pago-meta .pago-pagada-el{ color:inherit !important; font-weight:inherit !important; letter-spacing:normal !important; }
 html body #screen-detalle-prestamo #pagos-lista .pago-item.si-int .pago-meta .recargo-label{ color:var(--danger) !important; font-weight:700 !important; }
+/* v1473: líneas de progreso por crédito en la tarjeta del cliente */
+html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-lista{ display:flex; flex-direction:column; gap:3px; margin-top:6px; }
+html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-fila{ display:flex; align-items:center; gap:6px; font-size:10.5px; line-height:1.1; color:#4A5568; }
+html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-n{ flex:0 0 auto; min-width:54px; font-weight:700; color:#2D3748; }
+html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-segs{ flex:1 1 0; min-width:0; display:flex; gap:2px; }
+html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-segs .crn-seg{ flex:1 1 0; min-width:2px; height:4px; border-radius:3px; background:#D5DAE6; }
+html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-segs .crn-seg.pagada{ background:linear-gradient(90deg,#64C678,#4B9C61); }
+html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-segs .crn-seg.vencida{ background:#E4685F; }
+html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-c{ flex:0 0 auto; font-weight:700; color:#2D3748; font-variant-numeric:tabular-nums; }
+html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-si{ font-weight:700; color:#C2410C; }
 </style>
 
 </head>
@@ -16135,12 +16145,28 @@ function construirBloqueTarjetaCliente(cliente, prestamosActivos) {
   const otorgado = prestamosActivos.reduce((t, p) => t + (Number(p.valor) || 0), 0);
   const saldo = prestamosActivos.reduce((t, p) => t + saldoPendientePrestamo(p), 0);
   let pagadas = 0, total = 0, trozos = "";
-  prestamosActivos.forEach(p => (p.plan || []).forEach(c => {
-    const pag = estaCuotaPagada(p, c.numero);
-    total++;
-    if (pag) pagadas++;
-    trozos += '<i class="crn-seg ' + (pag ? "pagada" : cuotaVencida(p, c) ? "vencida" : "pendiente") + '"></i>';
-  }));
+  // v1473: con 2 o más créditos activos, una línea de progreso por cada crédito debajo de la barra general
+  let lineasCreditos = "";
+  const variosCreditos = prestamosActivos.length > 1;
+  prestamosActivos.forEach((p, idxP) => {
+    let pagP = 0, totP = 0, trozosP = "";
+    (p.plan || []).forEach(c => {
+      const pag = estaCuotaPagada(p, c.numero);
+      total++;
+      totP++;
+      if (pag) {
+        pagadas++;
+        pagP++;
+      }
+      const clase = pag ? "pagada" : cuotaVencida(p, c) ? "vencida" : "pendiente";
+      trozos += '<i class="crn-seg ' + clase + '"></i>';
+      trozosP += '<i class="crn-seg ' + clase + '"></i>';
+    });
+    if (variosCreditos) {
+      const numP = typeof numeroCreditoCliente === "function" ? numeroCreditoCliente(p) : null;
+      lineasCreditos += '<div class="crn-cr-fila"><span class="crn-cr-n">Crédito ' + (numP || idxP + 1) + "</span>" + (p.soloInteres ? '<span class="crn-cr-si">Solo interés</span>' : '<div class="crn-cr-segs" aria-label="' + pagP + " de " + totP + ' cuotas pagadas">' + trozosP + '</div><span class="crn-cr-c">' + pagP + "/" + totP + "</span>") + "</div>";
+    }
+  });
   const soloInteres = prestamosActivos.every(p => p.soloInteres);
   let proxima = null, prestamoProx = null;
   prestamosActivos.forEach(p => (p.plan || []).forEach(c => {
@@ -16168,7 +16194,7 @@ function construirBloqueTarjetaCliente(cliente, prestamosActivos) {
       tile = '<div class="crn-tile crn-tile-gris" role="button" aria-label="Editar fecha de esta cuota"><div class="crn-tile-main">' + '<div class="crn-t-etq">Próxima:<br>' + (dif === 1 ? "Mañana" : fechaTxt) + "</div>" + '<div class="crn-monto">' + monto + "</div>" + chip + "</div></div>";
     }
   }
-  bloque.innerHTML = '<div class="crn-izq">' + cab + '<div class="crn-linea">Otorgado: ' + formatearPesos(otorgado) + "</div>" + '<div class="crn-linea">Saldo pendiente: <b>' + formatearPesos(saldo) + "</b></div>" + '<div class="crn-linea crn-linea-cuotas">' + (soloInteres ? "Solo interés" : "<span>" + pagadas + " de " + total + ' cuotas</span><span class="crn-pct">' + (total ? Math.round(pagadas / total * 100) : 0) + "%</span>") + "</div>" + (soloInteres ? "" : '<div class="crn-segs" aria-label="' + pagadas + " de " + total + ' cuotas pagadas">' + trozos + "</div>") + "</div>" + '<div class="crn-sep"></div>' + tile;
+  bloque.innerHTML = '<div class="crn-izq">' + cab + '<div class="crn-linea">Otorgado: ' + formatearPesos(otorgado) + "</div>" + '<div class="crn-linea">Saldo pendiente: <b>' + formatearPesos(saldo) + "</b></div>" + (variosCreditos && !soloInteres ? "" : '<div class="crn-linea crn-linea-cuotas">' + (soloInteres ? "Solo interés" : "<span>" + pagadas + " de " + total + ' cuotas</span><span class="crn-pct">' + (total ? Math.round(pagadas / total * 100) : 0) + "%</span>") + "</div>") + (soloInteres || variosCreditos ? "" : '<div class="crn-segs" aria-label="' + pagadas + " de " + total + ' cuotas pagadas">' + trozos + "</div>") + (variosCreditos && !soloInteres ? '<div class="crn-cr-lista">' + lineasCreditos + "</div>" : "") + "</div>" + '<div class="crn-sep"></div>' + tile;
   const tileEl = bloque.querySelector('.crn-tile[role="button"]');
   if (tileEl && prestamoProx) {
     tileEl.addEventListener("click", ev => {
@@ -35978,7 +36004,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1472"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1475"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
