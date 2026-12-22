@@ -23520,11 +23520,21 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
       if (p.cuota === undefined || p.cuota === null) return;
       mapaAp.set(p.cuota, (mapaAp.get(p.cuota) || 0) + (Number(p.monto) || 0));
     });
-    Array.from(mapaAp.keys()).sort((a, b) => a - b).forEach(n => {
-      const m = mapaAp.get(n);
-      if (!(m > 0)) return;
-      aplicacion.push(estaCuotaPagada(prestamo, n) ? "Cuota " + n + ": " + pesos(m) + " (Pagada)" : "Abono a Cuota " + n + ": " + pesos(m));
-    });
+    // v1472: 3 o más cuotas pagadas completas y seguidas se muestran en una sola línea ("Cuotas 2 hasta la 8")
+    const itemsAp = Array.from(mapaAp.keys()).sort((a, b) => a - b).filter(n => mapaAp.get(n) > 0).map(n => ({ n, m: mapaAp.get(n), pagada: estaCuotaPagada(prestamo, n) }));
+    for (let i = 0; i < itemsAp.length;) {
+      let j = i;
+      if (itemsAp[i].pagada) while (j + 1 < itemsAp.length && itemsAp[j + 1].pagada && itemsAp[j + 1].n === itemsAp[j].n + 1) j++;
+      if (j - i >= 2) {
+        const total = itemsAp.slice(i, j + 1).reduce((t, x) => t + x.m, 0);
+        aplicacion.push("Cuotas " + itemsAp[i].n + " hasta la " + itemsAp[j].n + ": " + pesos(total) + " (Pagadas)");
+        i = j + 1;
+      } else {
+        const it = itemsAp[i];
+        aplicacion.push(it.pagada ? "Cuota " + it.n + ": " + pesos(it.m) + " (Pagada)" : "Abono a Cuota " + it.n + ": " + pesos(it.m));
+        i++;
+      }
+    }
   }
   // v1452: pago exacto de una sola cuota normal → la caja no repite "Cuota X de N"
   const cuotaNormal = (() => {
@@ -35968,7 +35978,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1471"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1472"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
