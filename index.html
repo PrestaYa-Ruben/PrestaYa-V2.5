@@ -6048,11 +6048,11 @@ body:not(.mo-x) #screen-inicio .buscador-inicio{
 .loan-card-full .loan-amount{ color:#D0464B !important; white-space:nowrap; }
 .loan-card-full .loan-amount .loan-amount-de{ font-size:13px; font-weight:600; letter-spacing:0; color:#7A8599; margin-left:4px; text-shadow:none; }
 #btn-abrir-simulador{ display:none !important; }
-body:not(.mo-x) #btn-simulador-header{
+body:not(.mo-x) #btn-simulador-header, body:not(.mo-x) .btn-sim-header{
   background:linear-gradient(160deg,#E6F4EA,#C9E8D3) !important; color:#1F7A3E;
   box-shadow:inset 0 2px 0 rgba(255,255,255,0.65), inset 0 -2px 3px rgba(0,0,0,0.08) !important;
 }
-body:not(.mo-x) #btn-simulador-header svg{ stroke:#1F7A3E !important; }
+body:not(.mo-x) #btn-simulador-header svg, body:not(.mo-x) .btn-sim-header svg{ stroke:#1F7A3E !important; }
 #screen-tareas{ position:fixed; inset:0; z-index:9000; background:#F5F6FA; }
 #screen-tareas iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; background:#F5F6FA; }
 .agregar-cliente-fab{ width:50px !important; height:50px !important; border-radius:15px !important; padding:0 !important; }
@@ -8222,6 +8222,86 @@ html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-bus
 html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-segs .crn-seg.vencida{ background:#E4685F; }
 html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-c{ flex:0 0 auto; font-weight:700; color:#2D3748; font-variant-numeric:tabular-nums; }
 html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-busqueda) .card.client-row.client-row-cliente .crn-cr-si{ font-weight:700; color:#C2410C; }
+
+/* v1476: Simulador de Crédito — tarjeta "Configuración del Crédito" */
+html body #screen-simulador .sim-cfg{ padding:20px 18px 20px !important; background:#FFFFFF !important; border:1.5px solid #E1E6EE !important; border-radius:24px !important; box-shadow:0 1px 2px rgba(15,25,50,.04), 0 10px 28px rgba(15,25,50,.07) !important; }
+#screen-simulador .sim-cfg-titulo{ font-size:20px; font-weight:800; letter-spacing:-.2px; color:#0E1626; margin:0 0 14px; }
+#screen-simulador .sim-cfg-etq{ display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; letter-spacing:.4px; color:#5E6B80; margin:0 0 8px; text-transform:uppercase; }
+#screen-simulador .sim-cfg-etq-c{ justify-content:center; margin-bottom:10px; }
+#screen-simulador .sim-cfg-monto{ background:#F6F8FB; border:1.5px solid #E1E6EE; border-radius:20px; padding:14px 12px 14px; margin-bottom:18px; }
+#screen-simulador .sim-cfg-monto-fila{ display:flex; align-items:center; gap:8px; }
+#screen-simulador .sim-cfg-pm{ flex:0 0 auto; width:44px; height:44px; border-radius:13px; border:1.5px solid #CBD3DF; background:#fff; color:#0E1626; font:500 26px/1 Inter,system-ui,sans-serif; display:flex; align-items:center; justify-content:center; padding:0 0 3px; -webkit-tap-highlight-color:transparent; }
+#screen-simulador .sim-cfg-pm:active{ background:#EEF2F7; transform:scale(.96); }
+#screen-simulador .sim-cfg-monto-caja{ flex:1 1 auto; min-width:0; height:52px; display:flex; align-items:center; justify-content:center; gap:6px; background:#fff; border:1.5px solid #CBD3DF; border-radius:15px; padding:0 8px; }
+#screen-simulador .sim-cfg-monto-caja:focus-within{ border-color:#34AC27; box-shadow:0 0 0 4px rgba(52,172,39,.16); }
+#screen-simulador .sim-cfg-monto-caja .sim-campo-prefijo{ font-size:26px; font-weight:800; color:#0E1626; }
+#screen-simulador .sim-cfg-monto-caja input{ flex:0 1 auto; width:7.4ch; min-width:0; border:0; outline:0; background:transparent; padding:0; font:800 28px/1 Inter,system-ui,sans-serif; letter-spacing:-.4px; color:#0E1626; text-align:left; font-variant-numeric:tabular-nums; }
+#screen-simulador .sim-cfg-slider{ -webkit-appearance:none; appearance:none; display:block; width:calc(100% - 8px); margin:18px 4px 14px; height:10px; border-radius:999px; outline:0; border:0; --p:36%; background:linear-gradient(90deg,#0E1626 0%,#2E8F5B var(--p),#DDE2EA var(--p),#DDE2EA 100%); }
+#screen-simulador .sim-cfg-slider::-webkit-slider-runnable-track{ height:10px; background:transparent; border-radius:999px; }
+#screen-simulador .sim-cfg-slider::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:28px; height:28px; margin-top:-9px; border-radius:50%; background:#fff; border:1.5px solid #D5DBE5; box-shadow:0 2px 8px rgba(15,25,50,.22); }
+#screen-simulador .sim-cfg-slider::-moz-range-track{ height:10px; background:transparent; }
+#screen-simulador .sim-cfg-slider::-moz-range-thumb{ width:26px; height:26px; border-radius:50%; background:#fff; border:1.5px solid #D5DBE5; box-shadow:0 2px 8px rgba(15,25,50,.22); }
+#screen-simulador .sim-cfg-chips{ display:flex; gap:7px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:2px 2px 6px; margin-bottom:-6px; }
+#screen-simulador .sim-cfg-chips::-webkit-scrollbar{ display:none; }
+#screen-simulador .sim-cfg-chips button{ flex:0 0 auto; height:40px; padding:0 14px; border-radius:999px; border:1.5px solid #CBD3DF; background:#fff; color:#1B2536; font:700 13px Inter,system-ui,sans-serif; white-space:nowrap; -webkit-tap-highlight-color:transparent; }
+#screen-simulador .sim-cfg-chips button.on{ background:linear-gradient(180deg,#3FAE72,#2E9A5F); border-color:#2E9A5F; color:#fff; box-shadow:0 3px 10px rgba(46,154,95,.35); }
+#screen-simulador .sim-cfg-fila2{ display:flex; align-items:stretch; gap:12px; margin-bottom:18px; }
+#screen-simulador .sim-cfg-frec{ flex:1 1 auto; min-width:0; }
+#screen-simulador .sim-cfg-sep{ flex:0 0 1px; background:#E1E6EE; margin:2px 0; }
+#screen-simulador .sim-cfg-tasa{ flex:0 0 auto; width:100px; }
+#screen-simulador .sim-cfg-tasa .sim-cfg-etq{ white-space:nowrap; font-size:12px; gap:4px; }
+#screen-simulador .sim-cfg-seg{ display:flex; height:46px; padding:3px; gap:2px; border:1.5px solid #CBD3DF; border-radius:999px; background:#fff; }
+#screen-simulador .sim-cfg-seg button{ flex:1 1 auto; min-width:0; border:0; background:transparent; border-radius:999px; font:600 12.5px Inter,system-ui,sans-serif; color:#1B2536; padding:0 4px; display:flex; align-items:center; justify-content:center; gap:2px; white-space:nowrap; -webkit-tap-highlight-color:transparent; }
+#screen-simulador .sim-cfg-seg button.on{ background:linear-gradient(180deg,#2F8A62,#1F6F4C); color:#fff; font-weight:700; box-shadow:0 3px 9px rgba(31,111,76,.35); }
+#screen-simulador .sim-cfg-seg button.on::before{ content:"\2713"; font-size:12px; font-weight:800; flex:0 0 auto; }
+#screen-simulador .sim-cfg-i{ width:19px; height:19px; padding:0; border-radius:50%; border:1.5px solid #7C88A0; background:transparent; color:#7C88A0; font:italic 700 12px Georgia,serif; line-height:1; display:inline-flex; align-items:center; justify-content:center; position:relative; }
+#screen-simulador .sim-cfg-i::after{ content:""; position:absolute; inset:-10px; }
+#screen-simulador .sim-cfg-tasa-caja{ height:46px; display:flex; align-items:center; justify-content:center; gap:1px; border:1.5px solid #CBD3DF; border-radius:999px; background:#fff; margin:0; }
+#screen-simulador .sim-cfg-tasa-caja:focus-within{ border-color:#34AC27; box-shadow:0 0 0 4px rgba(52,172,39,.16); }
+#screen-simulador .sim-cfg-tasa-caja input{ width:2.2ch; border:0; outline:0; background:transparent; padding:0; text-align:right; font:800 18px Inter,system-ui,sans-serif; color:#0E1626; }
+#screen-simulador .sim-cfg-tasa-caja span{ font:800 18px Inter,system-ui,sans-serif; color:#0E1626; }
+#screen-simulador .sim-cfg-cuotas{ display:flex; gap:2px; height:50px; padding:4px; border:1.5px solid #CBD3DF; border-radius:999px; background:#fff; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+#screen-simulador .sim-cfg-cuotas::-webkit-scrollbar{ display:none; }
+#screen-simulador .sim-cfg-cuotas button{ flex:1 0 auto; min-width:42px; border:0; background:transparent; border-radius:999px; font:600 17px Inter,system-ui,sans-serif; color:#1B2536; padding:0 6px; -webkit-tap-highlight-color:transparent; }
+#screen-simulador .sim-cfg-cuotas button.on{ background:#0E1626; color:#fff; font-weight:800; box-shadow:0 3px 9px rgba(14,22,38,.35); }
+
+/* v1477: Simulador — encabezado del resultado (Monto total / Frecuencia / aviso) */
+#screen-simulador .sim-valor-grande{ font-size:25px; font-weight:800; letter-spacing:-.3px; color:#0E1626; margin:2px 0 12px; }
+#screen-simulador .sim-valor-grande::before{ content:"Monto total: "; }
+#screen-simulador .sim-badge-frecuencia{ background:#E2F4E8; color:#1F6F4C; font-size:14px; font-weight:800; letter-spacing:.3px; padding:8px 20px; margin-bottom:16px; border:1px solid #CBE9D6; }
+#screen-simulador .sim-badge-frecuencia::before{ content:"FRECUENCIA: "; }
+#screen-simulador .sim-caja-ayuda{ display:flex; align-items:flex-start; gap:11px; background:#EEF8F1; border-left:4px solid #5FBF8C; border-radius:14px; padding:14px 14px 14px 12px; margin:0 0 14px; }
+#screen-simulador .sim-ayuda-i{ flex:0 0 auto; width:21px; height:21px; margin-top:1px; border-radius:50%; border:1.7px solid #3C5A6E; color:#3C5A6E; font:italic 700 13px/1 Georgia,serif; display:flex; align-items:center; justify-content:center; }
+#screen-simulador .sim-texto-ayuda{ font-size:14.5px; font-weight:500; color:#1F2F3F; line-height:1.5; }
+
+/* v1482: Nuevo préstamo — selector de cuotas en píldoras */
+#screen-nuevo-prestamo .np-cuotas-pildoras{ margin-top:0; }
+#screen-nuevo-prestamo .np-cuotas-pil-etq{ font-size:12.5px; font-weight:800; letter-spacing:.4px; color:#5E6B80; margin:0 0 8px 2px; }
+#screen-nuevo-prestamo .np-cuotas-pil-fila{ display:flex; gap:2px; height:50px; padding:4px; border:1.5px solid #CBD3DF; border-radius:999px; background:#fff; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+#screen-nuevo-prestamo .np-cuotas-pil-fila::-webkit-scrollbar{ display:none; }
+#screen-nuevo-prestamo .np-cuotas-pil-fila button{ flex:1 0 auto; min-width:38px; border:0; background:transparent; border-radius:999px; font:600 17px Inter,system-ui,sans-serif; color:#1B2536; padding:0 6px; -webkit-tap-highlight-color:transparent; }
+#screen-nuevo-prestamo .np-cuotas-pil-fila button.on{ background:#0E1626; color:#fff; font-weight:800; box-shadow:0 3px 9px rgba(14,22,38,.35); }
+
+/* v1483: Nuevo préstamo — Frecuencia y Número de Cuotas con la misma altura */
+html body #screen-nuevo-prestamo .np-fila-2{ align-items:start; }
+html body #screen-nuevo-prestamo #select-frecuencia, html body #screen-nuevo-prestamo #input-cuotas-prestamo{ height:62px !important; min-height:62px !important; box-sizing:border-box !important; }
+html body #screen-nuevo-prestamo #select-frecuencia{ display:flex; align-items:center; padding-top:0 !important; padding-bottom:0 !important; }
+html body #screen-nuevo-prestamo #input-cuotas-prestamo{ padding-top:0 !important; padding-bottom:0 !important; line-height:60px; }
+#screen-nuevo-prestamo .np-cuotas-pildoras{ margin-top:12px; }
+html body #screen-nuevo-prestamo .np-fila-2{ align-items:stretch; grid-auto-rows:62px; }
+html body #screen-nuevo-prestamo .np-fila-2 .np-campo, html body #screen-nuevo-prestamo .np-fila-2 .np-campo .field-with-icon{ height:62px !important; min-height:62px !important; max-height:62px !important; }
+html body #screen-nuevo-prestamo #select-frecuencia, html body #screen-nuevo-prestamo #input-cuotas-prestamo{ max-height:62px !important; margin:0 !important; -webkit-appearance:none; appearance:none; }
+#screen-nuevo-prestamo.np-modo-solo-interes .np-cuotas-pildoras{ display:none !important; }
+
+/* v1485: Nuevo préstamo — formulario "Solo interés" en tonos naranja para diferenciarlo de "Por cuotas" */
+html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes{ --np-fondo-1:#FFF9F2; --np-fondo-2:#FCEEDD; --np-campo:#FFEFDF; --np-campo-borde:#F2C99B; --np-card-borde:#EBCDB0; --np-naranja:#E65100; --np-teal:#B94A00; --np-teal-2:#9A3B00; --np-card-sombra:0 4px 10px rgba(120,60,10,0.14); }
+html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes :is(.np-card,.np-cliente,.np-mini){ border-color:#EBCDB0; }
+html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes :is(.np-caja,.np-fecha,.np-cuota-caja,.field-input,.swap-btn,.np-cliente-avatar){ background-color:#FFEFDF; border-color:#F2C99B; box-shadow:0 1px 3px rgba(120,60,10,0.10); }
+html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .np-caja:focus-within, html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .field-input:focus{ border-color:#E65100; box-shadow:0 0 0 3px rgba(230,81,0,0.16); }
+html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .np-cliente-avatar{ color:#C2410C; }
+html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .np-titulo{ color:#7A3300; }
+html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .header h1{ color:#B94A00; }
+html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .btn-guardar-prestamo{ background:#D95D00; border:1px solid #B94A00; box-shadow:0 4px 10px rgba(150,70,0,0.28); }
 </style>
 
 </head>
@@ -8768,6 +8848,7 @@ html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-bus
     <h1>Clientes</h1>
     <div style="display:flex; align-items:center; gap:8px;">
       
+      <button class="refrescar-btn btn-sim-header" type="button" aria-label="Simulador de crédito" title="Simulador de crédito"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8.01" y2="10"></line><line x1="12" y1="10" x2="12.01" y2="10"></line><line x1="16" y1="10" x2="16.01" y2="10"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="8" y1="18" x2="8.01" y2="18"></line><line x1="12" y1="18" x2="16" y2="18"></line></svg></button>
       <button class="refrescar-btn" id="btn-refrescar-clientes" aria-label="Refrescar lista">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
       </button>
@@ -9252,7 +9333,7 @@ html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-bus
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
     </button>
     <h1>Cliente</h1>
-    <span class="header-spacer"></span>
+    <button class="refrescar-btn btn-sim-header" type="button" aria-label="Simulador de crédito" title="Simulador de crédito"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8.01" y2="10"></line><line x1="12" y1="10" x2="12.01" y2="10"></line><line x1="16" y1="10" x2="16.01" y2="10"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="8" y1="18" x2="8.01" y2="18"></line><line x1="12" y1="18" x2="16" y2="18"></line></svg></button>
   </header>
 
   <section class="detail-body">
@@ -9582,6 +9663,9 @@ html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-bus
             </div>
           </div>
         </div>
+        <div class="np-cuotas-pildoras" id="np-cuotas-pildoras" style="display:none;">
+          <div class="np-cuotas-pil-fila" id="np-cuotas-pil-fila" role="radiogroup" aria-label="Número de cuotas"></div>
+        </div>
       </div>
     </div>
 
@@ -9652,6 +9736,13 @@ html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-bus
         <div class="form-field np-campo" id="campo-nota-prestamo" style="display:none;">
           <label class="field-label" for="input-nota-prestamo">Nota</label>
           <textarea class="field-input field-textarea" id="input-nota-prestamo" rows="2"></textarea>
+          <div class="mora-toggle-row sin-margen" style="margin-top:12px;">
+            <div class="mora-toggle-text">
+              <div class="mora-toggle-title">Mostrar nota en el comprobante</div>
+              <div class="mora-toggle-subtitle" id="sub-nota-comprobante">No se muestra en el comprobante del crédito</div>
+            </div>
+            <button type="button" class="toggle-switch" id="toggle-nota-comprobante" role="switch" aria-checked="false" aria-label="Mostrar la nota en el comprobante"></button>
+          </div>
         </div>
       </div>
     </div>
@@ -9703,11 +9794,13 @@ html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-bus
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
     </button>
     <h1>Detalles del préstamo</h1>
-    
+    <div style="display:flex; align-items:center; gap:8px;">
+    <button class="refrescar-btn btn-sim-header" type="button" aria-label="Simulador de crédito" title="Simulador de crédito"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8.01" y2="10"></line><line x1="12" y1="10" x2="12.01" y2="10"></line><line x1="16" y1="10" x2="16.01" y2="10"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="8" y1="18" x2="8.01" y2="18"></line><line x1="12" y1="18" x2="16" y2="18"></line></svg></button>
     <button class="refrescar-btn" id="btn-abrir-cobros-detalle-prestamo" aria-label="Abrir Recordatorios" style="position:relative;">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
       <span class="pagan-hoy-badge" id="badge-cobros-detalle-prestamo" style="display:none;">0</span>
     </button>
+    </div>
   </header>
 
   <section class="detail-body" style="padding-bottom:110px;">
@@ -11665,7 +11758,7 @@ html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-bus
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
     </button>
     <h1>Cuotas vencidas</h1>
-    <span class="header-spacer"></span>
+    <button class="refrescar-btn btn-sim-header" type="button" aria-label="Simulador de crédito" title="Simulador de crédito"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8.01" y2="10"></line><line x1="12" y1="10" x2="12.01" y2="10"></line><line x1="16" y1="10" x2="16.01" y2="10"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="8" y1="18" x2="8.01" y2="18"></line><line x1="12" y1="18" x2="16" y2="18"></line></svg></button>
   </header>
 
   
@@ -11798,7 +11891,7 @@ html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-bus
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
     </button>
     <h1>Pagan Hoy</h1>
-    <span class="header-spacer"></span>
+    <button class="refrescar-btn btn-sim-header" type="button" aria-label="Simulador de crédito" title="Simulador de crédito"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8.01" y2="10"></line><line x1="12" y1="10" x2="12.01" y2="10"></line><line x1="16" y1="10" x2="16.01" y2="10"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="8" y1="18" x2="8.01" y2="18"></line><line x1="12" y1="18" x2="16" y2="18"></line></svg></button>
   </header>
 
   
@@ -12641,52 +12734,62 @@ html body :is(#screen-clientes,#screen-busqueda):is(#screen-clientes,#screen-bus
 
     
     
-    <div class="card sim-controles">
-      <div class="sim-controles-grid">
-        <div class="sim-campo">
-          <label class="sim-campo-label" for="sim-input-porcentaje">% base</label>
-          <div class="sim-pildora-porcentaje sim-campo-caja">
-            <input type="text" inputmode="numeric" id="sim-input-porcentaje" value="10">
-            <span>%</span>
-          </div>
-        </div>
-        <div class="sim-campo" style="position:relative;">
-          <label class="sim-campo-label">N.° de cuotas</label>
-          <button type="button" class="sim-pildora-selector sim-campo-caja" id="sim-btn-cuotas">
-            <span id="sim-texto-cuotas">10</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="sim-dropdown sim-dropdown-cuotas" id="sim-dropdown-cuotas" style="display:none;">
-            <div class="sim-grilla-cuotas" id="sim-grilla-cuotas"></div>
-          </div>
-        </div>
-        <div class="sim-campo" style="position:relative;">
-          <label class="sim-campo-label">Frecuencia</label>
-          <button type="button" class="sim-pildora-selector sim-campo-caja" id="sim-btn-frecuencia">
-            <span id="sim-texto-frecuencia">Quincenal</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="sim-dropdown" id="sim-dropdown-frecuencia" style="display:none;">
-            <div class="sim-dropdown-opcion sim-opcion-frecuencia" data-valor="semanal">Semanal</div>
-            <div class="sim-dropdown-opcion sim-opcion-frecuencia" data-valor="quincenal">Quincenal</div>
-            <div class="sim-dropdown-opcion sim-opcion-frecuencia" data-valor="mensual">Mensual</div>
-          </div>
-        </div>
-        <div class="sim-campo">
-          <label class="sim-campo-label" for="sim-input-valor">Valor a simular</label>
-          <div class="sim-campo-caja sim-campo-valor">
+    <div class="card sim-controles sim-cfg">
+      <div class="sim-cfg-titulo">Configuración del Crédito</div>
+
+      <div class="sim-cfg-monto">
+        <div class="sim-cfg-etq sim-cfg-etq-c">MONTO A SIMULAR</div>
+        <div class="sim-cfg-monto-fila">
+          <button type="button" class="sim-cfg-pm" id="sim-cfg-menos" aria-label="Restar $50.000">&minus;</button>
+          <div class="sim-cfg-monto-caja sim-campo-valor">
             <span class="sim-campo-prefijo">$</span>
-            <input id="sim-input-valor" type="text" inputmode="numeric" placeholder="400.000" value="400.000">
+            <input id="sim-input-valor" type="text" inputmode="numeric" placeholder="400.000" value="400.000" aria-label="Valor a simular">
           </div>
+          <button type="button" class="sim-cfg-pm" id="sim-cfg-mas" aria-label="Sumar $50.000">+</button>
+        </div>
+        <input type="range" class="sim-cfg-slider" id="sim-cfg-slider" min="50000" max="2000000" step="10000" value="400000" aria-label="Deslizar el valor a simular">
+        <div class="sim-cfg-chips" id="sim-cfg-chips"></div>
+      </div>
+
+      <div class="sim-cfg-fila2">
+        <div class="sim-cfg-frec">
+          <div class="sim-cfg-etq">FRECUENCIA</div>
+          <div class="sim-cfg-seg" id="sim-cfg-frec">
+            <button type="button" data-valor="semanal">Semanal</button>
+            <button type="button" data-valor="quincenal">Quincenal</button>
+            <button type="button" data-valor="mensual">Mensual</button>
+          </div>
+        </div>
+        <div class="sim-cfg-sep"></div>
+        <div class="sim-cfg-tasa">
+          <div class="sim-cfg-etq">TASA BASE <button type="button" class="sim-cfg-i" id="sim-cfg-info" aria-label="Qué es la tasa base">i</button></div>
+          <label class="sim-cfg-tasa-caja">
+            <input type="text" inputmode="numeric" id="sim-input-porcentaje" value="10" aria-label="Porcentaje base">
+            <span>%</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="sim-cfg-etq">N.° DE CUOTAS</div>
+      <div class="sim-cfg-cuotas" id="sim-cfg-cuotas"></div>
+
+      <div id="sim-cfg-ocultos" style="display:none;" aria-hidden="true">
+        <button type="button" id="sim-btn-cuotas"><span id="sim-texto-cuotas">10</span></button>
+        <div id="sim-dropdown-cuotas" style="display:none;"><div id="sim-grilla-cuotas"></div></div>
+        <button type="button" id="sim-btn-frecuencia"><span id="sim-texto-frecuencia">Quincenal</span></button>
+        <div id="sim-dropdown-frecuencia" style="display:none;">
+          <div class="sim-opcion-frecuencia" data-valor="semanal">Semanal</div>
+          <div class="sim-opcion-frecuencia" data-valor="quincenal">Quincenal</div>
+          <div class="sim-opcion-frecuencia" data-valor="mensual">Mensual</div>
         </div>
       </div>
     </div>
 
-    
     <div class="card sim-resultado-card">
-      <div class="sim-badge-frecuencia" id="sim-badge-frecuencia">QUINCENAL</div>
       <div class="sim-valor-grande" id="sim-valor-grande">$400.000</div>
+      <div class="sim-badge-frecuencia" id="sim-badge-frecuencia">QUINCENAL</div>
       <div class="sim-caja-ayuda">
+        <span class="sim-ayuda-i" aria-hidden="true">i</span>
         <p class="sim-texto-ayuda">Por favor, seleccione el número de cuotas que mejor se ajuste a su presupuesto. El pago puntual nos permite seguir ofreciéndole nuestro servicio.</p>
       </div>
 
@@ -17873,6 +17976,14 @@ const textoBtnNota = document.getElementById("texto-btn-nota");
 const campoNotaPrestamo = document.getElementById("campo-nota-prestamo");
 
 const inputNotaPrestamo = document.getElementById("input-nota-prestamo");
+const toggleNotaComprobante = document.getElementById("toggle-nota-comprobante");
+function ponerNotaEnComprobante(on) {
+  toggleNotaComprobante.classList.toggle("on", !!on);
+  toggleNotaComprobante.classList.toggle("toggle-verde", !!on);
+  toggleNotaComprobante.setAttribute("aria-checked", String(!!on));
+  document.getElementById("sub-nota-comprobante").textContent = on ? "La nota saldrá en el comprobante del crédito" : "No se muestra en el comprobante del crédito";
+}
+toggleNotaComprobante.addEventListener("click", () => ponerNotaEnComprobante(!toggleNotaComprobante.classList.contains("on")));
 
 const toggleMora = document.getElementById("toggle-mora");
 
@@ -18825,6 +18936,7 @@ function resetFormularioPrestamo() {
   campoNotaPrestamo.style.display = "none";
   btnAgregarNotaPrestamo.classList.remove("active");
   textoBtnNota.textContent = "Agregar Nota";
+  ponerNotaEnComprobante(false);
   simulacionSection.style.display = "none";
   btnCompartirPlan.style.display = "none";
   btnVerSimulacion.classList.remove("open");
@@ -18891,6 +19003,7 @@ function abrirFormularioEdicionPrestamo(prestamo) {
   sincronizarInteresCuota();
   if (prestamo.nota) {
     inputNotaPrestamo.value = prestamo.nota;
+    ponerNotaEnComprobante(!!prestamo.notaEnComprobante);
     campoNotaPrestamo.style.display = "flex";
     btnAgregarNotaPrestamo.classList.add("active");
     textoBtnNota.textContent = "Quitar Nota";
@@ -19866,6 +19979,7 @@ function generarCanvasResumenPrestamo(prestamo, cliente) {
     codigo: String(prestamo.codigo || prestamo.id || ""),
     sinCodigo: ocultarCodigoEnRecibos(),
     titulo: "COMPROBANTE DEL CRÉDITO",
+    nota: prestamo.notaEnComprobante && prestamo.nota ? String(prestamo.nota).trim() : "",
     etiquetaCredito: prestamo.renovadoDesdeId ? prestamo.esRefinanciacion ? "CRÉDITO REFINANCIADO" : "CRÉDITO RENOVADO" : "",
     gracias: "¡Gracias por elegirnos!"
   });
@@ -20148,6 +20262,7 @@ function ejecutarGuardadoPrestamo(datos, plan, totalAPagar, cuotaMostrada) {
       frecuencia: datos.frecuencia,
       fecha: datos.fecha,
       nota: inputNotaPrestamo.value.trim(),
+      notaEnComprobante: toggleNotaComprobante.classList.contains("on") && !!inputNotaPrestamo.value.trim(),
       fechaPrimeraCuota: document.getElementById("input-primera-cuota").value || "",
       fechaSegundaCuota: document.getElementById("input-segunda-cuota").value || "",
       moraHabilitada,
@@ -20175,6 +20290,7 @@ function ejecutarGuardadoPrestamo(datos, plan, totalAPagar, cuotaMostrada) {
       frecuencia: datos.frecuencia,
       fecha: datos.fecha,
       nota: inputNotaPrestamo.value.trim(),
+      notaEnComprobante: toggleNotaComprobante.classList.contains("on") && !!inputNotaPrestamo.value.trim(),
       fechaPrimeraCuota: document.getElementById("input-primera-cuota").value || "",
       fechaSegundaCuota: document.getElementById("input-segunda-cuota").value || "",
       moraHabilitada,
@@ -25212,10 +25328,50 @@ document.getElementById("btn-orden-creditos").addEventListener("click", () => {
     inp.dispatchEvent(new Event("change", { bubbles: true }));
     cerrar();
   }
+  const pilCont = document.getElementById("np-cuotas-pildoras");
+  const pilFila = document.getElementById("np-cuotas-pil-fila");
+  let pilMax = -1;
+  function sincronizarPildoras() {
+    const max = maxActual();
+    pilCont.style.display = max ? "" : "none";
+    if (!max) { pilMax = -1; pilFila.textContent = ""; return; }
+    if (pilMax !== max) {
+      pilMax = max;
+      pilFila.textContent = "";
+      for (let n = 1; n <= max; n++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.n = n;
+        b.textContent = n;
+        b.setAttribute("role", "radio");
+        b.addEventListener("click", () => elegir(n));
+        pilFila.appendChild(b);
+      }
+    }
+    const actual = parseInt(inp.value, 10);
+    let act = null;
+    pilFila.querySelectorAll("button").forEach(b => {
+      const on = Number(b.dataset.n) === actual;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-checked", String(on));
+      if (on) act = b;
+    });
+    if (act && pilFila.clientWidth) pilFila.scrollLeft = Math.max(0, act.offsetLeft - (pilFila.clientWidth - act.offsetWidth) / 2);
+  }
+  inp.addEventListener("input", sincronizarPildoras);
+  sel.addEventListener("change", sincronizarPildoras);
+  let ultimoValPil = null;
+  setInterval(() => {
+    const pant = document.getElementById("screen-nuevo-prestamo");
+    if (!pant || pant.style.display === "none") { ultimoValPil = null; return; }
+    const clave = sel.value + "|" + inp.value;
+    if (clave !== ultimoValPil) { ultimoValPil = clave; sincronizarPildoras(); }
+  }, 250);
   function abrir() {
     cerrar();
     const max = maxActual();
     if (!max) return;
+    return;
     const r = inp.getBoundingClientRect();
     capa = document.createElement("div");
     capa.className = "np-cuotas-capa";
@@ -34967,6 +35123,7 @@ function manejarBotonAtras() {
     const filas = valor > 0 ? calcularSimulacion(valor, porcentajeBase, simCuotas, simFrecuencia) : [];
     ultimoValorSimulado = valor;
     ultimasFilasSimuladas = filas;
+    try { sincronizarControlesCfg(); } catch (e) {}
     tablaFilas.innerHTML = "";
     filas.forEach((monto, indice) => {
       const n = indice + 1;
@@ -35374,20 +35531,97 @@ function manejarBotonAtras() {
     dropdownCuotas.style.display = "none";
     dropdownFrecuencia.style.display = "none";
   });
-  let pantallaAntesDeSimulador = null;
-  document.getElementById("btn-abrir-simulador").addEventListener("click", () => {
-    pantallaAntesDeSimulador = screenInicio;
-    screenInicio.style.display = "none";
+  const cfgSlider = document.getElementById("sim-cfg-slider");
+  const cfgChipsCont = document.getElementById("sim-cfg-chips");
+  for (let v = 1e5; v <= 2e6; v += 1e5) {
+    const c = document.createElement("button");
+    c.type = "button";
+    c.dataset.v = v;
+    c.textContent = "$ " + v.toLocaleString("es-CO");
+    cfgChipsCont.appendChild(c);
+  }
+  const cfgChips = cfgChipsCont.querySelectorAll("button");
+  const cfgFrec = document.querySelectorAll("#sim-cfg-frec button");
+  const cfgCuotas = document.getElementById("sim-cfg-cuotas");
+  const CFG_PASO = 5e4;
+  const CFG_MAX = 2e6;
+  function ponerValorSimulado(n) {
+    inputValor.value = formatearMiles(String(Math.min(CFG_MAX, Math.max(0, Math.round(n)))));
+    renderizarSimulacion();
+  }
+  function sincronizarControlesCfg() {
+    const v = numeroDesdeCampo(inputValor.value);
+    const min = Number(cfgSlider.min), max = Number(cfgSlider.max);
+    const enRango = Math.min(max, Math.max(min, v));
+    inputValor.style.width = Math.max(inputValor.value.length, 1) + 0.5 + "ch";
+    inputPorcentaje.style.width = Math.max(inputPorcentaje.value.length, 1) + 0.2 + "ch";
+    cfgSlider.value = enRango;
+    cfgSlider.style.setProperty("--p", (enRango - min) / (max - min) * 100 + "%");
+    cfgChips.forEach(b => b.classList.toggle("on", Number(b.dataset.v) === v));
+    cfgFrec.forEach(b => b.classList.toggle("on", b.dataset.valor === simFrecuencia));
+    cfgCuotas.querySelectorAll("button").forEach(b => b.classList.toggle("on", Number(b.dataset.n) === simCuotas));
+    const chipAct = cfgChipsCont.querySelector("button.on");
+    if (chipAct && cfgChipsCont.clientWidth) cfgChipsCont.scrollLeft = Math.max(0, chipAct.offsetLeft - (cfgChipsCont.clientWidth - chipAct.offsetWidth) / 2);
+    const act = cfgCuotas.querySelector("button.on");
+    if (act && cfgCuotas.clientWidth) cfgCuotas.scrollLeft = Math.max(0, act.offsetLeft - (cfgCuotas.clientWidth - act.offsetWidth) / 2);
+  }
+  for (let n = 1; n <= 12; n++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.n = n;
+    b.textContent = n;
+    b.addEventListener("click", () => {
+      const original = Array.from(grillaCuotas.querySelectorAll("button")).find(x => Number(x.textContent) === n);
+      if (original) original.click();
+    });
+    cfgCuotas.appendChild(b);
+  }
+  cfgFrec.forEach(b => b.addEventListener("click", () => {
+    const original = document.querySelector('.sim-opcion-frecuencia[data-valor="' + b.dataset.valor + '"]');
+    if (original) original.click();
+  }));
+  inputValor.addEventListener("input", () => {
+    if (numeroDesdeCampo(inputValor.value) > CFG_MAX) ponerValorSimulado(CFG_MAX);
+  });
+  cfgChips.forEach(b => b.addEventListener("click", () => ponerValorSimulado(Number(b.dataset.v))));
+  cfgSlider.addEventListener("input", () => ponerValorSimulado(Number(cfgSlider.value)));
+  document.getElementById("sim-cfg-menos").addEventListener("click", () => ponerValorSimulado(numeroDesdeCampo(inputValor.value) - CFG_PASO));
+  document.getElementById("sim-cfg-mas").addEventListener("click", () => ponerValorSimulado(numeroDesdeCampo(inputValor.value) + CFG_PASO));
+  document.getElementById("sim-cfg-info").addEventListener("click", e => {
+    e.stopPropagation();
+    const prev = document.getElementById("ayuda-i-overlay");
+    if (prev) prev.remove();
+    const ov = document.createElement("div");
+    ov.id = "ayuda-i-overlay";
+    ov.innerHTML = '<div class="ai-caja" role="dialog" aria-modal="true"><div class="ai-titulo">Tasa base</div><div class="ai-sub">Qué es</div><div class="ai-txt">Es el porcentaje base con el que se calcula la simulación. Se suma una vez por cada bloque de cuotas: cada 4 cuotas en semanal, cada 2 en quincenal y cada 1 en mensual.</div><button type="button" class="ai-ok">Entendido</button></div>';
+    const cerrar = () => ov.remove();
+    ov.querySelector(".ai-ok").addEventListener("click", cerrar);
+    ov.addEventListener("click", ev => { if (ev.target === ov) cerrar(); });
+    document.body.appendChild(ov);
+  });
+  sincronizarControlesCfg();
+  let pantallaAntesDeSimulador = [];
+  let navAntesSim = "flex";
+  let scrollAntesSim = 0;
+  function abrirSimuladorDesdeAqui() {
+    if (screenSimulador.style.display === "block") return;
+    const visibles = Array.from(document.querySelectorAll(".app")).filter(a => a !== screenSimulador && getComputedStyle(a).display !== "none");
+    pantallaAntesDeSimulador = (visibles.length ? visibles : [screenInicio]).map(a => ({ el: a, d: a.style.display }));
+    navAntesSim = bottomNav.style.display;
+    scrollAntesSim = window.scrollY || 0;
+    pantallaAntesDeSimulador.forEach(x => x.el.style.display = "none");
     bottomNav.style.display = "none";
     screenSimulador.style.display = "block";
     renderizarSimulacion();
     window.scrollTo(0, 0);
-  });
+  }
+  document.getElementById("btn-abrir-simulador").addEventListener("click", abrirSimuladorDesdeAqui);
+  document.querySelectorAll(".btn-sim-header").forEach(b => b.addEventListener("click", abrirSimuladorDesdeAqui));
   document.getElementById("btn-cerrar-simulador").addEventListener("click", () => {
     screenSimulador.style.display = "none";
-    (pantallaAntesDeSimulador || screenInicio).style.display = "block";
-    bottomNav.style.display = "flex";
-    window.scrollTo(0, 0);
+    pantallaAntesDeSimulador.forEach(x => x.el.style.display = x.d === "none" ? "block" : x.d);
+    bottomNav.style.display = navAntesSim || "flex";
+    window.scrollTo(0, scrollAntesSim);
   });
 })();
 
@@ -36004,7 +36238,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1475"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1485"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
