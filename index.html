@@ -8302,6 +8302,103 @@ html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .np-cliente-ava
 html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .np-titulo{ color:#7A3300; }
 html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .header h1{ color:#B94A00; }
 html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .btn-guardar-prestamo{ background:#D95D00; border:1px solid #B94A00; box-shadow:0 4px 10px rgba(150,70,0,0.28); }
+
+/* v1486: aviso de respaldo en Inicio */
+.aviso-respaldo{ display:flex; gap:12px; align-items:flex-start; margin:12px 16px 4px; padding:14px 14px 12px; border-radius:16px; background:#FFF4DC; border:1.5px solid #F0C36A; box-shadow:0 3px 10px rgba(150,100,0,.12); }
+.aviso-respaldo-ico{ font-size:26px; line-height:1; margin-top:2px; }
+.aviso-respaldo-cuerpo{ flex:1 1 auto; min-width:0; }
+.aviso-respaldo-tit{ font-size:16px; font-weight:800; color:#6B4300; }
+.aviso-respaldo-txt{ font-size:13.5px; line-height:1.4; color:#7A5A1E; margin-top:3px; }
+.aviso-respaldo-bt{ display:flex; gap:8px; margin-top:10px; }
+.aviso-respaldo-bt button{ height:38px; border-radius:11px; font:700 14px Inter,system-ui,sans-serif; padding:0 14px; -webkit-tap-highlight-color:transparent; }
+.aviso-respaldo-si{ background:#B45309; color:#fff; border:0; flex:1 1 auto; }
+.aviso-respaldo-no{ background:transparent; color:#7A5A1E; border:1.5px solid #E0B766; }
+
+/* v1487: botón "Pagó" en Pagan hoy */
+.ph-card .ph-pago{ display:block; width:100%; margin-top:10px; height:42px; border:0; border-radius:12px; background:linear-gradient(180deg,#27B96B,#1E9E5A); color:#fff; font:800 16px Inter,system-ui,sans-serif; letter-spacing:.2px; box-shadow:0 3px 8px rgba(30,158,90,.30); -webkit-tap-highlight-color:transparent; }
+.ph-card .ph-pago:active{ transform:scale(.98); }
+.ph-card.ph-cobrada .ph-pago{ display:none; }
+
+/* v1488: aviso al prestar */
+.np-aviso-cliente{ margin:10px 0 4px; padding:10px 12px; border-radius:14px; background:#FFF6E5; border:1.5px solid #F2D49B; }
+.np-aviso-cliente.np-aviso-rojo{ background:#FDECEC; border-color:#F2B8B8; }
+.np-aviso-cliente .np-aviso-txt{ font:700 14px Inter,system-ui,sans-serif; color:#8A5200; margin-bottom:8px; }
+.np-aviso-cliente.np-aviso-rojo .np-aviso-txt{ color:#A32020; }
+.np-aviso-cliente .np-aviso-txt[style*="none"] + .np-aviso-copiar{ margin-top:0; }
+.np-aviso-cliente .np-aviso-copiar{ width:100%; height:40px; border-radius:12px; border:1.5px solid #C9DDEE; background:#EBF4FB; color:#1A365D; font:700 15px Inter,system-ui,sans-serif; }
+.np-aviso-cliente .np-aviso-copiar:active{ transform:scale(.98); }
+
+/* v1489: panel Resumen */
+#screen-resumen .rs-tabs{ display:flex; gap:6px; padding:5px; background:#E6EEF5; border-radius:14px; margin:4px 0 8px; }
+#screen-resumen .rs-tab{ flex:1; height:42px; border:0; border-radius:10px; background:transparent; color:#4A5D73; font:700 15px Inter,system-ui,sans-serif; }
+#screen-resumen .rs-tab.activo{ background:#1E2F6B; color:#fff; box-shadow:0 2px 6px rgba(30,47,107,.25); }
+#screen-resumen .rs-periodo{ text-align:center; color:#5B6B7F; font:600 14px Inter,system-ui,sans-serif; margin-bottom:10px; }
+#screen-resumen .rs-hero{ background:linear-gradient(160deg,#1F9D5B,#157A45); color:#fff; border-radius:20px; padding:18px; text-align:center; box-shadow:0 6px 16px rgba(21,122,69,.25); }
+#screen-resumen .rs-hero-etq{ font:600 14px Inter,system-ui,sans-serif; opacity:.9; }
+#screen-resumen .rs-hero-valor{ font:800 38px Inter,system-ui,sans-serif; margin:4px 0; }
+#screen-resumen .rs-hero-sub{ font:600 14px Inter,system-ui,sans-serif; opacity:.9; }
+#screen-resumen .rs-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+#screen-resumen .rs-card{ background:#fff; border:1px solid #DCE6EF; border-radius:16px; padding:12px 14px; }
+#screen-resumen .rs-card.rs-verde{ background:#EAF7EF; border-color:#BFE3CD; }
+#screen-resumen .rs-etq{ font:600 13px Inter,system-ui,sans-serif; color:#5B6B7F; }
+#screen-resumen .rs-val{ font:800 20px Inter,system-ui,sans-serif; color:#14233B; margin-top:3px; }
+#screen-resumen .rs-sub{ font:500 12px Inter,system-ui,sans-serif; color:#7A8899; margin-top:2px; }
+#screen-resumen .rs-bloque{ background:#fff; border:1px solid #DCE6EF; border-radius:16px; padding:12px 14px; margin-bottom:12px; }
+#screen-resumen .rs-bloque-tit{ font:700 15px Inter,system-ui,sans-serif; color:#1E2F6B; margin-bottom:8px; }
+#screen-resumen .rs-fila{ display:flex; justify-content:space-between; align-items:center; padding:8px 0; font:600 15px Inter,system-ui,sans-serif; color:#14233B; }
+#screen-resumen .rs-fila + .rs-fila{ border-top:1px solid #EDF2F7; }
+#screen-resumen .rs-fila.rs-rojo{ color:#B42318; }
+#screen-resumen .rs-barras{ display:flex; gap:6px; align-items:flex-end; height:150px; }
+#screen-resumen .rs-barra-col{ flex:1; display:flex; flex-direction:column; align-items:center; height:100%; min-width:0; }
+#screen-resumen .rs-barra-v{ font:700 10px Inter,system-ui,sans-serif; color:#4A5D73; height:14px; white-space:nowrap; }
+#screen-resumen .rs-barra-t{ flex:1; width:100%; display:flex; align-items:flex-end; }
+#screen-resumen .rs-barra{ width:100%; background:#8FD0AB; border-radius:6px 6px 2px 2px; }
+#screen-resumen .rs-barra-col.hoy .rs-barra{ background:#1F9D5B; }
+#screen-resumen .rs-barra-d{ font:700 12px Inter,system-ui,sans-serif; color:#5B6B7F; margin-top:4px; }
+
+#screen-resumen .rs-con-i{ position:relative; }
+#screen-resumen .rs-i{ position:absolute; top:8px; right:8px; width:24px; height:24px; border-radius:50%; border:1.5px solid #9DB2C7; background:#fff; color:#4A5D73; font:700 14px Georgia,serif; font-style:italic; line-height:1; padding:0; display:flex; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent; }
+#screen-resumen .rs-hero .rs-i{ border-color:rgba(255,255,255,.7); background:rgba(255,255,255,.2); color:#fff; }
+#screen-resumen .rs-i.rs-i-fila{ position:static; display:inline-flex; margin-left:8px; vertical-align:middle; width:22px; height:22px; }
+#screen-resumen .rs-explica{ font:500 13px/1.35 Inter,system-ui,sans-serif; color:#3D4F63; background:#F1F6FB; border-radius:10px; padding:8px 10px; margin-top:8px; }
+#screen-resumen .rs-hero .rs-explica{ background:rgba(255,255,255,.18); color:#fff; text-align:left; }
+#screen-resumen .rs-grid .rs-card .rs-explica{ grid-column:auto; }
+#screen-resumen .rs-card .rs-etq{ padding-right:26px; }
+#screen-resumen .rs-bloque-tit{ padding-right:30px; }
+#screen-resumen .rs-tab{ font-size:14px; padding:0 4px; }
+#screen-resumen .rs-grid{ align-items:start; }
+#screen-resumen .rs-tab{ font-size:13px; }
+#screen-resumen .rs-barras{ gap:3px; }
+#screen-resumen .rs-barra-v{ font-size:8px; }
+
+#screen-resumen .rs-hero{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
+#screen-resumen .rs-hero:active{ transform:scale(.99); }
+#screen-resumen .rs-hero-toca{ margin-top:8px; font:700 13px Inter,system-ui,sans-serif; opacity:.95; }
+#rs-modal-ov{ position:fixed; inset:0; z-index:100000; background:rgba(15,25,45,.55); align-items:flex-end; justify-content:center; }
+#rs-modal-ov .rs-modal{ width:100%; max-width:480px; max-height:78vh; background:#fff; border-radius:22px 22px 0 0; display:flex; flex-direction:column; padding:16px 16px 22px; box-shadow:0 -8px 30px rgba(0,0,0,.25); }
+#rs-modal-ov .rs-modal-cab{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px; }
+#rs-modal-ov .rs-modal-tit{ font:800 19px Inter,system-ui,sans-serif; color:#14233B; }
+#rs-modal-ov .rs-modal-sub{ font:600 14px Inter,system-ui,sans-serif; color:#1F9D5B; margin-top:2px; }
+#rs-modal-ov .rs-modal-x{ width:34px; height:34px; border-radius:50%; border:0; background:#EEF2F6; color:#4A5D73; font-size:16px; flex-shrink:0; }
+#rs-modal-ov .rs-modal-lista{ overflow-y:auto; -webkit-overflow-scrolling:touch; }
+#rs-modal-ov .rs-modal-fila{ display:flex; justify-content:space-between; align-items:center; gap:10px; padding:11px 2px; border-bottom:1px solid #EDF2F7; }
+#rs-modal-ov .rs-modal-fila:last-child{ border-bottom:0; }
+#rs-modal-ov .rs-modal-nom{ font:700 15.5px Inter,system-ui,sans-serif; color:#14233B; }
+#rs-modal-ov .rs-modal-n{ font:500 12.5px Inter,system-ui,sans-serif; color:#7A8899; margin-top:2px; }
+#rs-modal-ov .rs-modal-mon{ font:800 16px Inter,system-ui,sans-serif; color:#157A45; white-space:nowrap; }
+#rs-modal-ov .rs-modal-vacio{ text-align:center; color:#7A8899; padding:26px 0; font:600 15px Inter,system-ui,sans-serif; }
+
+/* v1494: etiqueta buen / mal pagador */
+.pagador-pill{ display:inline-block; vertical-align:middle; margin-left:7px; padding:2px 8px; border-radius:99px; font:800 10.5px Inter,system-ui,sans-serif; letter-spacing:.3px; line-height:1.4; white-space:nowrap; }
+.pagador-pill.pagador-bueno{ background:#E3F5EA; color:#12803F; border:1px solid #9AD6B3; }
+.pagador-pill.pagador-regular{ background:#FFF3D6; color:#9A6200; border:1px solid #F0CF86; }
+.pagador-pill.pagador-malo{ background:#FDE7E7; color:#B42318; border:1px solid #F1AFAF; }
+.pagador-pill.pagador-nuevo{ background:#EEF1F5; color:#5B6B7F; border:1px solid #D3DAE3; }
+.pagador-detalle{ text-align:center; margin:2px 14px 8px; }
+.pagador-detalle .pagador-pill{ margin-left:0; font-size:13px; padding:4px 12px; }
+.pagador-detalle .pagador-detalle-txt{ font:500 12.5px/1.35 Inter,system-ui,sans-serif; color:#5B6B7F; margin-top:5px; }
+.pagador-linea{ margin:0 0 4px; line-height:1; }
+.pagador-linea .pagador-pill{ margin-left:0; }
 </style>
 
 </head>
@@ -8450,6 +8547,19 @@ html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .btn-guardar-pr
     </div>
   </header>
 
+  <div class="aviso-respaldo" id="aviso-respaldo" style="display:none;" role="alert">
+    <div class="aviso-respaldo-ico" aria-hidden="true">&#128190;</div>
+    <div class="aviso-respaldo-cuerpo">
+      <div class="aviso-respaldo-tit" id="aviso-respaldo-tit">Haz tu respaldo</div>
+      <div class="aviso-respaldo-txt">Guárdalo fuera del teléfono (iCloud, Archivos o WhatsApp). Si pierdes el equipo, tus datos se van con él.</div>
+      <div class="aviso-respaldo-bt">
+        <button type="button" class="aviso-respaldo-si" id="aviso-respaldo-ahora">Respaldar ahora</button>
+        <button type="button" class="aviso-respaldo-no" id="aviso-respaldo-luego">Más tarde</button>
+      </div>
+    </div>
+  </div>
+
+
   
   <section class="welcome">
     
@@ -8544,7 +8654,7 @@ html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .btn-guardar-pr
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
       </div>
       <div class="value" id="dashboard-ganancias">$0</div>
-      <div class="label">Ganancias</div>
+      <div class="label">Utilidad</div>
     </div>
 
     <div class="card stat-card clickeable tinte-rojo" id="tarjeta-mora-cobrada" role="button" aria-label="Ver quién pagó la mora cobrada hoy">
@@ -8835,11 +8945,59 @@ html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .btn-guardar-pr
         </div>
         <span>Recordatorios</span>
       </button>
+      <button type="button" class="quick-item" id="btn-accion-resumen">
+        <div class="icon-container naranja">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </div>
+        <span>Resumen</span>
+      </button>
     </div>
   </section>
 
 </div>
 
+
+<div class="app" id="screen-resumen" style="display:none;">
+  <header class="header">
+    <button class="back-btn" id="btn-cerrar-resumen" aria-label="Volver">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <h1>Resumen</h1>
+    <span class="header-spacer"></span>
+  </header>
+  <section class="detail-body">
+    <div class="rs-tabs" id="rs-tabs">
+      <button type="button" class="rs-tab activo" data-rs="hoy">Del día</button>
+      <button type="button" class="rs-tab" data-rs="semana">De la semana</button>
+      <button type="button" class="rs-tab" data-rs="mes">Del mes</button>
+      <button type="button" class="rs-tab" data-rs="anio">Del año</button>
+    </div>
+    <div class="rs-periodo" id="rs-periodo"></div>
+    <div class="rs-hero">
+      <div class="rs-hero-etq">Total cobrado</div>
+      <div class="rs-hero-valor" id="rs-cobrado">$0</div>
+      <div class="rs-hero-sub" id="rs-abonos">0 abonos</div>
+      <div class="rs-hero-toca">Toca para ver quién pagó ›</div>
+    </div>
+    <div class="rs-grid">
+      <div class="rs-card"><div class="rs-etq">Capital recuperado</div><div class="rs-val" id="rs-capital">$0</div></div>
+      <div class="rs-card"><div class="rs-etq">Intereses</div><div class="rs-val" id="rs-interes">$0</div></div>
+      <div class="rs-card"><div class="rs-etq">Mora cobrada</div><div class="rs-val" id="rs-mora">$0</div></div>
+      <div class="rs-card"><div class="rs-etq">Gastos</div><div class="rs-val" id="rs-gastos">$0</div></div>
+      <div class="rs-card"><div class="rs-etq">Prestado</div><div class="rs-val" id="rs-prestado">$0</div><div class="rs-sub" id="rs-prestado-n">0 préstamos</div></div>
+      <div class="rs-card rs-verde"><div class="rs-etq">Utilidad</div><div class="rs-val" id="rs-utilidad">$0</div><div class="rs-sub">intereses + mora − gastos</div></div>
+    </div>
+    <div class="rs-bloque">
+      <div class="rs-bloque-tit">Por cobrar en el período</div>
+      <div class="rs-fila"><span class="rs-fila-txt"><span id="rs-porcobrar-n">0 cuotas</span></span><b id="rs-porcobrar">$0</b></div>
+      <div class="rs-fila rs-rojo"><span class="rs-fila-txt"><span id="rs-vencidas-n">0 cuotas vencidas (total)</span></span><b id="rs-vencidas">$0</b></div>
+    </div>
+    <div class="rs-bloque" id="rs-bloque-dias">
+      <div class="rs-bloque-tit">Cobrado por día</div>
+      <div class="rs-barras" id="rs-barras"></div>
+    </div>
+  </section>
+</div>
 
 <div class="app" id="screen-clientes" style="display:none;">
 
@@ -9351,7 +9509,7 @@ html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .btn-guardar-pr
         </button>
       </div>
 
-      
+      <div class="pagador-detalle" id="detalle-pagador" style="display:none;"></div>
       <div style="text-align:center;">
         <span class="cliente-estado-badge activo" id="cliente-estado-badge">
           <span class="dot"></span>ACTIVO
@@ -9613,6 +9771,10 @@ html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .btn-guardar-pr
         <div class="np-cliente-nombre" id="loan-cliente-nombre">Cliente</div>
         <div class="np-cliente-sub" id="np-cliente-sub">SIN RUTA</div>
       </div>
+    </div>
+    <div class="np-aviso-cliente" id="np-aviso-cliente" style="display:none;">
+      <div class="np-aviso-txt" id="np-aviso-txt"></div>
+      <button type="button" class="np-aviso-copiar" id="np-aviso-copiar">Copiar último crédito</button>
     </div>
 
     
@@ -14463,6 +14625,39 @@ function marcarBotonCargando(boton, cargando) {
   boton.style.opacity = cargando ? "0.6" : "1";
 }
 
+const RESPALDO_EXT_KEY = "prestaya_ultimo_respaldo_ext";
+const RESPALDO_POSP_KEY = "prestaya_respaldo_pospuesto";
+const RESPALDO_DIAS_AVISO = 7;
+function marcarRespaldoExterno() {
+  try { localStorage.setItem(RESPALDO_EXT_KEY, String(Date.now())); localStorage.removeItem(RESPALDO_POSP_KEY); } catch (e) {}
+  actualizarAvisoRespaldo();
+}
+function actualizarAvisoRespaldo() {
+  const caja = document.getElementById("aviso-respaldo");
+  if (!caja) return;
+  let mostrar = false, texto = "";
+  try {
+    const hayDatos = typeof clientesGuardados !== "undefined" && clientesGuardados.length > 0;
+    const ultimo = Number(localStorage.getItem(RESPALDO_EXT_KEY) || 0);
+    const hasta = Number(localStorage.getItem(RESPALDO_POSP_KEY) || 0);
+    const dias = ultimo ? Math.floor((Date.now() - ultimo) / 864e5) : null;
+    if (hayDatos && Date.now() > hasta && (dias === null || dias >= RESPALDO_DIAS_AVISO)) {
+      mostrar = true;
+      texto = dias === null ? "Aún no has guardado un respaldo fuera del teléfono" : "Llevas " + dias + " días sin respaldo";
+    }
+  } catch (e) {}
+  caja.style.display = mostrar ? "flex" : "none";
+  if (mostrar) document.getElementById("aviso-respaldo-tit").textContent = texto;
+}
+document.getElementById("aviso-respaldo-ahora").addEventListener("click", () => document.getElementById("btn-exportar-respaldo").click());
+document.getElementById("aviso-respaldo-luego").addEventListener("click", () => {
+  try { localStorage.setItem(RESPALDO_POSP_KEY, String(Date.now() + 864e5)); } catch (e) {}
+  actualizarAvisoRespaldo();
+});
+setTimeout(actualizarAvisoRespaldo, 1500);
+setInterval(actualizarAvisoRespaldo, 6e4);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) actualizarAvisoRespaldo(); });
+
 const btnExportarRespaldo = document.getElementById("btn-exportar-respaldo");
 
 btnExportarRespaldo.addEventListener("click", async () => {
@@ -14506,6 +14701,7 @@ btnExportarRespaldo.addEventListener("click", async () => {
       await podarRespaldosLocales(3);
     } catch (e) {}
     let compartidoOk = guardadoConSelectorCarpeta;
+    let canceladoShare = false;
     const archivo = new File([ blob ], nombreArchivo, {
       type: "application/json"
     });
@@ -14519,7 +14715,7 @@ btnExportarRespaldo.addEventListener("click", async () => {
         });
         compartidoOk = true;
       } catch (err) {
-        if (err && err.name === "AbortError") compartidoOk = true;
+        if (err && err.name === "AbortError") { compartidoOk = true; canceladoShare = true; }
       }
     }
     if (!compartidoOk && !usaPuenteNativoRespaldos()) {
@@ -14532,6 +14728,7 @@ btnExportarRespaldo.addEventListener("click", async () => {
       document.body.removeChild(enlace);
       setTimeout(() => URL.revokeObjectURL(url), 6e4);
     }
+    if (!canceladoShare) marcarRespaldoExterno();
     alert(guardadoConSelectorCarpeta ? "Copia de seguridad guardada correctamente en la carpeta que elegiste." : "Copia de seguridad creada correctamente. Guárdala también fuera del teléfono (Drive, correo, etc.) para mayor seguridad.");
   } catch (err) {
     console.warn("No se pudo crear la copia de seguridad:", err);
@@ -16240,7 +16437,7 @@ function construirBloqueTarjetaCliente(cliente, prestamosActivos) {
   bloque.className = "crn";
   const inhab = cliente.estadoCliente === "inhabilitado" ? '<span class="chip-inhabilitado">CON PÉRDIDA</span>' : "";
   const contador = prestamosActivos.length ? '<span class="crn-creditos" aria-label="' + prestamosActivos.length + ' préstamo(s) activo(s)">' + prestamosActivos.length + "</span>" : "";
-  const cab = '<div class="crn-fila-sup">' + (ruta ? '<div class="crn-ruta">' + ICO_PERSONA + "<span>" + esc(ruta) + '</span><i class="crn-punto"></i></div>' : "<div></div>") + contador + "</div>" + '<div class="crn-nombre">' + esc(cliente.nombre) + inhab + "</div>" + ((cliente.notas || "").trim() ? '<div class="crn-nota">' + esc((cliente.notas || "").trim()) + "</div>" : "");
+  const cab = '<div class="crn-fila-sup">' + (ruta ? '<div class="crn-ruta">' + ICO_PERSONA + "<span>" + esc(ruta) + '</span><i class="crn-punto"></i></div>' : "<div></div>") + contador + "</div>" + '<div class="crn-nombre">' + esc(cliente.nombre) + inhab + "</div>" + ((cliente.notas || "").trim() ? '<div class="crn-nota">' + esc((cliente.notas || "").trim()) + "</div>" : "") + htmlPagadorLista(cliente);
   if (!prestamosActivos.length) {
     bloque.innerHTML = '<div class="crn-izq">' + cab + '<div class="crn-linea">Teléfono: ' + esc(cliente.telefono || "—") + "</div>" + '<div class="crn-linea crn-linea-suave">Sin crédito activo</div></div>' + '<div class="crn-sep"></div>' + '<div class="crn-tile crn-tile-gris"><div class="crn-tile-main"><div class="crn-t-etq">Sin crédito activo</div></div></div>';
     return bloque;
@@ -16309,6 +16506,63 @@ function construirBloqueTarjetaCliente(cliente, prestamosActivos) {
 }
 
 const AVATAR_PERSONA_TARJETA = true;
+
+/* v1494: etiqueta automática de buen / mal pagador (solo cuotas cobradas + mora actual; no cambia ninguna fórmula financiera) */
+const PAGADOR_DIAS_GRACIA = 1;
+const PAGADOR_MIN_CUOTAS = 3;
+function calcularPagadorCliente(cliente) {
+  let total = 0, aTiempo = 0, diasTardeSuma = 0, nTarde = 0, vencidas = 0, maxMora = 0, perdida = false;
+  prestamosGuardados.forEach(p => {
+    if (p.clienteId !== cliente.id) return;
+    if (p.perdida) { perdida = true; return; }
+    if (p.refinanciado) return;
+    (p.plan || []).forEach(c => {
+      if (estaCuotaPagada(p, c.numero)) {
+        const f = fechaPagoCuota(p, c.numero);
+        if (!f) return;
+        const res = calcularPuntualidadPago(c, { fecha: f, aplicarA: "cuota" });
+        if (!res) return;
+        total++;
+        if (res.tipo === "tarde" && res.dias > PAGADOR_DIAS_GRACIA) { diasTardeSuma += res.dias; nTarde++; }
+        else aTiempo++;
+      } else if (cuotaVencida(p, c)) {
+        const dm = diasDeAtraso(c);
+        total++; vencidas++; diasTardeSuma += dm; nTarde++;
+        if (dm > maxMora) maxMora = dm;
+      }
+    });
+  });
+  const pct = total ? aTiempo / total : 1;
+  let nivel;
+  if (perdida || maxMora >= 15 || (total >= PAGADOR_MIN_CUOTAS && pct < 0.6)) nivel = "malo";
+  else if (total < PAGADOR_MIN_CUOTAS) nivel = "nuevo";
+  else if (pct >= 0.85 && vencidas === 0) nivel = "bueno";
+  else nivel = "regular";
+  return { nivel, total, aTiempo, pct, atrasoProm: nTarde ? Math.round(diasTardeSuma / nTarde) : 0, vencidas, maxMora, perdida };
+}
+const PAGADOR_TEXTO = { bueno: "Buen pagador", regular: "Pagador regular", malo: "Mal pagador", nuevo: "Sin historial" };
+function textoDetallePagador(d) {
+  if (d.perdida && !d.total) return "Tiene un crédito dado como pérdida";
+  const partes = [];
+  if (d.total) partes.push(d.aTiempo + " de " + d.total + " cuotas a tiempo (" + Math.round(d.pct * 100) + "%)");
+  if (d.atrasoProm) partes.push("atraso promedio " + d.atrasoProm + (d.atrasoProm === 1 ? " día" : " días"));
+  if (d.vencidas) partes.push(d.vencidas + (d.vencidas === 1 ? " cuota vencida" : " cuotas vencidas") + " hoy (hasta " + d.maxMora + " d)");
+  if (d.perdida) partes.push("tuvo un crédito perdido");
+  return partes.join(" · ") || "Aún sin cuotas suficientes para calificar";
+}
+function htmlPagadorLista(cliente) {
+  try {
+    const d = calcularPagadorCliente(cliente);
+    if (d.nivel === "nuevo") return "";
+    return '<div class="pagador-linea"><span class="pagador-pill pagador-' + d.nivel + '">' + PAGADOR_TEXTO[d.nivel] + "</span></div>";
+  } catch (e) { return ""; }
+}
+function crearPastillaPagador(d, corta) {
+  const sp = document.createElement("span");
+  sp.className = "pagador-pill pagador-" + d.nivel;
+  sp.textContent = corta ? ({ bueno: "BUENO", regular: "REGULAR", malo: "MALO", nuevo: "NUEVO" })[d.nivel] : PAGADOR_TEXTO[d.nivel];
+  return sp;
+}
 
 function crearTarjetaCliente(cliente) {
   const card = document.createElement("div");
@@ -17435,6 +17689,15 @@ function abrirDetalleCliente(cliente) {
   detalleAvatar.classList.add("avatar-ilustrado-detalle");
   detalleAvatar.classList.toggle("avatar-femenino", detalleFemenino);
   detalleNombre.textContent = cliente.nombre;
+  try {
+    const dp = calcularPagadorCliente(cliente);
+    const cajaP = document.getElementById("detalle-pagador");
+    cajaP.innerHTML = "";
+    cajaP.appendChild(crearPastillaPagador(dp, false));
+    const tx = document.createElement("div"); tx.className = "pagador-detalle-txt"; tx.textContent = textoDetallePagador(dp);
+    cajaP.appendChild(tx);
+    cajaP.style.display = "block";
+  } catch (e) {}
   detalleTelefono.textContent = cliente.telefono && cliente.telefono.trim() ? cliente.telefono : "Sin registrar";
   detalleDocumento.textContent = cliente.documento && cliente.documento.trim() ? cliente.documento : "Sin registrar";
   detalleRuta.textContent = cliente.ruta && cliente.ruta.trim() ? cliente.ruta : "Sin asignar";
@@ -18945,6 +19208,55 @@ function resetFormularioPrestamo() {
   establecerTipoPrestamoFormulario(false);
 }
 
+/* v1488: aviso al prestar (otros créditos activos / cuotas vencidas) y botón para copiar el último crédito */
+function ultimoPrestamoDeCliente(cliente) {
+  const suyos = prestamosGuardados.filter(p => p.clienteId === cliente.id && !p.perdida);
+  return suyos.length ? suyos[suyos.length - 1] : null;
+}
+function actualizarAvisoNuevoPrestamo() {
+  const caja = document.getElementById("np-aviso-cliente");
+  const txt = document.getElementById("np-aviso-txt");
+  const btn = document.getElementById("np-aviso-copiar");
+  caja.style.display = "none";
+  caja.classList.remove("np-aviso-rojo");
+  if (!clienteEnDetalle || prestamoEditandoId) return;
+  const activos = prestamosGuardados.filter(p => p.clienteId === clienteEnDetalle.id && p.estado === "activo");
+  const vencidas = activos.reduce((n, p) => n + contarCuotasVencidas(p), 0);
+  const saldo = activos.reduce((t, p) => t + (saldoPendientePrestamo(p) || 0), 0);
+  const ultimo = ultimoPrestamoDeCliente(clienteEnDetalle);
+  let partes = [];
+  if (activos.length) {
+    partes.push("Ya tiene " + activos.length + (activos.length === 1 ? " crédito activo" : " créditos activos") + " · saldo " + formatearPesos(Math.round(saldo)));
+  }
+  if (vencidas) partes.push(vencidas + (vencidas === 1 ? " cuota vencida" : " cuotas vencidas"));
+  let dPagNP = null;
+  try { dPagNP = calcularPagadorCliente(clienteEnDetalle); } catch (e) {}
+  if (dPagNP && dPagNP.nivel !== "nuevo") partes.push("Historial: " + PAGADOR_TEXTO[dPagNP.nivel].toLowerCase() + " (" + Math.round(dPagNP.pct * 100) + "% a tiempo)");
+  txt.textContent = partes.join(" · ");
+  txt.style.display = partes.length ? "block" : "none";
+  btn.style.display = ultimo ? "block" : "none";
+  if (vencidas || (dPagNP && dPagNP.nivel === "malo")) caja.classList.add("np-aviso-rojo");
+  if (partes.length || ultimo) caja.style.display = "block";
+}
+function copiarUltimoCreditoEnFormulario() {
+  const p = clienteEnDetalle && ultimoPrestamoDeCliente(clienteEnDetalle);
+  if (!p) return;
+  const disparar = (el, ev) => el.dispatchEvent(new Event(ev, { bubbles: true }));
+  selectTipoInteres.value = p.tipoInteres;
+  disparar(selectTipoInteres, "change");
+  selectFrecuencia.value = p.frecuencia;
+  disparar(selectFrecuencia, "change");
+  inputValorPrestamo.value = formatearMiles(p.valor);
+  disparar(inputValorPrestamo, "input");
+  inputCuotasPrestamo.value = String(p.cuotas);
+  disparar(inputCuotasPrestamo, "input");
+  inputTasaInteres.value = textoTasaSinCeros(p.tasa || 0);
+  disparar(inputTasaInteres, "input");
+  establecerTipoPrestamoFormulario(!!p.soloInteres);
+  mostrarMensajeToast("Datos copiados del último crédito", document.getElementById("np-aviso-copiar"));
+}
+document.getElementById("np-aviso-copiar").addEventListener("click", copiarUltimoCreditoEnFormulario);
+
 btnAbrirNuevoPrestamo.addEventListener("click", () => {
   if (!clienteEnDetalle) return;
   if (clienteEnDetalle.bloqueadoGeneral) {
@@ -18973,6 +19285,7 @@ btnAbrirNuevoPrestamo.addEventListener("click", () => {
   document.getElementById("titulo-form-prestamo").textContent = "Nuevo Préstamo";
   document.getElementById("texto-btn-guardar-prestamo").textContent = "Guardar Préstamo";
   loanClienteNombre.textContent = clienteEnDetalle.nombre;
+  actualizarAvisoNuevoPrestamo();
   screenDetalleCliente.style.display = "none";
   screenNuevoPrestamo.style.display = "block";
   screenNuevoPrestamo.classList.remove("screen-anim");
@@ -20714,26 +21027,6 @@ function moraCobradaPrestamo(prestamo) {
   return pagosDe(prestamo).filter(p => p.aplicarA === "mora").reduce((s, p) => s + (p.monto || 0), 0);
 }
 
-const NIVELES_CLIENTE_ORDEN = [ "nuevo", "bronce", "plata", "oro", "premium" ];
-
-function recalcularNivelCliente(cliente, prestamoRecienFinalizado) {
-  if (!cliente || !prestamoRecienFinalizado) return;
-  let indiceActual = NIVELES_CLIENTE_ORDEN.indexOf(cliente.nivelCliente || "nuevo");
-  if (indiceActual === -1) indiceActual = 0;
-  const tuvoMora = moraCobradaPrestamo(prestamoRecienFinalizado) > 0;
-  if (tuvoMora) {
-    cliente.nivelRachaSinAtraso = 0;
-    if (indiceActual > 0) indiceActual -= 1;
-  } else {
-    cliente.nivelRachaSinAtraso = (cliente.nivelRachaSinAtraso || 0) + 1;
-    if (cliente.nivelRachaSinAtraso >= 2) {
-      cliente.nivelRachaSinAtraso = 0;
-      if (indiceActual < NIVELES_CLIENTE_ORDEN.length - 1) indiceActual += 1;
-    }
-  }
-  cliente.nivelCliente = NIVELES_CLIENTE_ORDEN[indiceActual];
-}
-
 function actualizarBadgeNivelCliente(cliente) {
   const badgeNivel = document.getElementById("cliente-nivel-badge");
   const badgeTexto = document.getElementById("cliente-nivel-badge-texto");
@@ -20953,17 +21246,6 @@ function calcularEstadisticasGenerales(clavePeriodo) {
   const clientesConCredito = clientesConCreditoSet.size;
   const clientesSinCredito = totalClientes - clientesConCredito;
   const clientesNuevosPeriodo = clientesGuardados.filter(c => dentroDelRango(new Date(c.id).toISOString())).length;
-  const nivelesConteo = {
-    nuevo: 0,
-    bronce: 0,
-    plata: 0,
-    oro: 0,
-    premium: 0
-  };
-  clientesGuardados.forEach(c => {
-    const n = c.nivelCliente || "nuevo";
-    if (nivelesConteo[n] !== undefined) nivelesConteo[n]++;
-  });
   const totalPagosEvaluados = pagosPuntuales + pagosAtrasados;
   const porcentajePuntualidad = totalPagosEvaluados > 0 ? pagosPuntuales / totalPagosEvaluados * 100 : 0;
   const tasaRecuperacion = totalPrestadoHistorico > 0 ? totalRecaudadoHistorico / totalPrestadoHistorico * 100 : 0;
@@ -21024,7 +21306,6 @@ function calcularEstadisticasGenerales(clavePeriodo) {
     pagosPuntuales,
     pagosAtrasados,
     porcentajePuntualidad,
-    nivelesConteo,
     tasaRecuperacion,
     porcentajeCreditosPagados,
     promedioPrestadoPorCliente,
@@ -26644,11 +26925,6 @@ btnGuardarAbono.addEventListener("click", async () => {
   prestamosGuardados[indice].estado = todasPagadas || cerradoSinCobro(prestamosGuardados[indice]) ? "finalizado" : "activo";
   if (todasPagadas && !prestamosGuardados[indice].fechaFinalizacion) {
     prestamosGuardados[indice].fechaFinalizacion = fechaISO;
-    const clienteDelNivel = clientesGuardados.find(c => c.id === prestamosGuardados[indice].clienteId);
-    if (clienteDelNivel) {
-      recalcularNivelCliente(clienteDelNivel, prestamosGuardados[indice]);
-      guardarClientes(clientesGuardados);
-    }
   } else if (!todasPagadas) {
     delete prestamosGuardados[indice].fechaFinalizacion;
   }
@@ -27539,11 +27815,6 @@ document.getElementById("btn-guardar-editar-pago").addEventListener("click", () 
   prestamo.estado = todasPagadas || cerradoSinCobro(prestamo) ? "finalizado" : "activo";
   if (todasPagadas && !prestamo.fechaFinalizacion) {
     prestamo.fechaFinalizacion = pago.fecha;
-    const clienteDelNivel = clientesGuardados.find(c => c.id === prestamo.clienteId);
-    if (clienteDelNivel) {
-      recalcularNivelCliente(clienteDelNivel, prestamo);
-      guardarClientes(clientesGuardados);
-    }
   } else if (!todasPagadas) {
     delete prestamo.fechaFinalizacion;
   }
@@ -29368,11 +29639,6 @@ document.getElementById("btn-confirmar-renovacion").addEventListener("click", ()
   prestamosGuardados[indice].estado = "finalizado";
   if (!prestamosGuardados[indice].fechaFinalizacion) {
     prestamosGuardados[indice].fechaFinalizacion = hoyISO;
-    const clienteDelNivel = clientesGuardados.find(c => c.id === prestamosGuardados[indice].clienteId);
-    if (clienteDelNivel) {
-      recalcularNivelCliente(clienteDelNivel, prestamosGuardados[indice]);
-      guardarClientes(clientesGuardados);
-    }
   }
   guardarPrestamos(prestamosGuardados);
   actualizarMoraCobradaDashboard();
@@ -29486,11 +29752,6 @@ document.getElementById("btn-guardar-descuento").addEventListener("click", () =>
     prestamoEnDetalle.estado = "finalizado";
     if (!prestamoEnDetalle.fechaFinalizacion) {
       prestamoEnDetalle.fechaFinalizacion = (new Date).toISOString();
-      const clienteDelNivel = clientesGuardados.find(c => c.id === prestamoEnDetalle.clienteId);
-      if (clienteDelNivel && typeof recalcularNivelCliente === "function") {
-        recalcularNivelCliente(clienteDelNivel, prestamoEnDetalle);
-        guardarClientes(clientesGuardados);
-      }
     }
   }
   guardarPrestamos(prestamosGuardados);
@@ -30920,6 +31181,40 @@ function actualizarBadgePaganHoy() {
   badge.style.display = cantidad > 0 ? "flex" : "none";
 }
 
+/* v1487: botón "Pagó" — registra la cuota completa (efectivo, hoy) con la misma lógica de Agregar abono y abre el comprobante */
+function pagarCuotaDesdePaganHoy(item) {
+  const prestamo = prestamosGuardados.find(p => p.id === item.prestamo.id) || item.prestamo;
+  const cuota = (prestamo.plan || []).find(c => c.numero === item.cuota.numero) || item.cuota;
+  const cli = clientesGuardados.find(c => c.id === prestamo.clienteId) || item.cliente;
+  const pendiente = Math.round(pendienteDeCuota(prestamo, cuota));
+  if (pendiente <= 0) {
+    alert("Esta cuota ya está pagada.");
+    return;
+  }
+  const textoCuota = prestamo.soloInteres ? "Interés de la cuota " + cuota.numero : "Cuota " + cuota.numero + " de " + (prestamo.plan || []).length;
+  mostrarConfirmacion("¿Registrar este pago?", cli.nombre + "\n" + textoCuota + ": " + formatearPesos(pendiente) + "\nEn efectivo, con fecha de hoy.\nSe genera el comprobante.", "Sí, pagó", () => {
+    const scrollAntes = window.scrollY || 0;
+    abrirAgregarAbono(prestamo, cuota.numero);
+    if (screenAgregarAbono.style.display !== "block") return;
+    btnGuardarAbono.click();
+    if (screenAgregarAbono.style.display === "block") return;
+    screenDetallePrestamo.style.display = "none";
+    screenPaganHoy.style.display = "block";
+    bottomNav.style.display = "none";
+    try {
+      const co = leerCobradasPH();
+      if (estaCuotaPagada(prestamo, cuota.numero)) {
+        co[claveAplazadaPH(prestamo, cuota)] = { d: paganHoyFechaSeleccionada };
+        guardarCobradasPH(co);
+      }
+      renderizarPaganHoy();
+      generarDiasStripPaganHoy(paganHoyFechaSeleccionada);
+      actualizarBadgePaganHoy();
+    } catch (e) {}
+    window.scrollTo(0, scrollAntes);
+  });
+}
+
 function crearTarjetaPaganHoy(item) {
   const {cliente, prestamo, cuota, aplazada, fechaOriginal} = item;
   const card = document.createElement("div");
@@ -30952,7 +31247,7 @@ function crearTarjetaPaganHoy(item) {
     origTxt = "Era " + o.getDate() + " " + (MESES_ABREV_MIN[o.getMonth()] || "").toLowerCase();
   }
   const ICO_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>';
-  card.innerHTML = `\n      <button type="button" class="ph-check" aria-label="Marcar como cobrada"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg></button>\n      <button type="button" class="ph-reloj" aria-label="Aplazar recordatorio"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></button>\n      <button type="button" class="ph-envio" aria-label="Programar recordatorio por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg></button>\n      <div class="ph-cuerpo">\n        <div class="ph-nombre">${escaparHtml(cliente.nombre)}</div>\n        <div class="ph-pills">\n          <span class="ph-pill ph-monto">${formatearPesos(cuota.total)}</span>\n          ${frec ? `<span class="ph-pill ph-frec">${frec}</span>` : ""}\n          ${pillEnvioPH(prestamo, cuota)}\n          ${aplazada ? `<span class="ph-pill ph-aplz">Aplazada${origTxt ? " · " + origTxt : ""}</span>` : ""}\n        </div>\n        ${nota ? `<div class="ph-nota"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg><span>${escaparHtml(nota)}</span></div>` : ""}\n        <div class="ph-pie">\n          <div class="ph-fecha">${ICO_CAL}${proxima}</div>\n          <div class="ph-n">${cuota.numero} de ${prestamo.cuotas}</div>\n        </div>\n      </div>\n    `;
+  card.innerHTML = `\n      <button type="button" class="ph-check" aria-label="Marcar como cobrada"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg></button>\n      <button type="button" class="ph-reloj" aria-label="Aplazar recordatorio"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></button>\n      <button type="button" class="ph-envio" aria-label="Programar recordatorio por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg></button>\n      <div class="ph-cuerpo">\n        <div class="ph-nombre">${escaparHtml(cliente.nombre)}</div>\n        <div class="ph-pills">\n          <span class="ph-pill ph-monto">${formatearPesos(cuota.total)}</span>\n          ${frec ? `<span class="ph-pill ph-frec">${frec}</span>` : ""}\n          ${pillEnvioPH(prestamo, cuota)}\n          ${aplazada ? `<span class="ph-pill ph-aplz">Aplazada${origTxt ? " · " + origTxt : ""}</span>` : ""}\n        </div>\n        ${nota ? `<div class="ph-nota"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg><span>${escaparHtml(nota)}</span></div>` : ""}\n        <div class="ph-pie">\n          <div class="ph-fecha">${ICO_CAL}${proxima}</div>\n          <div class="ph-n">${cuota.numero} de ${prestamo.cuotas}</div>\n        </div>\n        <button type="button" class="ph-pago" aria-label="Registrar pago de esta cuota">Pagó</button>\n      </div>\n    `;
   card.querySelector(".ph-reloj").addEventListener("click", e => {
     e.stopPropagation();
     abrirMenuAplazarPH(item);
@@ -30965,6 +31260,10 @@ function crearTarjetaPaganHoy(item) {
   if (pillEnvio) pillEnvio.addEventListener("click", e => {
     e.stopPropagation();
     if (pillEnvio.classList.contains("lista")) enviarProgPH(claveAplazadaPH(prestamo, cuota)); else abrirEnvioProgPH(item);
+  });
+  card.querySelector(".ph-pago").addEventListener("click", e => {
+    e.stopPropagation();
+    pagarCuotaDesdePaganHoy(item);
   });
   card.querySelector(".ph-check").addEventListener("click", e => {
     e.stopPropagation();
@@ -32707,6 +33006,200 @@ document.getElementById("item-control-caja").addEventListener("click", () => {
   bottomNav.style.display = "none";
   window.scrollTo(0, 0);
 });
+
+/* v1489: panel Resumen del día y de la semana (reutiliza calcularCentroFinanciero y calcularRangoFechas) */
+let resumenPeriodoActivo = "hoy";
+function rangoResumen(clave) {
+  const r0 = calcularRangoFechas(clave);
+  if (clave === "semana") {
+    const fin = new Date(r0.inicio);
+    fin.setDate(fin.getDate() + 6);
+    fin.setHours(23, 59, 59, 999);
+    return { inicio: r0.inicio, fin };
+  }
+  if (clave === "mes") {
+    const fin = new Date(r0.inicio.getFullYear(), r0.inicio.getMonth() + 1, 0, 23, 59, 59, 999);
+    return { inicio: r0.inicio, fin };
+  }
+  if (clave === "anio") {
+    const fin = new Date(r0.inicio.getFullYear(), 11, 31, 23, 59, 59, 999);
+    return { inicio: r0.inicio, fin };
+  }
+  return r0;
+}
+function cobradoDeDatos(d) {
+  return d.interesCobradoPeriodo + d.capitalRecuperadoPeriodo + d.moraCobradaPeriodo;
+}
+function actualizarResumen() {
+  const clave = resumenPeriodoActivo;
+  const rango = rangoResumen(clave);
+  const rangoCobro = calcularRangoFechas(clave);
+  const d = calcularCentroFinanciero(rangoCobro);
+  const set = (id, t) => { document.getElementById(id).textContent = t; };
+  set("rs-cobrado", formatearPesos(Math.round(cobradoDeDatos(d))));
+  set("rs-abonos", d.numAbonosPeriodo + (d.numAbonosPeriodo === 1 ? " abono" : " abonos"));
+  set("rs-capital", formatearPesos(Math.round(d.capitalRecuperadoPeriodo)));
+  set("rs-interes", formatearPesos(Math.round(d.interesCobradoPeriodo)));
+  set("rs-mora", formatearPesos(Math.round(d.moraCobradaPeriodo)));
+  set("rs-gastos", formatearPesos(Math.round(d.gastosPeriodo)));
+  set("rs-prestado", formatearPesos(Math.round(d.prestadoPeriodo)));
+  set("rs-prestado-n", d.numPrestamosPeriodo + (d.numPrestamosPeriodo === 1 ? " préstamo" : " préstamos"));
+  set("rs-utilidad", formatearPesos(Math.round(d.utilidadGenerada)));
+  set("rs-periodo", clave === "hoy" ? formatearFechaCorta(rango.inicio) : (clave === "mes" || clave === "anio") ? formatearFechaCorta(rango.inicio) + " — " + formatearFechaCorta(new Date()) + " (hoy)" : formatearFechaCorta(rango.inicio) + " — " + formatearFechaCorta(rango.fin));
+  let nPor = 0, totPor = 0, nVen = 0, totVen = 0;
+  prestamosGuardados.forEach(p => {
+    if (p.estado !== "activo" || p.perdida || !clienteEstaActivo(p.clienteId) || cerradoSinCobro(p)) return;
+    (p.plan || []).forEach(c => {
+      if (estaCuotaPagada(p, c.numero)) return;
+      const pend = Math.round(pendienteDeCuota(p, c));
+      if (pend <= 0) return;
+      const f = new Date(c.fechaISO);
+      if (f >= rango.inicio && f <= rango.fin) { nPor++; totPor += pend; }
+      if (cuotaVencida(p, c)) { nVen++; totVen += pend; }
+    });
+  });
+  set("rs-porcobrar-n", nPor + (nPor === 1 ? " cuota" : " cuotas"));
+  set("rs-porcobrar", formatearPesos(totPor));
+  set("rs-vencidas-n", nVen + (nVen === 1 ? " cuota vencida (total)" : " cuotas vencidas (total)"));
+  set("rs-vencidas", formatearPesos(totVen));
+  const bloque = document.getElementById("rs-bloque-dias");
+  bloque.style.display = (clave === "semana" || clave === "anio") ? "block" : "none";
+  bloque.querySelector(".rs-bloque-tit").firstChild.textContent = clave === "anio" ? "Cobrado por mes" : "Cobrado por día";
+  if (clave === "anio") {
+    const meses = ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
+    const hoy = new Date();
+    const vals = meses.map((_, m) => {
+      const ini = new Date(hoy.getFullYear(), m, 1, 0, 0, 0, 0);
+      if (ini > hoy) return 0;
+      const fin = new Date(hoy.getFullYear(), m + 1, 0, 23, 59, 59, 999);
+      return cobradoDeDatos(calcularCentroFinanciero({ inicio: ini, fin }));
+    });
+    const max = Math.max(1, ...vals);
+    document.getElementById("rs-barras").innerHTML = vals.map((v, i) => '<div class="rs-barra-col' + (i === hoy.getMonth() ? " hoy" : "") + '"><div class="rs-barra-v">' + (v ? formatearPesosCorto(Math.round(v)) : "") + '</div><div class="rs-barra-t"><div class="rs-barra" style="height:' + Math.max(v ? 4 : 0, Math.round(v / max * 100)) + '%"></div></div><div class="rs-barra-d">' + meses[i] + '</div></div>').join("");
+  }
+  if (clave === "semana") {
+    const nombres = ["L", "M", "M", "J", "V", "S", "D"];
+    const vals = [];
+    for (let i = 0; i < 7; i++) {
+      const ini = new Date(rango.inicio); ini.setDate(ini.getDate() + i); ini.setHours(0, 0, 0, 0);
+      const fin = new Date(ini); fin.setHours(23, 59, 59, 999);
+      vals.push(ini > rango.fin || ini > new Date() ? 0 : cobradoDeDatos(calcularCentroFinanciero({ inicio: ini, fin })));
+    }
+    const max = Math.max(1, ...vals);
+    const hoyIdx = (new Date().getDay() + 6) % 7;
+    document.getElementById("rs-barras").innerHTML = vals.map((v, i) => '<div class="rs-barra-col' + (i === hoyIdx ? " hoy" : "") + '"><div class="rs-barra-v">' + (v ? formatearPesosCorto(Math.round(v)) : "") + '</div><div class="rs-barra-t"><div class="rs-barra" style="height:' + Math.max(v ? 4 : 0, Math.round(v / max * 100)) + '%"></div></div><div class="rs-barra-d">' + nombres[i] + '</div></div>').join("");
+  }
+}
+/* modal: clientes que pagaron en el período del Resumen */
+(function iniciarQuienPagoResumen() {
+  const ov = document.createElement("div");
+  ov.id = "rs-modal-ov"; ov.style.display = "none";
+  ov.innerHTML = '<div class="rs-modal"><div class="rs-modal-cab"><div><div class="rs-modal-tit" id="rs-modal-tit">Clientes que pagaron</div><div class="rs-modal-sub" id="rs-modal-sub"></div></div><button type="button" class="rs-modal-x" id="rs-modal-x" aria-label="Cerrar">✕</button></div><div class="rs-modal-lista" id="rs-modal-lista"></div></div>';
+  document.body.appendChild(ov);
+  const cerrar = () => { ov.style.display = "none"; };
+  ov.addEventListener("click", e => { if (e.target === ov) cerrar(); });
+  document.getElementById("rs-modal-x").addEventListener("click", cerrar);
+  window.abrirQuienPagoResumen = function () {
+    const rango = calcularRangoFechas(resumenPeriodoActivo);
+    const porCliente = new Map();
+    prestamosGuardados.forEach(p => {
+      pagosDe(p).forEach(pago => {
+        const f = new Date(pago.fecha);
+        if (!(f >= rango.inicio && f <= rango.fin)) return;
+        const valor = pago.aplicarA === "mora" ? (pago.monto || 0) : (pago.interesPagado || 0) + (pago.capitalPagado || 0);
+        const cli = clientesGuardados.find(c => c.id === p.clienteId);
+        const k = p.clienteId;
+        const e = porCliente.get(k) || { nombre: cli ? cli.nombre : "Cliente", total: 0, n: 0 };
+        e.total += valor; e.n++;
+        porCliente.set(k, e);
+      });
+    });
+    const lista = [...porCliente.values()].sort((a, b) => b.total - a.total);
+    const total = lista.reduce((t, e) => t + e.total, 0);
+    document.getElementById("rs-modal-sub").textContent = lista.length + (lista.length === 1 ? " cliente" : " clientes") + " · " + formatearPesos(Math.round(total));
+    const cont = document.getElementById("rs-modal-lista");
+    cont.innerHTML = "";
+    if (!lista.length) {
+      cont.innerHTML = '<div class="rs-modal-vacio">Nadie ha pagado en este período.</div>';
+    } else {
+      lista.forEach(e => {
+        const fila = document.createElement("div");
+        fila.className = "rs-modal-fila";
+        const izq = document.createElement("div");
+        const nom = document.createElement("div"); nom.className = "rs-modal-nom"; nom.textContent = e.nombre;
+        const sub = document.createElement("div"); sub.className = "rs-modal-n"; sub.textContent = e.n + (e.n === 1 ? " abono" : " abonos");
+        izq.appendChild(nom); izq.appendChild(sub);
+        const mon = document.createElement("div"); mon.className = "rs-modal-mon"; mon.textContent = formatearPesos(Math.round(e.total));
+        fila.appendChild(izq); fila.appendChild(mon);
+        cont.appendChild(fila);
+      });
+    }
+    ov.style.display = "flex";
+  };
+  document.querySelector("#screen-resumen .rs-hero").addEventListener("click", e => {
+    if (e.target.closest(".rs-i")) return;
+    window.abrirQuienPagoResumen();
+  });
+})();
+
+/* botones (i) con explicación en cada contenedor */
+(function iniciarInfoResumen() {
+  const info = {
+    "rs-cobrado": "Todo el dinero que entró por abonos en el período: capital + intereses + mora. Se cuenta por la fecha en que se registró el abono.",
+    "rs-capital": "Parte de los abonos del período que redujo el capital prestado (lo que devolvieron del dinero que les entregaste).",
+    "rs-interes": "Parte de los abonos del período que corresponde a intereses. Es tu ganancia por el préstamo.",
+    "rs-mora": "Lo cobrado como mora (recargo por atraso) en el período. Es aparte del interés de las cuotas.",
+    "rs-gastos": "Gastos que registraste en Finanzas durante el período. Se restan de la utilidad.",
+    "rs-prestado": "Dinero entregado en préstamos nuevos cuya fecha cae en el período, y cuántos préstamos fueron.",
+    "rs-utilidad": "Ganancia del período: intereses cobrados + mora cobrada − gastos. No incluye el capital recuperado, porque ese dinero ya era tuyo.",
+    "rs-porcobrar": "Cuotas de créditos activos que vencen dentro del período y aún no están pagadas (lo que falta de cada una). Si ya cobraste una parte, solo suma el saldo.",
+    "rs-vencidas": "Todas las cuotas ya vencidas y sin pagar de tus créditos activos, de cualquier fecha. No depende del período elegido.",
+    "rs-barras": "Lo cobrado cada día de la semana, o cada mes del año (capital + intereses + mora). El día o mes actual aparece en verde fuerte. Solo se muestra en las pestañas de la semana y del año."
+  };
+  const crear = (host, id) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "rs-i"; b.setAttribute("aria-label", "Explicación"); b.textContent = "i";
+    const ex = document.createElement("div");
+    ex.className = "rs-explica"; ex.textContent = info[id]; ex.style.display = "none";
+    b.addEventListener("click", e => { e.stopPropagation(); ex.style.display = ex.style.display === "none" ? "block" : "none"; });
+    host.appendChild(b); host.appendChild(ex);
+  };
+  const pantalla = document.getElementById("screen-resumen");
+  Object.keys(info).forEach(id => {
+    const el = document.getElementById(id);
+    const host = id === "rs-cobrado" ? el.closest(".rs-hero") : (id === "rs-porcobrar" || id === "rs-vencidas") ? el.closest(".rs-fila") : id === "rs-barras" ? el.closest(".rs-bloque") : el.closest(".rs-card");
+    if (!host) return;
+    host.classList.add("rs-con-i");
+    if (id === "rs-porcobrar" || id === "rs-vencidas") {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "rs-i rs-i-fila"; b.textContent = "i"; b.setAttribute("aria-label", "Explicación");
+      const ex = document.createElement("div");
+      ex.className = "rs-explica"; ex.textContent = info[id]; ex.style.display = "none";
+      b.addEventListener("click", e => { e.stopPropagation(); ex.style.display = ex.style.display === "none" ? "block" : "none"; });
+      host.querySelector(".rs-fila-txt").appendChild(b);
+      host.parentNode.insertBefore(ex, host.nextSibling);
+    } else crear(host, id);
+  });
+})();
+
+document.getElementById("btn-accion-resumen").addEventListener("click", () => {
+  actualizarResumen();
+  screenInicio.style.display = "none";
+  document.getElementById("screen-resumen").style.display = "block";
+  bottomNav.style.display = "none";
+  window.scrollTo(0, 0);
+});
+document.getElementById("btn-cerrar-resumen").addEventListener("click", () => {
+  document.getElementById("screen-resumen").style.display = "none";
+  screenInicio.style.display = "block";
+  bottomNav.style.display = "flex";
+  window.scrollTo(0, 0);
+});
+document.querySelectorAll("#rs-tabs .rs-tab").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#rs-tabs .rs-tab").forEach(x => x.classList.toggle("activo", x === b));
+  resumenPeriodoActivo = b.dataset.rs;
+  actualizarResumen();
+}));
 
 document.getElementById("btn-cerrar-caja").addEventListener("click", () => {
   screenCaja.style.display = "none";
@@ -36238,7 +36731,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1485"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1496"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
