@@ -8161,7 +8161,7 @@ html.bloqueo-fondo, html.bloqueo-fondo body{ overflow:hidden !important; }
 #envio-prog-overlay .ep-acc button{ flex:1; height:44px; border-radius:13px; border:1.5px solid #D5DBE8; background:#fff; color:#1F2F68; font:700 14px Inter,sans-serif; }
 #envio-prog-overlay .ep-quitar{ color:#B42318 !important; border-color:#E7B1AD !important; }
 /* v1431: tarjetas de clientes en beige muy sutil (las inhabilitadas conservan su gris) y botón flotante verde más abajo */
-html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente:not(.client-row-inhabilitado){ background:#FEFDFA !important; background-image:none !important; border-color:#D3C9AF !important; }
+html body #screen-clientes#screen-clientes .card.client-row.client-row-cliente:not(.client-row-inhabilitado){ background:#FEFDFA !important; background-image:none !important; border-color:#8D9096 !important; }
 /* v1439: borde más marcado (el ancho necesita más prioridad que otras reglas de la tarjeta; la franja lateral izquierda no se toca) */
 html body #screen-clientes#screen-clientes#screen-clientes#screen-clientes .card.client-row.client-row-cliente:not(.client-row-inhabilitado){ border-top-width:1.5px !important; border-right-width:1.5px !important; border-bottom-width:1.5px !important; }
 /* v1433: ambos botones suben sobre la barra inferior (se suma el área segura del iPhone) conservando 8px entre ellos */
@@ -8423,11 +8423,11 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lpp-abonado{ color:#2D6A4F !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lpp-saldo.lpp-saldo-cero{ color:#2D6A4F !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-track{ display:flex !important; gap:6px; height:auto !important; padding:0 !important; margin:0 0 12px !important; background:none !important; border:0 !important; box-shadow:none !important; }
-html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo{ flex:1; min-width:0; height:17px !important; border-radius:4px !important; background:#EBC984 !important; border:0 !important; box-shadow:none !important; font:600 9px/1 Inter,system-ui,sans-serif !important; color:#7A5B16 !important; display:flex !important; align-items:center; justify-content:center; padding:0 !important; text-align:center; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo{ flex:1; min-width:0; height:17px !important; border-radius:4px !important; background:#F3E2BC !important; border:0 !important; box-shadow:none !important; font:600 9px/1 Inter,system-ui,sans-serif !important; color:#7A5B16 !important; display:flex !important; align-items:center; justify-content:center; padding:0 !important; text-align:center; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.pagado, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.vencido{ color:#fff !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.pagado{ background:#2D6A4F !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.vencido{ background:#E0675F !important; }
-html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.parcial:not(.pagado){ background:linear-gradient(90deg,#2D6A4F var(--pp),#EBC984 var(--pp)) !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.parcial:not(.pagado){ background:linear-gradient(90deg,#2D6A4F var(--pp),#F3E2BC var(--pp)) !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo[data-capital]{ background:#3B6FD6 !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-fill{ display:none !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note{ margin:0 !important; background:#F3F5F4 !important; border:1.5px dashed #C9D0CD !important; border-radius:10px !important; padding:6px 12px !important; min-height:0 !important; display:flex; align-items:center; justify-content:space-between; gap:8px; box-shadow:none !important; position:relative; }
@@ -8508,7 +8508,7 @@ html body .bottom-nav .nav-item.active span:not(.pagan-hoy-badge):not(.nav-venc-
 html body .bottom-nav .nav-venc-badge{ position:absolute; top:-3px; left:calc(50% + 4px); min-width:18px; height:18px; padding:0 5px; box-sizing:border-box; border-radius:9px; background:#B8312F; color:#fff !important; font:700 11.5px/1 Inter,system-ui,sans-serif !important; align-items:center; justify-content:center; }
 html body .bottom-nav #pagan-hoy-badge{ top:-6px !important; left:calc(50% + 2px) !important; right:auto !important; }
 /* v1513: tarjeta de cliente rediseñada (pie con próxima cuota, píldoras, resumen en una línea) */
-html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente{ padding:11px 14px 0 14px !important; background:#FDFCF7 !important; border:2px solid #DCCFB8 !important; border-radius:14px !important; box-shadow:0 1px 2px rgba(80,70,50,.06) !important; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente{ padding:11px 14px 0 14px !important; background:#FDFCF7 !important; border:2px solid #8D9096 !important; border-radius:14px !important; box-shadow:0 1px 2px rgba(80,70,50,.06) !important; }
 html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente > .crn{ display:block !important; }
 html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-izq{ display:block !important; padding-bottom:8px; }
 html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-fila-sup{ min-height:18px; }
@@ -8545,6 +8545,12 @@ html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda)
 html body .imagen-comprobante-card img, html body .img-scroll-comprobante, html body .img-scroll-comprobante img, html body #img-comp-cuota-overlay .icc-scroll, html body #img-comp-cuota-overlay .icc-scroll img, html body #recibo-termico-overlay .rt-vista img, html body #recibo-termico-overlay .rt-full img{ border-radius:0 !important; }
 /* v1521: sin sistema buen/mal pagador */
 html body #detalle-pagador, html body .pagador-pill, html body .pagador-linea{ display:none !important; }
+/* v1529: colores más suaves en las tarjetas de la pantalla inicial */
+html body #screen-inicio .stat-card.tinte-indigo, html body #screen-inicio .stat-card.tinte-turquesa, html body #screen-inicio .stat-card.tinte-morado, html body #screen-inicio .stat-card.tinte-ambar, html body #screen-inicio .stat-card.tinte-verde, html body #screen-inicio .stat-card.tinte-rojo, html body #tarjeta-comparativo-ganancias, html body #tarjeta-medios-pago-inicio, html body #tarjeta-top-rutas-capital{ filter:saturate(.45) brightness(1.025) !important; }
+/* v1530: valor de la cuota/interés en rojo y más grueso (tarjeta Claro) */
+html body .card.loan-card-full.ltd-claro .lc-cuota .lc-cuota-valor{ color:#C62828 !important; font-weight:800 !important; }
+/* v1533: fecha de otorgamiento bajo el monto (tarjeta Claro) */
+html body .card.loan-card-full.ltd-claro .lc-fecha-otorg{ font:500 12.5px Inter,system-ui,sans-serif; color:#6B7773; margin-top:2px; }
 </style>
 
 </head>
@@ -10132,6 +10138,9 @@ html body #detalle-pagador, html body .pagador-pill, html body .pagador-linea{ d
       <button type="button" class="btn-cierre-perdida btn-cierre-perdida-visible" id="btn-cerrar-perdida-visible" style="display:none;">Cerrar con pérdida</button>
       <button type="button" class="btn-refinanciar btn-refinanciar-visible" id="btn-refinanciar-visible" style="display:none;">Refinanciar con el saldo</button>
     </div>
+    <div class="fila-refi-perdida" id="fila-dividir-credito" style="display:none;">
+      <button type="button" class="btn-refinanciar btn-refinanciar-visible" id="btn-dividir-visible" style="display:none;">Dividir crédito</button>
+    </div>
     
     <div style="display:flex; flex-direction:row-reverse; align-items:center; justify-content:space-between; gap:10px; margin:0 0 14px;">
       
@@ -11059,6 +11068,24 @@ html body #detalle-pagador, html body .pagador-pill, html body .pagador-linea{ d
     <input type="text" id="selector-cliente-recordatorio-buscador" class="field-input" placeholder="Buscar cliente..." style="margin-bottom:12px; flex-shrink:0;">
     <div id="selector-cliente-recordatorio-lista" style="overflow-y:auto; flex:1; text-align:left; margin:0 -4px;"></div>
     <button type="button" class="confirm-modal-btn cancelar" id="btn-cerrar-selector-cliente-recordatorio" style="width:100%; margin-top:14px; flex-shrink:0;">Cancelar</button>
+  </div>
+</div>
+
+<div id="dividir-credito-overlay" class="confirm-modal-overlay" style="display:none;">
+  <div class="mora-hoy-card" id="dividir-credito-card">
+    <div class="confirm-modal-title" style="margin-bottom:6px;">Dividir crédito</div>
+    <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px; text-align:left;">Pasa una parte del capital a un crédito nuevo con otras cuotas. El resto sigue como crédito a solo interés. No se registra ningún cobro ni préstamo nuevo de dinero.</p>
+    <div class="form-field" style="text-align:left;">
+      <label class="field-label">Capital pendiente actual</label>
+      <div class="field-input" id="dividir-credito-capital" style="background:var(--background); color:var(--text-primary); font-weight:700; display:flex; align-items:center;"></div>
+    </div>
+    <div class="form-field" style="text-align:left;">
+      <label class="field-label" for="input-dividir-credito-monto">Capital que pasa al crédito nuevo</label>
+      <input class="field-input" id="input-dividir-credito-monto" type="text" inputmode="numeric" placeholder="Ej. 800.000">
+    </div>
+    <div id="dividir-credito-resultado" style="padding:14px; border-radius:var(--radius-md); margin:4px 0 16px; font-weight:700; font-size:15px; text-align:center; display:none;"></div>
+    <button type="button" class="primary-button" id="btn-confirmar-dividir-credito" style="width:100%; margin-bottom:10px;">Continuar</button>
+    <button type="button" class="confirm-modal-btn cancelar" id="btn-cerrar-dividir-credito" style="width:100%;">Cancelar</button>
   </div>
 </div>
 
@@ -12476,6 +12503,13 @@ html body #detalle-pagador, html body .pagador-pill, html body .pagador-linea{ d
       </div>
 
       
+      <div class="action-sheet-item" id="btn-dividir-credito" style="display:none;">
+        <div class="icon-container green">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"></path><path d="M4 20 21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg>
+        </div>
+        <span>Dividir crédito</span>
+      </div>
+
       <div class="action-sheet-item" id="btn-renovar-credito">
         <div class="icon-container green">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
@@ -18726,14 +18760,20 @@ function fechaCuotaSoloInteres(prestamo, numero) {
   return corrimiento ? new Date(teorica.getFullYear(), teorica.getMonth(), teorica.getDate() + corrimiento) : teorica;
 }
 
+function totalTrasladadoPrestamo(prestamo) {
+  return (prestamo.traslados || []).reduce((s, t) => s + (t.monto || 0), 0);
+}
+
 function capitalPendienteSoloInteres(prestamo) {
-  return Math.max((prestamo.valor || 0) - capitalRecuperadoPrestamo(prestamo), 0);
+  return Math.max((prestamo.valor || 0) - capitalRecuperadoPrestamo(prestamo) - totalTrasladadoPrestamo(prestamo), 0);
 }
 
 function capitalVigenteParaCuotaSoloInteres(prestamo, fechaCuota) {
   const dia = diaLocalSoloInteres(fechaCuota);
   const abonado = pagosDe(prestamo).filter(p => p.aplicarA !== "mora" && (p.capitalPagado || 0) > 0 && diaLocalSoloInteres(p.fecha) < dia).reduce((s, p) => s + (p.capitalPagado || 0), 0);
-  return Math.max((prestamo.valor || 0) - abonado, 0);
+  // v1531: capital trasladado a un crédito nuevo ("Dividir crédito") deja de generar interés desde su fecha
+  const trasladado = (prestamo.traslados || []).filter(t => diaLocalSoloInteres(t.fecha) < dia).reduce((s, t) => s + (t.monto || 0), 0);
+  return Math.max((prestamo.valor || 0) - abonado - trasladado, 0);
 }
 
 function crearCuotaSoloInteres(prestamo, numero, fecha) {
@@ -19340,6 +19380,7 @@ let prestamoEditandoId = null;
 let origenFormularioPrestamo = "detalleCliente";
 
 function resetFormularioPrestamo() {
+  window.divisionPendiente = null;
   formNuevoPrestamo.reset();
   if (selectTipoInteres._refrescarTriggerPersonalizado) selectTipoInteres._refrescarTriggerPersonalizado();
   if (selectFrecuencia._refrescarTriggerPersonalizado) selectFrecuencia._refrescarTriggerPersonalizado();
@@ -19496,6 +19537,7 @@ function abrirFormularioEdicionPrestamo(prestamo) {
 
 function cerrarNuevoPrestamo() {
   window.refinanciacionPendiente = null;
+  window.divisionPendiente = null;
   screenNuevoPrestamo.style.display = "none";
   if (origenFormularioPrestamo === "inicio") {
     origenFormularioPrestamo = "detalleCliente";
@@ -20789,6 +20831,19 @@ function ejecutarGuardadoPrestamo(datos, plan, totalAPagar, cuotaMostrada) {
       renovacionPrestamoOrigenId = null;
     }
   }
+  if (window.divisionPendiente && prestamoEditandoId === null) {
+    // v1531: Dividir crédito — el capital trasladado sale del crédito original sin contarse como cobro ni como préstamo nuevo
+    const dv = window.divisionPendiente, orig = prestamosGuardados.find(p => p.id === dv.origenId), nuevoDv = prestamosGuardados[prestamosGuardados.length - 1];
+    if (orig && nuevoDv && nuevoDv.id !== orig.id) {
+      if (!Array.isArray(orig.traslados)) orig.traslados = [];
+      orig.traslados.push({ id: Date.now(), fecha: (new Date).toISOString(), monto: dv.monto, haciaId: nuevoDv.id });
+      nuevoDv.esDivision = true;
+      nuevoDv.valorTrasladado = Math.min(dv.monto, nuevoDv.valor || 0);
+      nuevoDv.divididoDesdeId = orig.id;
+      if (esPrestamoSoloInteres(orig)) regenerarPlanSoloInteres(orig);
+    }
+    window.divisionPendiente = null;
+  }
   if (datos.soloInteres) {
     const pSI = prestamoEditandoId !== null ? prestamosGuardados.find(p => p.id === prestamoEditandoId) : prestamosGuardados[prestamosGuardados.length - 1];
     if (pSI) regenerarPlanSoloInteres(pSI);
@@ -20946,13 +21001,14 @@ function cerradoSinCobro(prestamo) {
 
 function valorPrestadoReal(prestamo) {
   if (!prestamo) return 0;
+  if (prestamo.esDivision) return Math.max((prestamo.valor || 0) - (prestamo.valorTrasladado || 0), 0);
   return prestamo.esRefinanciacion ? Math.max((prestamo.valor || 0) - (prestamo.valorRefinanciado || 0), 0) : prestamo.valor || 0;
 }
 
 function saldoPendientePrestamo(prestamo) {
   if (cerradoSinCobro(prestamo)) return 0;
   const pagadoNoMora = pagosDe(prestamo).filter(p => p.aplicarA !== "mora").reduce((s, p) => s + (p.monto || 0), 0);
-  return Math.max((prestamo.totalAPagar || 0) - pagadoNoMora - totalDescontadoPrestamo(prestamo), 0);
+  return Math.max((prestamo.totalAPagar || 0) - pagadoNoMora - totalDescontadoPrestamo(prestamo) - totalTrasladadoPrestamo(prestamo), 0);
 }
 
 function totalAbonadoPrestamo(prestamo) {
@@ -21177,7 +21233,7 @@ function capitalRecuperadoPrestamo(prestamo) {
 
 function carteraPendientePrestamo(prestamo) {
   if (cerradoSinCobro(prestamo)) return 0;
-  return Math.max((prestamo.valor || 0) - capitalRecuperadoPrestamo(prestamo) - totalDescontadoPrestamo(prestamo), 0);
+  return Math.max((prestamo.valor || 0) - capitalRecuperadoPrestamo(prestamo) - totalDescontadoPrestamo(prestamo) - totalTrasladadoPrestamo(prestamo), 0);
 }
 
 function moraCobradaPrestamo(prestamo) {
@@ -21637,6 +21693,7 @@ function prestamosOtorgadosRangoDashboard() {
     if (!fechaEnRangoSeleccionado(prestamo.fecha + "T00:00:00")) return false;
     const cliente = clientesGuardados.find(c => c.id === prestamo.clienteId);
     if (rutasFiltroActivas && !(cliente && rutasFiltroActivas.has(cliente.ruta || ""))) return false;
+    if (prestamo.esDivision && valorPrestadoReal(prestamo) <= 0) return false; // v1531: crédito dividido, no es dinero nuevo
     return true;
   }).map(prestamo => ({ prestamo, cliente: clientesGuardados.find(c => c.id === prestamo.clienteId) }));
 }
@@ -21648,7 +21705,7 @@ function actualizarCapitalCobradoDashboard() {
   const elPrest = document.getElementById("dashboard-total-prestado-mini");
   const elReca = document.getElementById("dashboard-total-recaudado-mini");
   if (!elPrest && !elReca) return;
-  const totalPrestadoPeriodo = prestamosOtorgadosRangoDashboard().reduce((t, i) => t + (i.prestamo.valor || 0), 0);
+  const totalPrestadoPeriodo = prestamosOtorgadosRangoDashboard().reduce((t, i) => t + (i.prestamo.esDivision ? valorPrestadoReal(i.prestamo) : i.prestamo.valor || 0), 0);
   if (elPrest) animarValorPesos(elPrest, totalPrestadoPeriodo);
   let totalRecaudadoPeriodo = 0;
   if (elReca) {
@@ -22831,7 +22888,7 @@ function aplicarDisenoClaroTarjeta(card, prestamo, numeroCredito) {
   const cuotaValor = prestamo.soloInteres ? (proximaCuotaPendiente(prestamo) ? pendienteDeCuota(prestamo, proximaCuotaPendiente(prestamo)) : 0) : (prestamo.cuotaMostrada || ((prestamo.plan || [])[0] || {}).total || 0);
   const cab = document.createElement("div");
   cab.className = "lc-cab";
-  cab.innerHTML = '<div class="lc-izq"><span class="lc-pill" role="button" title="Ver ticket del crédito">Crédito # ' + (numeroCredito || "") + '</span><div class="lc-sub"></div><div class="lc-prox"></div></div><div class="lc-der"><div class="lc-monto"></div><div class="lc-cuota"></div></div>';
+  cab.innerHTML = '<div class="lc-izq"><span class="lc-pill" role="button" title="Ver ticket del crédito">Crédito # ' + (numeroCredito || "") + '</span><div class="lc-sub"></div><div class="lc-prox"></div></div><div class="lc-der"><div class="lc-monto"></div><div class="lc-fecha-otorg"></div><div class="lc-cuota"></div></div>';
   cab.querySelector(".lc-sub").textContent = sub;
   if (prestamo.soloInteres) {
     card.classList.add("lc-solo-interes");
@@ -22842,7 +22899,19 @@ function aplicarDisenoClaroTarjeta(card, prestamo, numeroCredito) {
   }
   cab.querySelector(".lc-prox").textContent = prox;
   cab.querySelector(".lc-monto").textContent = formatearPesos(prestamo.valor || 0);
-  cab.querySelector(".lc-cuota").textContent = (prestamo.soloInteres ? "Interés " : "Cuota ") + formatearPesos(Math.round(cuotaValor));
+  {
+    const fOt = cab.querySelector(".lc-fecha-otorg");
+    if (fOt && prestamo.fecha) {
+      const dOt = new Date(String(prestamo.fecha).slice(0, 10) + "T00:00:00");
+      if (!isNaN(dOt)) fOt.textContent = "Otorgado " + dOt.getDate() + " " + ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][dOt.getMonth()] + " " + dOt.getFullYear();
+    }
+    const cuEl = cab.querySelector(".lc-cuota");
+    cuEl.textContent = (prestamo.soloInteres ? "Interés " : "Cuota ");
+    const cuVal = document.createElement("span");
+    cuVal.className = "lc-cuota-valor";
+    cuVal.textContent = formatearPesos(Math.round(cuotaValor));
+    cuEl.appendChild(cuVal);
+  }
   cab.querySelector(".lc-pill").addEventListener("click", e => {
     e.stopPropagation();
     abrirTicketPrestamo(prestamo);
@@ -26187,6 +26256,10 @@ function renderizarTarjetaDetallePrestamo(prestamo) {
       const refOrigen = origen && mostrandoCodigoCredito() ? origen.codigo : origen ? "crédito del " + formatearFechaCorta(new Date(origen.fecha + "T00:00:00")) : "";
       if (origen) return `<div class="loan-detail-footer-date" style="color:var(--primary); font-weight:600;">${prestamo.esRefinanciacion ? "Refinanciación de " : "Renovación de "}${escaparHtml(refOrigen)}</div>`;
     }
+    if (prestamo.divididoDesdeId) {
+      const origenDv = prestamosGuardados.find(p => p.id === prestamo.divididoDesdeId);
+      if (origenDv) return `<div class="loan-detail-footer-date" style="color:var(--primary); font-weight:600;">Dividido de ${escaparHtml(mostrandoCodigoCredito() ? origenDv.codigo : "crédito del " + formatearFechaCorta(new Date(origenDv.fecha + "T00:00:00")))}</div>`;
+    }
     if (prestamo.renovadoHaciaId) {
       const destino = prestamosGuardados.find(p => p.id === prestamo.renovadoHaciaId);
       const refDestino = destino && mostrandoCodigoCredito() ? destino.codigo : destino ? "crédito del " + formatearFechaCorta(new Date(destino.fecha + "T00:00:00")) : "";
@@ -26397,7 +26470,10 @@ function renderizarListaPagos(prestamo) {
   const descuentosLista = descuentosDe(prestamo).map(d => Object.assign({
     esDescuento: true
   }, d));
-  const movimientos = pagos.concat(descuentosLista).sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+  const trasladosLista = (prestamo.traslados || []).map(t => Object.assign({
+    esTraslado: true
+  }, t));
+  const movimientos = pagos.concat(descuentosLista, trasladosLista).sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
   if (movimientos.length === 0) {
     pagosLista.innerHTML = '<div class="lista-vacia-mensaje">Aún no hay pagos registrados</div>';
     return;
@@ -26405,6 +26481,32 @@ function renderizarListaPagos(prestamo) {
   const gruposDeAbono = agruparPagosDelMismoAbono(prestamo);
   const completanCuota = pagosQueCompletanCuota(prestamo);
   movimientos.forEach(pago => {
+    if (pago.esTraslado) {
+      const itemT = document.createElement("div");
+      itemT.className = "pago-item descuento";
+      itemT.innerHTML = '<div class="cuota-numero descuento">T</div><div class="cuota-info"><div class="pago-monto">−' + formatearPesos(pago.monto || 0) + '</div><div class="pago-meta"><span class="descuento-label">Traslado a crédito nuevo</span> · ' + formatearFechaCorta(new Date(pago.fecha)) + '</div><div class="pago-desglose">Dividir crédito · No entra a caja</div></div><div class="cuota-accion mas" role="button" aria-label="Eliminar traslado"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></div>';
+      itemT.querySelector(".cuota-accion.mas").addEventListener("click", () => {
+        mostrarConfirmacion("Eliminar traslado", "Se eliminará el traslado de " + formatearPesos(pago.monto || 0) + " y ese capital volverá a este crédito. El crédito nuevo NO se borra: elimínalo aparte si ya no lo necesitas.", "Eliminar", () => {
+          const pr = prestamosGuardados.find(x => x.id === prestamo.id);
+          if (!pr) return;
+          pr.traslados = (pr.traslados || []).filter(t => t.id !== pago.id);
+          const hijo = prestamosGuardados.find(x => x.id === pago.haciaId);
+          if (hijo) {
+            delete hijo.esDivision;
+            delete hijo.valorTrasladado;
+          }
+          if (esPrestamoSoloInteres(pr)) regenerarPlanSoloInteres(pr);
+          guardarPrestamos(prestamosGuardados);
+          refrescarDetallePrestamo();
+          if (typeof renderizarClientes === "function") renderizarClientes(clientesFiltrados());
+          if (typeof renderizarListaPrestamos === "function") renderizarListaPrestamos();
+          if (typeof actualizarReportes === "function") actualizarReportes();
+          mostrarMensajeToast("Traslado eliminado");
+        });
+      });
+      pagosLista.appendChild(itemT);
+      return;
+    }
     const grupo = !pago.esDescuento ? gruposDeAbono.get(pago.id) : null;
     if (grupo) {
       if (grupo[0].id !== pago.id) return;
@@ -27885,6 +27987,7 @@ const menuMasOpcionesPrestamoWrap = menuMasOpcionesPrestamoOverlay.querySelector
 });
 
 document.getElementById("btn-mas-opciones-prestamo").addEventListener("click", () => {
+  if (typeof actualizarBotonCierrePerdida === "function") actualizarBotonCierrePerdida();
   (function() {
     const bp = document.getElementById("btn-cerrar-perdida"), tp = document.getElementById("txt-cerrar-perdida");
     if (!bp || !tp) return;
@@ -30222,6 +30325,12 @@ function actualizarBotonCierrePerdida() {
   bl.style.display = pp && (pp.perdida || saldoPendientePrestamo(pp) > 0 || pp.estado === "activo" && saldoPendientePrestamo(pp) > 0) ? "" : "none";
   bq.textContent = pp && pp.perdida ? "Reabrir crédito" : "Cerrar con pérdida";
   if (typeof window.__ponerAyudaI === "function") window.__ponerAyudaI(bq, pp && pp.perdida ? "reabrir" : "perdida");
+  const bdv = document.getElementById("btn-dividir-credito");
+  const verDiv = !!pp && esPrestamoSoloInteres(pp) && pp.estado === "activo" && !cerradoSinCobro(pp) && capitalPendienteSoloInteres(pp) > 1;
+  if (bdv) bdv.style.display = verDiv ? "" : "none";
+  const bdvv = document.getElementById("btn-dividir-visible"), fdv = document.getElementById("fila-dividir-credito");
+  if (bdvv) bdvv.style.display = verDiv ? "" : "none";
+  if (fdv) fdv.style.display = verDiv ? "flex" : "none";
   const br = document.getElementById("btn-fila-refinanciar"), ar = document.getElementById("txt-ayuda-refinanciar");
   const verRf = !!pp && !cerradoSinCobro(pp) && pp.estado === "activo" && saldoPendientePrestamo(pp) > 0;
   if (br) br.style.display = verRf ? "" : "none";
@@ -30247,6 +30356,79 @@ document.getElementById("btn-fila-cerrar-perdida").addEventListener("click", abr
 document.getElementById("btn-cerrar-perdida-visible").addEventListener("click", () => document.getElementById("btn-fila-cerrar-perdida").click());
 
 document.getElementById("btn-refinanciar-visible").addEventListener("click", () => document.getElementById("btn-fila-refinanciar").click());
+
+document.getElementById("btn-dividir-visible").addEventListener("click", () => document.getElementById("btn-dividir-credito").click());
+
+{
+  const ovDv = document.getElementById("dividir-credito-overlay"), inDv = document.getElementById("input-dividir-credito-monto"), resDv = document.getElementById("dividir-credito-resultado");
+  document.getElementById("btn-dividir-credito").addEventListener("click", () => {
+    const p = prestamoEnDetalle;
+    if (!p || !esPrestamoSoloInteres(p)) return;
+    if (typeof cerrarMenuMasOpcionesPrestamo === "function") cerrarMenuMasOpcionesPrestamo();
+    document.getElementById("dividir-credito-capital").textContent = formatearPesos(capitalPendienteSoloInteres(p));
+    inDv.value = "";
+    resDv.style.display = "none";
+    ovDv.style.display = "flex";
+  });
+  inDv.addEventListener("input", () => {
+    inDv.value = formatearMiles(inDv.value);
+    const p = prestamoEnDetalle;
+    if (!p) return;
+    const cap = capitalPendienteSoloInteres(p), m = numeroDesdeCampo(inDv.value);
+    if (m > 0 && m < cap) {
+      resDv.style.display = "block";
+      resDv.style.background = "var(--background)";
+      resDv.style.color = "var(--text-primary)";
+      resDv.textContent = "Este crédito queda con " + formatearPesos(cap - m) + " a solo interés";
+    } else resDv.style.display = "none";
+  });
+  document.getElementById("btn-cerrar-dividir-credito").addEventListener("click", () => {
+    ovDv.style.display = "none";
+  });
+  ovDv.addEventListener("click", e => {
+    if (e.target === ovDv) ovDv.style.display = "none";
+  });
+  document.getElementById("btn-confirmar-dividir-credito").addEventListener("click", () => {
+    const p = prestamoEnDetalle;
+    if (!p) return;
+    const cap = capitalPendienteSoloInteres(p), m = numeroDesdeCampo(inDv.value);
+    if (!(m > 0)) {
+      mostrarMensajeToast("Escribe el capital que pasa al crédito nuevo", inDv);
+      return;
+    }
+    if (m >= cap) {
+      mostrarMensajeToast("Debe ser menor al capital pendiente (" + formatearPesos(cap) + ")", inDv);
+      return;
+    }
+    const cli = clientesGuardados.find(c => c.id === p.clienteId);
+    if (!cli) return;
+    ovDv.style.display = "none";
+    clienteEnDetalle = cli;
+    resetFormularioPrestamo();
+    prestamoEditandoId = null;
+    renovacionPrestamoOrigenId = null;
+    window.divisionPendiente = { origenId: p.id, monto: m };
+    origenFormularioPrestamo = "detalleCliente";
+    document.getElementById("titulo-form-prestamo").textContent = "Dividir crédito";
+    document.getElementById("texto-btn-guardar-prestamo").textContent = "Guardar crédito dividido";
+    loanClienteNombre.textContent = cli.nombre;
+    inputValorPrestamo.value = formatearMiles(m);
+    inputNotaPrestamo.value = "Dividido de " + (p.codigo || "crédito anterior") + ". Capital trasladado: " + formatearPesos(m);
+    campoNotaPrestamo.style.display = "flex";
+    btnAgregarNotaPrestamo.classList.add("active");
+    textoBtnNota.textContent = "Quitar Nota";
+    notaVisible = true;
+    sincronizarInteresCuota();
+    screenDetallePrestamo.style.display = "none";
+    screenDetalleCliente.style.display = "none";
+    screenNuevoPrestamo.style.display = "block";
+    screenNuevoPrestamo.classList.remove("screen-anim");
+    void screenNuevoPrestamo.offsetWidth;
+    screenNuevoPrestamo.classList.add("screen-anim");
+    bottomNav.style.display = "none";
+    window.scrollTo(0, 0);
+  });
+}
 
 document.getElementById("btn-fila-refinanciar").addEventListener("click", () => {
   const p = prestamoEnDetalle;
@@ -37046,7 +37228,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1525"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1533"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
