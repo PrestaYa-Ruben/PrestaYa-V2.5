@@ -8551,6 +8551,13 @@ html body #screen-inicio .stat-card.tinte-indigo, html body #screen-inicio .stat
 html body .card.loan-card-full.ltd-claro .lc-cuota .lc-cuota-valor{ color:#C62828 !important; font-weight:800 !important; }
 /* v1533: fecha de otorgamiento bajo el monto (tarjeta Claro) */
 html body .card.loan-card-full.ltd-claro .lc-fecha-otorg{ font:500 12.5px Inter,system-ui,sans-serif; color:#6B7773; margin-top:2px; }
+/* v1534: botón "Nuevo préstamo" (Claro): signo + a la izquierda centrado, "Nuevo" sobre "préstamo"; opaco si está bloqueado */
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente{ flex-direction:row !important; justify-content:center !important; align-items:center !important; gap:8px !important; position:relative; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente svg{ display:block !important; width:24px !important; height:24px !important; padding:0 !important; margin:0 !important; background:none !important; box-shadow:none !important; stroke:#fff !important; stroke-width:3 !important; flex:0 0 auto; align-self:center; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente .lbl{ flex:0 1 auto !important; width:min-content; text-align:center !important; white-space:normal !important; line-height:1.15 !important; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente.bloqueado{ background:#A9C3B7 !important; color:#F4F8F6 !important; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente.bloqueado .lbl{ color:#F4F8F6 !important; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente.bloqueado svg{ stroke:#F4F8F6 !important; }
 </style>
 
 </head>
@@ -37228,7 +37235,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1533"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1534"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
