@@ -8399,6 +8399,102 @@ html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .btn-guardar-pr
 .pagador-detalle .pagador-detalle-txt{ font:500 12.5px/1.35 Inter,system-ui,sans-serif; color:#5B6B7F; margin-top:5px; }
 .pagador-linea{ margin:0 0 4px; line-height:1; }
 .pagador-linea .pagador-pill{ margin-left:0; }
+
+/* v1497: diseño de tarjeta "Claro" */
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro{ border-width:2.5px !important; border-style:solid !important; border-color:#4F6A5E !important; background:#fff !important; border:2.5px solid #4F6A5E !important; border-radius:12px !important; padding:16px 16px 14px !important; box-shadow:none !important; overflow:hidden; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro::before, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro::after{ display:none !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro > .loan-card-top, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro > .loan-divider, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro > .loan-row, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro > .loan-progress-header{ display:none !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-cab{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-izq{ min-width:0; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-pill{ display:inline-block; background:#16241E; color:#fff; font:700 13px Inter,system-ui,sans-serif; padding:5px 11px; border-radius:8px; letter-spacing:.2px; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-sub{ font:500 12.5px Inter,system-ui,sans-serif; color:#16241E; margin-top:8px; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-prox{ font:500 11.5px Inter,system-ui,sans-serif; color:#6B7773; margin-top:3px; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-der{ text-align:right; flex-shrink:0; padding-top:4px; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-monto{ font:600 18px Inter,system-ui,sans-serif; color:#16241E; line-height:1.1; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-cuota{ font:500 12.5px Inter,system-ui,sans-serif; color:#6B7773; margin-top:4px; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-estado{ display:inline-block; margin-top:6px; font-size:10px; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-alerta-mora{ margin-top:10px; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-pie{ display:flex !important; justify-content:space-between; align-items:flex-end; gap:6px; margin:18px 0 8px !important; padding:0 !important; border:0 !important; background:none !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lpp-item{ display:flex; flex-direction:column; gap:3px; padding:0 !important; background:none !important; border:0 !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lpp-item.lpp-der{ align-items:flex-end; text-align:right; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lpp-item.lpp-centro{ align-items:center; text-align:center; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lpp-label{ font:500 11px Inter,system-ui,sans-serif !important; color:#6B7773 !important; text-transform:none !important; letter-spacing:0 !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lpp-valor{ font:600 12.5px Inter,system-ui,sans-serif !important; white-space:nowrap; color:#16241E !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lpp-abonado{ color:#2D6A4F !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lpp-saldo.lpp-saldo-cero{ color:#2D6A4F !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-track{ display:flex !important; gap:6px; height:auto !important; padding:0 !important; margin:0 0 12px !important; background:none !important; border:0 !important; box-shadow:none !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo{ flex:1; min-width:0; height:17px !important; border-radius:4px !important; background:#EBC984 !important; border:0 !important; box-shadow:none !important; font:600 9px/1 Inter,system-ui,sans-serif !important; color:#7A5B16 !important; display:flex !important; align-items:center; justify-content:center; padding:0 !important; text-align:center; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.pagado, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.vencido{ color:#fff !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.pagado{ background:#2D6A4F !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.vencido{ background:#E0675F !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.parcial:not(.pagado){ background:linear-gradient(90deg,#2D6A4F var(--pp),#EBC984 var(--pp)) !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo[data-capital]{ background:#3B6FD6 !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-fill{ display:none !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note{ margin:0 !important; background:#F3F5F4 !important; border:1.5px dashed #C9D0CD !important; border-radius:10px !important; padding:6px 12px !important; min-height:0 !important; display:flex; align-items:center; justify-content:space-between; gap:8px; box-shadow:none !important; position:relative; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note:not(.loan-note-editando) .loan-note-icono, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note:not(.loan-note-editando) .loan-note-titulo{ display:none !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note:not(.loan-note-editando) .loan-note-contenido{ flex:1; min-width:0; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note:not(.loan-note-editando) .loan-note-contenido span, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note:not(.loan-note-editando) .loan-note-vacia-txt{ font:500 11px Inter,system-ui,sans-serif; color:#16241E; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note:not(.loan-note-editando)::after{ content:""; flex-shrink:0; width:15px; height:15px; background:no-repeat center/contain url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D6A4F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M17.5 3.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4Z'/><path d='M15 6l3 3'/></svg>"); }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note.loan-note-editando{ display:block; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note.loan-note-vacia, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note.loan-note-editable:not(.loan-note-editando){ background:#F3F5F4 !important; border:1.5px dashed #C9D0CD !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note.loan-note-vacia *{ color:#8A9490 !important; font:500 11px Inter,system-ui,sans-serif; }
+
+/* v1500: globo compacto en la tarjeta Claro */
+.globo-cuota.globo-claro{ padding:7px 11px 8px !important; min-width:0 !important; border-radius:11px !important; }
+.globo-cuota.globo-claro .globo-cuota-tit{ font-size:11px !important; }
+.globo-cuota.globo-claro .globo-cuota-valor{ font-size:14px !important; margin-top:1px !important; }
+.globo-cuota.globo-claro .globo-cuota-fecha{ font-size:11px !important; margin-top:2px !important; }
+.globo-cuota.globo-claro .globo-cuota-abonado, .globo-cuota.globo-claro .globo-cuota-pendiente-ant{ font-size:11px !important; }
+.globo-cuota.globo-claro .globo-cuota-accion{ color:#C9D6FF !important; border-top-color:rgba(255,255,255,.22) !important; font-size:10.5px !important; margin-top:5px !important; padding-top:5px !important; gap:4px !important; }
+.globo-cuota.globo-claro .globo-cuota-accion svg{ width:12px !important; height:12px !important; }
+
+/* v1503: área de Créditos con el diseño Claro */
+html body.dis-claro #screen-detalle-cliente .section-header{ display:flex; align-items:center; justify-content:space-between; }
+html body.dis-claro #screen-detalle-cliente .section-header .btn-orden-creditos{ margin-left:auto; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos{ display:grid !important; grid-template-columns:repeat(3,1fr); gap:12px; padding:6px 4px 16px !important; align-items:stretch !important; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos .tab-button, html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente{ display:flex !important; align-items:center; justify-content:center; text-align:center; min-height:52px; height:auto !important; padding:6px 8px !important; margin:0 !important; border-radius:14px !important; border:0 !important; box-shadow:none !important; font:700 14px/1.2 Inter,system-ui,sans-serif !important; flex:none !important; width:auto !important; min-width:0; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos .tab-button .lbl{ white-space:normal; text-align:center; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos .tab-button:not(.active){ background:#CBE8D8 !important; color:#2D5F48 !important; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos .tab-button:not(.active) .cnt{ color:#2D5F48 !important; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos .tab-button.active{ background:#3260C9 !important; color:#fff !important; box-shadow:0 0 0 2px #fff, 0 0 0 4px #3260C9 !important; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos .tab-button.active .cnt{ color:#fff !important; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos .tab-button::before, html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos .tab-button::after{ display:none !important; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente{ background:#2F6B53 !important; color:#fff !important; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente svg{ display:none !important; }
+html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente .lbl{ color:#fff !important; }
+html body.dis-claro #screen-detalle-cliente .card.loan-card-full.ltd-claro{ margin:0 0 8px 0 !important; }
+html body.dis-claro #screen-detalle-cliente #lista-prestamos-cliente{ gap:8px !important; row-gap:8px !important; }
+/* v1504: texto escrito en notas (Claro) */
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note.loan-note-editando .loan-note-textarea{ font-size:12px !important; line-height:1.35 !important; padding:6px 9px !important; min-height:36px !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note.loan-note-editando .loan-note-btn{ font-size:11.5px !important; }
+/* v1506: globo claro */
+.globo-cuota.globo-claro{ background:#F1F8F4 !important; border:1.5px solid #2F6B53 !important; box-shadow:0 5px 14px rgba(30,70,55,.18), 0 1px 3px rgba(30,70,55,.12) !important; }
+.globo-cuota.globo-claro .globo-cuota-tit{ color:#5B6B64 !important; }
+.globo-cuota.globo-claro .globo-cuota-valor, .globo-cuota.globo-claro.globo-cuota-pagada .globo-cuota-valor, .globo-cuota.globo-claro.globo-cuota-vencida .globo-cuota-valor{ color:#16241E !important; }
+.globo-cuota.globo-claro.globo-cuota-pendiente .globo-cuota-fecha{ color:#C2680A !important; }
+.globo-cuota.globo-claro.globo-cuota-vencida .globo-cuota-fecha{ color:#D92D20 !important; }
+.globo-cuota.globo-claro.globo-cuota-pagada .globo-cuota-fecha{ color:#2F6B53 !important; }
+.globo-cuota.globo-claro .globo-cuota-abonado{ color:#1F8A4C !important; }
+.globo-cuota.globo-claro .globo-cuota-pendiente-ant{ color:#C53030 !important; }
+.globo-cuota.globo-claro .globo-cuota-accion{ color:#2F6B53 !important; border-top-color:rgba(47,107,83,.25) !important; }
+.globo-cuota.globo-claro .globo-cuota-flecha{ background:#F1F8F4 !important; border-right:1.5px solid #2F6B53; border-bottom:1.5px solid #2F6B53; box-shadow:none !important; }
+.globo-cuota.globo-claro.abajo .globo-cuota-flecha{ border:0; border-left:1.5px solid #2F6B53; border-top:1.5px solid #2F6B53; }
+/* v1508: tarjeta Claro más baja */
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro{ padding:11px 14px 10px !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-sub{ margin-top:5px !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-prox{ margin-top:1px !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-der{ padding-top:2px !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-cuota{ margin-top:2px !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .lc-estado{ margin-top:4px !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-alerta-mora{ margin-top:7px !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-pie{ margin:10px 0 6px !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-track{ margin:0 0 8px !important; }
+/* v1509: crédito a solo interés identificable (tarjeta Claro) */
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro.lc-solo-interes{ border:2.5px solid #E8710A !important; border-left:7px solid #E8710A !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro.lc-solo-interes .lc-si-etiqueta{ display:inline-block; vertical-align:top; margin-left:6px; padding:4px 8px; border-radius:8px; background:#FFF1E2; color:#B45309; border:1.5px solid #E8710A; font:800 10px Inter,system-ui,sans-serif; letter-spacing:.5px; }
+/* v1511: solo interés — máximo 10 segmentos y "+N" */
+.loan-progress-mas{ flex:0 0 auto !important; align-self:center; display:inline-flex !important; align-items:center; justify-content:center; min-width:26px; height:auto; padding:2px 6px; border-radius:8px; background:#FFF1E2; color:#B45309; border:1.5px solid #E8710A; font:800 10px/1.1 Inter,system-ui,sans-serif; white-space:nowrap; margin-left:2px; }
+.lto-segs .loan-progress-mas{ align-self:center; }
 </style>
 
 </head>
@@ -12556,6 +12652,7 @@ html body:not(.mo-x) #screen-nuevo-prestamo.np-modo-solo-interes .btn-guardar-pr
       <button type="button" class="dt-opcion" data-diseno="moderna" role="radio" style="display:none;" aria-hidden="true" tabindex="-1"><div class="dtp dtp-moderna"><i class="dtp-franja"></i><i class="dtp-l w55" style="background:#1B2A4E;"></i><i class="dtp-pill"></i><div class="dtp-2"><i class="dtp-caja dtp-caja-verde"><i class="dtp-l big rojo w80"></i></i><div><i class="dtp-l w90"></i><i class="dtp-l w90"></i><i class="dtp-l w90"></i></div></div><i class="dtp-pasos"><i></i><i></i><i></i><i></i></i><div class="dtp-3"><i class="dtp-l w70" style="background:#1B2A4E;"></i><i class="dtp-l azul w40"></i><i class="dtp-l rojo w70"></i></div><i class="dtp-nota"></i></div><span class="dt-nombre">Moderna</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button type="button" class="dt-opcion" data-diseno="cristal" role="radio" style="display:none;" aria-hidden="true" tabindex="-1"><div class="dtp dtp-cristal"><i class="dtp-l w40" style="background:#1F3556;"></i><i class="dtp-l big verde w60"></i><div class="dtp-3"><i class="dtp-l w70"></i><i class="dtp-l w70"></i><i class="dtp-l w70"></i></div><i class="dtp-segs"><i></i><i></i><i></i><i></i></i><div class="dtp-3"><i class="dtp-l w70" style="background:#1B2A4E;"></i><i class="dtp-l azul w40"></i><i class="dtp-l rojo w70"></i></div><i class="dtp-nota"></i></div><span class="dt-nombre">Cristal</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button type="button" class="dt-opcion" data-diseno="acero" role="radio" style="display:none;" aria-hidden="true" tabindex="-1"><div class="dtp dtp-acero"><i class="dtp-l w40" style="background:#14305F;"></i><i class="dtp-l big w60" style="background:#14305F;"></i><div class="dtp-3"><i class="dtp-l w70"></i><i class="dtp-l w70"></i><i class="dtp-l w70"></i></div><i class="dtp-segs"><i></i><i></i><i></i><i></i></i><div class="dtp-3 dtp-acero-res"><i></i><i></i><i></i></div><i class="dtp-nota"></i></div><span class="dt-nombre">Acero</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button type="button" class="dt-opcion" data-diseno="claro" role="radio"><div class="dtp dtp-actual"><i class="dtp-l w40"></i><i class="dtp-l w70"></i><i class="dtp-barra"></i><i class="dtp-nota"></i></div><span class="dt-nombre">Claro</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <button type="button" class="dt-opcion" data-diseno="oceano" role="radio"><div class="dtp dtp-oceano"><div class="dtp-oc-cab"><i></i><i></i></div><div class="dtp-oc-fil"><i class="a"></i><i class="b"></i></div><div class="dtp-oc-fil"><i class="c"></i><i class="b"></i></div><div class="dtp-oc-tot"><i></i><i></i></div><i class="dtp-oc-pag"></i><i class="dtp-oc-nota"></i></div><span class="dt-nombre">Océano</span><span class="dt-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
     </div>
     <button type="button" class="btn-outline-share" id="btn-cerrar-diseno-tarjeta" style="width:100%; margin:14px 0 0;">Listo</button>
@@ -22559,7 +22656,7 @@ document.getElementById("resumen-credito-overlay").addEventListener("click", e =
   if (e.target.id === "resumen-credito-overlay") cerrarResumenCredito();
 });
 
-function crearTarjetaPrestamo(prestamo, mostrarCliente) {
+function crearTarjetaPrestamo(prestamo, mostrarCliente, diseno) {
   const cuotasPagadas = (prestamo.plan || []).filter(c => estaCuotaPagada(prestamo, c.numero)).length;
   const saldo = saldoPendientePrestamo(prestamo);
   const totalAbonado = totalAbonadoPrestamo(prestamo);
@@ -22646,7 +22743,85 @@ function crearTarjetaPrestamo(prestamo, mostrarCliente) {
     e.stopPropagation();
     mostrarGloboCuota(trozo, prestamo, Number(trozo.dataset.cuota));
   }));
+  if (diseno === "claro") aplicarDisenoClaroTarjeta(card, prestamo, numeroCreditoTarjeta);
   return card;
+}
+
+/* v1497: diseño "Claro" de la tarjeta de crédito — usa la misma tarjeta (mismos toques, nota editable, segmentos) y solo reorganiza su cabecera */
+function aplicarDisenoClaroTarjeta(card, prestamo, numeroCredito) {
+  card.classList.add("ltd", "ltd-claro");
+  const FRASE = { diario: ["cuota diaria", "cuotas diarias"], semanal: ["cuota semanal", "cuotas semanales"], catorcenal: ["cuota catorcenal", "cuotas catorcenales"], catorcena: ["cuota catorcenal", "cuotas catorcenales"], quincenal: ["cuota quincenal", "cuotas quincenales"], mensual: ["cuota mensual", "cuotas mensuales"] };
+  const MESES = [ "ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sep.", "oct.", "nov.", "dic." ];
+  if (!numeroCredito) {
+    const mismos = prestamosGuardados.filter(p => p.clienteId === prestamo.clienteId && p.estado === prestamo.estado).sort((x, y) => (x.fecha || "").localeCompare(y.fecha || "") || x.id - y.id);
+    numeroCredito = mismos.findIndex(p => p.id === prestamo.id) + 1 || 1;
+  }
+  const n = prestamo.cuotas || (prestamo.plan || []).length || 0;
+  const fr = FRASE[prestamo.frecuencia];
+  const sub = prestamo.soloInteres ? "Solo interés" + (fr ? " " + fr[0].replace("cuota ", "") : "") : (fr ? n + " " + (n === 1 ? fr[0] : fr[1]) : n + (n === 1 ? " cuota" : " cuotas"));
+  let prox = "";
+  if (prestamo.estado === "finalizado") prox = "Crédito finalizado";
+  else {
+    const pc = proximaCuotaPendiente(prestamo);
+    if (pc) {
+      const f = new Date(pc.fechaISO);
+      prox = "Próx " + f.getDate() + " de " + MESES[f.getMonth()];
+    }
+  }
+  const cuotaValor = prestamo.soloInteres ? (proximaCuotaPendiente(prestamo) ? pendienteDeCuota(prestamo, proximaCuotaPendiente(prestamo)) : 0) : (prestamo.cuotaMostrada || ((prestamo.plan || [])[0] || {}).total || 0);
+  const cab = document.createElement("div");
+  cab.className = "lc-cab";
+  cab.innerHTML = '<div class="lc-izq"><span class="lc-pill" role="button" title="Ver ticket del crédito">Crédito # ' + (numeroCredito || "") + '</span><div class="lc-sub"></div><div class="lc-prox"></div></div><div class="lc-der"><div class="lc-monto"></div><div class="lc-cuota"></div></div>';
+  cab.querySelector(".lc-sub").textContent = sub;
+  if (prestamo.soloInteres) {
+    card.classList.add("lc-solo-interes");
+    const si = document.createElement("span");
+    si.className = "lc-si-etiqueta";
+    si.textContent = "SOLO INTERÉS";
+    cab.querySelector(".lc-pill").insertAdjacentElement("afterend", si);
+  }
+  cab.querySelector(".lc-prox").textContent = prox;
+  cab.querySelector(".lc-monto").textContent = formatearPesos(prestamo.valor || 0);
+  cab.querySelector(".lc-cuota").textContent = "Cuota " + formatearPesos(Math.round(cuotaValor));
+  cab.querySelector(".lc-pill").addEventListener("click", e => {
+    e.stopPropagation();
+    abrirTicketPrestamo(prestamo);
+  });
+  const badge = card.querySelector(".loan-badge");
+  if (badge && !badge.classList.contains("activo")) {
+    const b2 = badge.cloneNode(true);
+    b2.classList.add("lc-estado");
+    b2.addEventListener("click", e => { e.stopPropagation(); abrirTicketPrestamo(prestamo); });
+    cab.querySelector(".lc-der").appendChild(b2);
+  }
+  card.insertBefore(cab, card.firstChild);
+  const pie = card.querySelector(".loan-progress-pie");
+  const pista = card.querySelector(".loan-progress-track");
+  if (pie && pista) pista.parentNode.insertBefore(pie, pista);
+}
+
+const MAX_SEGMENTOS_SOLO_INTERES = 10;
+
+function limitarSegmentosSoloInteres(card, prestamo) {
+  if (!card || !prestamo || !prestamo.soloInteres) return card;
+  const pista = card.querySelector(".loan-progress-track, .lto-segs");
+  if (!pista) return card;
+  const segs = Array.from(pista.children).filter(e => /\b(loan-progress-trozo|lto-seg)\b/.test(e.className));
+  if (segs.length <= MAX_SEGMENTOS_SOLO_INTERES) return card;
+  const ocultos = segs.slice(MAX_SEGMENTOS_SOLO_INTERES);
+  ocultos.forEach(e => e.remove());
+  const mas = document.createElement("span");
+  mas.className = "loan-progress-mas";
+  mas.textContent = "+" + ocultos.length;
+  mas.title = ocultos.length + (ocultos.length === 1 ? " cuota más" : " cuotas más");
+  pista.appendChild(mas);
+  return card;
+}
+
+function crearTarjetaPrestamoPorDiseno(prestamo, d) {
+  let t;
+  if (d === "actual") t = crearTarjetaPrestamo(prestamo); else if (d === "claro") t = crearTarjetaPrestamo(prestamo, false, "claro"); else t = crearTarjetaPrestamoDiseno(prestamo, d);
+  return limitarSegmentosSoloInteres(t, prestamo);
 }
 
 let filtroEstadoHistorialCreditos = "activo";
@@ -22810,6 +22985,10 @@ const DISENOS_TARJETA_CREDITO = [ {
   nombre: "Actual",
   detalle: "La tarjeta de siempre"
 }, {
+  clave: "claro",
+  nombre: "Claro",
+  detalle: "Tarjeta blanca con píldora de crédito, monto y cuota, total / pagado / debe, barra de cuotas y nota"
+}, {
   clave: "oceano",
   nombre: "Océano",
   detalle: "Cabecera con ola, datos en bloques de color, total y saldo, barra de pagado y cajón de notas"
@@ -22827,10 +23006,41 @@ function obtenerDisenoTarjetaCredito() {
   return DISENOS_TARJETA_CREDITO.some(d => d.clave === v) ? v : "oceano";
 }
 
+/* v1503: con el diseño Claro, "Nuevo crédito" pasa a la fila de pestañas (tres botones iguales) y el botón de orden junto al título */
+function aplicarDisenoCreditosCliente() {
+  try {
+    const claro = obtenerDisenoTarjetaCredito() === "claro";
+    document.body.classList.toggle("dis-claro", claro);
+    const pill = document.getElementById("btn-nuevo-prestamo-cliente");
+    const orden = document.getElementById("btn-orden-creditos");
+    const tabs = document.getElementById("tabs-historial-creditos");
+    if (!pill || !orden || !tabs) return;
+    const cab = pill.closest(".section-header") || (tabs.previousElementSibling);
+    const cabeza = document.querySelector("#screen-detalle-cliente .section-header");
+    const lbl = pill.querySelector(".lbl");
+    if (claro) {
+      if (pill.parentNode !== tabs) {
+        const pagados = tabs.querySelector('.tab-button[data-estado="finalizado"]');
+        pagados.insertAdjacentElement("afterend", pill);
+      }
+      if (cabeza && orden.parentNode !== cabeza) cabeza.appendChild(orden);
+      if (lbl) lbl.textContent = "Nuevo préstamo";
+    } else {
+      if (cabeza && pill.parentNode !== cabeza) cabeza.appendChild(pill);
+      if (orden.parentNode !== tabs) {
+        const comp = document.getElementById("btn-compartir-historial-credito");
+        tabs.insertBefore(orden, comp || null);
+      }
+      if (lbl) lbl.textContent = "Nuevo crédito";
+    }
+  } catch (e) {}
+}
+
 function guardarDisenoTarjetaCredito(v) {
   try {
     localStorage.setItem(DISENO_TARJETA_CREDITO_KEY, v);
   } catch (e) {}
+  aplicarDisenoCreditosCliente();
 }
 
 const ICONOS_LTD = {
@@ -23271,7 +23481,7 @@ function mostrarGloboCuota(ancla, prestamo, numero) {
     etiqueta = (clase === "vencida" ? "Venció el " : "Pagar el ") + fCorta(cuota.fechaISO);
   }
   const el = document.createElement("div");
-  el.className = "globo-cuota globo-cuota-" + clase + (ancla.closest && ancla.closest(".ltd-oceano") ? " globo-oceano" : "");
+  el.className = "globo-cuota globo-cuota-" + clase + (ancla.closest && ancla.closest(".ltd-oceano") ? " globo-oceano" : "") + (ancla.closest && ancla.closest(".ltd-claro") ? " globo-claro" : "");
   el.innerHTML = '<div class="globo-cuota-tit"></div><div class="globo-cuota-valor"></div><div class="globo-cuota-fecha"></div><i class="globo-cuota-flecha"></i>';
   el.querySelector(".globo-cuota-tit").textContent = (pagada && prestamo.soloInteres ? "Interés pagado " : "Cuota ") + numero;
   el.querySelector(".globo-cuota-fecha").textContent = etiqueta;
@@ -23324,7 +23534,7 @@ function mostrarGloboCuota(ancla, prestamo, numero) {
       abrirImagenComprobanteCuota(prestamo, cuota);
     });
   }
-  if (!pagada && ancla.closest && ancla.closest(".ltd-oceano")) {
+  if (!pagada && ancla.closest && (ancla.closest(".ltd-oceano") || ancla.closest(".ltd-claro"))) {
     el.style.cursor = "pointer";
     el.addEventListener("pointerdown", () => {
       window.removeEventListener("scroll", cerrarGloboCuota, true);
@@ -25284,7 +25494,7 @@ async function abrirReciboTermico(prestamo) {
   function vistasReales() {
     const muestra = prestamosGuardados.find(p => p.estado === "activo") || prestamosGuardados[0];
     if (!muestra) return;
-    lista.querySelectorAll('.dt-opcion[data-diseno="actual"], .dt-opcion[data-diseno="oceano"]').forEach(b => {
+    lista.querySelectorAll('.dt-opcion[data-diseno="actual"], .dt-opcion[data-diseno="oceano"], .dt-opcion[data-diseno="claro"]').forEach(b => {
       try {
         const d = b.dataset.diseno;
         let box = b.querySelector(".dtp-real");
@@ -25298,7 +25508,7 @@ async function abrirReciboTermico(prestamo) {
         box.innerHTML = "";
         const dentro = document.createElement("div");
         dentro.className = "dtp-real-in";
-        dentro.appendChild(d === "actual" ? crearTarjetaPrestamo(muestra) : crearTarjetaPrestamoDiseno(muestra, d));
+        dentro.appendChild(crearTarjetaPrestamoPorDiseno(muestra, d));
         box.appendChild(dentro);
         const esc = box.clientWidth / 390;
         dentro.style.transform = "scale(" + esc.toFixed(4) + ")";
@@ -25570,7 +25780,8 @@ function renderizarPrestamosCliente(clienteId) {
     if (ordenInvertidoHistorialCreditos) prestamosOrdenados = prestamosOrdenados.reverse();
     prestamosOrdenados.forEach(prestamo => {
       const disenoTarjeta = obtenerDisenoTarjetaCredito();
-      const card = disenoTarjeta === "actual" ? crearTarjetaPrestamo(prestamo) : crearTarjetaPrestamoDiseno(prestamo, disenoTarjeta);
+      aplicarDisenoCreditosCliente();
+      const card = crearTarjetaPrestamoPorDiseno(prestamo, disenoTarjeta);
       habilitarNotaEditableTarjeta(card, prestamo);
       card.classList.add("loan-card-clickable");
       card.dataset.prestamoId = prestamo.id;
@@ -33344,7 +33555,7 @@ document.getElementById("btn-cerrar-caja").addEventListener("click", () => {
     const {cliente, prestamo} = construir(it);
     conCliente(cliente, () => {
       const d = obtenerDisenoTarjetaCredito();
-      host.appendChild(d === "actual" ? crearTarjetaPrestamo(prestamo) : crearTarjetaPrestamoDiseno(prestamo, d));
+      host.appendChild(crearTarjetaPrestamoPorDiseno(prestamo, d));
     });
     pintarAbonos(prestamo, cliente);
   }
@@ -36731,7 +36942,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1496"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1511"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
