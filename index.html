@@ -8543,6 +8543,8 @@ html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda)
 html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente > .client-alerta-mora{ display:none !important; }
 /* v1518: visores de comprobantes sin esquinas redondeadas */
 html body .imagen-comprobante-card img, html body .img-scroll-comprobante, html body .img-scroll-comprobante img, html body #img-comp-cuota-overlay .icc-scroll, html body #img-comp-cuota-overlay .icc-scroll img, html body #recibo-termico-overlay .rt-vista img, html body #recibo-termico-overlay .rt-full img{ border-radius:0 !important; }
+/* v1521: sin sistema buen/mal pagador */
+html body #detalle-pagador, html body .pagador-pill, html body .pagador-linea{ display:none !important; }
 </style>
 
 </head>
@@ -9653,7 +9655,6 @@ html body .imagen-comprobante-card img, html body .img-scroll-comprobante, html 
         </button>
       </div>
 
-      <div class="pagador-detalle" id="detalle-pagador" style="display:none;"></div>
       <div style="text-align:center;">
         <span class="cliente-estado-badge activo" id="cliente-estado-badge">
           <span class="dot"></span>ACTIVO
@@ -9916,7 +9917,7 @@ html body .imagen-comprobante-card img, html body .img-scroll-comprobante, html 
         <div class="np-cliente-sub" id="np-cliente-sub">SIN RUTA</div>
       </div>
     </div>
-    <div class="np-aviso-cliente" id="np-aviso-cliente" style="display:none;">
+    <div class="np-aviso-cliente" id="np-aviso-cliente" style="display:none !important;">
       <div class="np-aviso-txt" id="np-aviso-txt"></div>
       <button type="button" class="np-aviso-copiar" id="np-aviso-copiar">Copiar último crédito</button>
     </div>
@@ -12509,7 +12510,7 @@ html body .imagen-comprobante-card img, html body .img-scroll-comprobante, html 
 <div id="menu-mas-opciones-cliente-overlay" class="action-sheet-overlay" style="display:none;">
   <div class="action-sheet-wrap">
     <div class="action-sheet-card">
-      <div class="action-sheet-item" id="accion-ver-resumen-historico">
+      <div class="action-sheet-item" id="accion-ver-resumen-historico" style="display:none !important;">
         <div class="icon-container blue">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
         </div>
@@ -16585,9 +16586,7 @@ function construirBloqueTarjetaCliente(cliente, prestamosActivos) {
   const esSoloInteres = prestamosActivos.length > 0 && prestamosActivos.every(p => p.soloInteres);
   let pagadorPill = "";
   try {
-    const hp = htmlPagadorLista(cliente);
-    const mp = hp.match(/<span class="pagador-pill[\s\S]*?<\/span>/);
-    if (mp) pagadorPill = mp[0];
+    // v1521: sistema buen/mal pagador retirado de la interfaz
   } catch (e) {}
   const notaTxt = (cliente.notas || "").trim();
   const cab = '<div class="crn-fila-sup">' + (ruta ? '<div class="crn-ruta">' + ICO_PERSONA + "<span>" + esc(ruta) + '</span><i class="crn-punto"></i></div>' : "<div></div>") + contador + "</div>" + '<div class="crn-fila-nombre"><div class="crn-nombre">' + esc(cliente.nombre) + inhab + "</div>" + (esSoloInteres ? '<span class="crn-pill-si">Solo interés</span>' : "") + "</div>" + (notaTxt || pagadorPill ? '<div class="crn-fila-nota">' + (notaTxt ? '<div class="crn-nota">' + esc(notaTxt) + "</div>" : "") + pagadorPill + "</div>" : "");
@@ -17843,6 +17842,10 @@ function abrirDetalleCliente(cliente) {
   detalleAvatar.classList.toggle("avatar-femenino", detalleFemenino);
   detalleNombre.textContent = cliente.nombre;
   try {
+    const cajaP = document.getElementById("detalle-pagador");
+    cajaP.innerHTML = ""; cajaP.style.display = "none";
+  } catch (e) {}
+  if (false) try {
     const dp = calcularPagadorCliente(cliente);
     const cajaP = document.getElementById("detalle-pagador");
     cajaP.innerHTML = "";
@@ -19372,6 +19375,7 @@ function actualizarAvisoNuevoPrestamo() {
   const btn = document.getElementById("np-aviso-copiar");
   caja.style.display = "none";
   caja.classList.remove("np-aviso-rojo");
+  return; // v1522: aviso y botón "Copiar último crédito" retirados
   if (!clienteEnDetalle || prestamoEditandoId) return;
   const activos = prestamosGuardados.filter(p => p.clienteId === clienteEnDetalle.id && p.estado === "activo");
   const vencidas = activos.reduce((n, p) => n + contarCuotasVencidas(p), 0);
@@ -19383,7 +19387,7 @@ function actualizarAvisoNuevoPrestamo() {
   }
   if (vencidas) partes.push(vencidas + (vencidas === 1 ? " cuota vencida" : " cuotas vencidas"));
   let dPagNP = null;
-  try { dPagNP = calcularPagadorCliente(clienteEnDetalle); } catch (e) {}
+  // v1521: sin historial de pagador
   if (dPagNP && dPagNP.nivel !== "nuevo") partes.push("Historial: " + PAGADOR_TEXTO[dPagNP.nivel].toLowerCase() + " (" + Math.round(dPagNP.pct * 100) + "% a tiempo)");
   txt.textContent = partes.join(" · ");
   txt.style.display = partes.length ? "block" : "none";
@@ -37034,7 +37038,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1520"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1522"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
