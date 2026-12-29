@@ -8495,6 +8495,54 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host
 /* v1511: solo interés — máximo 10 segmentos y "+N" */
 .loan-progress-mas{ flex:0 0 auto !important; align-self:center; display:inline-flex !important; align-items:center; justify-content:center; min-width:26px; height:auto; padding:2px 6px; border-radius:8px; background:#FFF1E2; color:#B45309; border:1.5px solid #E8710A; font:800 10px/1.1 Inter,system-ui,sans-serif; white-space:nowrap; margin-left:2px; }
 .lto-segs .loan-progress-mas{ align-self:center; }
+/* v1512: barra de navegación inferior (estilo verde: píldora tras el ícono, etiquetas Resumen/Clientes/Pagan hoy/Vencidos/Ajustes) */
+html body .bottom-nav{ background:#FFFFFF !important; border-top:1px solid #DCE5E1 !important; box-shadow:none !important; padding:6px 4px calc(4px + env(safe-area-inset-bottom)) !important; align-items:flex-start !important; }
+html.ios body .bottom-nav{ padding-bottom:calc(4px + env(safe-area-inset-bottom)) !important; }
+html body .bottom-nav .nav-cristal{ display:none !important; }
+html body .bottom-nav .nav-item{ flex:1 1 0; min-width:0 !important; padding:0 !important; gap:3px !important; color:#5A6A64 !important; border-radius:0 !important; background:none !important; }
+html body .bottom-nav .nav-item svg{ width:22px !important; height:22px !important; padding:3px 14px !important; border-radius:15px !important; box-sizing:content-box !important; stroke:currentColor !important; stroke-width:1.8 !important; transform:none !important; background:transparent !important; box-shadow:none !important; animation:none !important; transition:background .2s ease, color .2s ease !important; }
+html body .bottom-nav .nav-item span:not(.pagan-hoy-badge):not(.nav-venc-badge){ font:600 13px Inter,system-ui,-apple-system,sans-serif !important; color:inherit !important; letter-spacing:0 !important; text-shadow:none !important; white-space:nowrap; }
+html body .bottom-nav .nav-item.active, html body .bottom-nav .nav-item.nav-actual, html body .bottom-nav .nav-item.nav-cristal-sobre{ color:#2F6B53 !important; }
+html body .bottom-nav .nav-item.active svg, html body .bottom-nav .nav-item.nav-actual svg, html body .bottom-nav .nav-item.nav-cristal-sobre svg{ background:#E1ECE7 !important; color:#2F6B53 !important; stroke:currentColor !important; stroke-width:1.8 !important; transform:none !important; }
+html body .bottom-nav .nav-item.active span:not(.pagan-hoy-badge):not(.nav-venc-badge), html body .bottom-nav .nav-item.nav-actual span:not(.pagan-hoy-badge):not(.nav-venc-badge), html body .bottom-nav .nav-item.nav-cristal-sobre span:not(.pagan-hoy-badge):not(.nav-venc-badge){ color:#2F6B53 !important; font-weight:700 !important; }
+html body .bottom-nav .nav-venc-badge{ position:absolute; top:-3px; left:calc(50% + 4px); min-width:18px; height:18px; padding:0 5px; box-sizing:border-box; border-radius:9px; background:#B8312F; color:#fff !important; font:700 11.5px/1 Inter,system-ui,sans-serif !important; align-items:center; justify-content:center; }
+html body .bottom-nav #pagan-hoy-badge{ top:-6px !important; left:calc(50% + 2px) !important; right:auto !important; }
+/* v1513: tarjeta de cliente rediseñada (pie con próxima cuota, píldoras, resumen en una línea) */
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente{ padding:11px 14px 0 14px !important; background:#FDFCF7 !important; border:2px solid #DCCFB8 !important; border-radius:14px !important; box-shadow:0 1px 2px rgba(80,70,50,.06) !important; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente > .crn{ display:block !important; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-izq{ display:block !important; padding-bottom:8px; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-fila-sup{ min-height:18px; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-ruta{ color:#7B8199 !important; font-size:12px !important; font-weight:500 !important; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-creditos{ font-size:17px !important; color:#3A4060 !important; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-fila-nombre{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 5px; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-fila-nombre .crn-nombre{ margin:0 !important; font-size:17.5px !important; font-weight:800 !important; color:#3A4060 !important; line-height:1.15; min-width:0; overflow-wrap:anywhere; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-pill-si, html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-fila-nota .pagador-pill{ display:inline-block; flex:none; padding:2px 10px; border-radius:999px; background:#FFF1CC; border:1.5px solid #F1D48E; color:#A86B12; font:700 11px Inter,system-ui,sans-serif; line-height:1.2; white-space:nowrap; margin:0; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-fila-nota .pagador-pill.pagador-bueno{ background:#E3F6EA; border-color:#9ED9B3; color:#1B7A43; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-fila-nota .pagador-pill.pagador-malo{ background:#FDE3E0; border-color:#F0A8A1; color:#B42318; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-fila-nota{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; margin:0 0 5px; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-fila-nota .crn-nota{ margin:0 !important; color:#3A4060; font-size:11.5px; font-style:italic; font-weight:500; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-linea-resumen{ font-size:11.5px !important; color:#161B33 !important; white-space:normal; line-height:1.4; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-linea-resumen b{ font-weight:800; color:#0D1230; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-dot{ display:inline-block; width:4px; height:4px; border-radius:50%; background:#3A4060; vertical-align:middle; margin:0 4px; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-linea-cuotas{ display:flex !important; justify-content:space-between; align-items:baseline; margin-top:6px; font-size:12.5px !important; font-weight:800 !important; color:#0D1230 !important; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-linea-cuotas .crn-pct{ font-size:11px; font-weight:500; color:#161B33; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-segs{ display:flex; gap:4px; margin-top:5px !important; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-seg{ height:5px !important; border-radius:3px !important; background:#DADCE8; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-pie{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 -14px; padding:8px 14px; background:#F2F3F8; border-top:1.5px solid #E0E2EE; cursor:pointer; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-pie-txt{ font-size:11.5px; white-space:normal; flex:1 1 auto; font-weight:500; color:#161B33; line-height:1.3; min-width:0; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-pie-txt b{ font-weight:700; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-pie-txt .crn-warn{ width:12px; height:12px; vertical-align:-1px; fill:#C53030; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-pie-monto{ flex:none; font-size:16px; font-weight:800; color:#1B4B66; letter-spacing:-.3px; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-pie-roja{ background:#FDE9E6; border-top-color:#F5C9C3; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-pie-roja .crn-pie-monto{ color:#B42318; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-pie-ambar{ background:#FEF3D6; border-top-color:#F2DDA0; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-pie-ambar .crn-pie-monto{ color:#8A5A00; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente .crn-pie-gris:not([role]){ cursor:default; }
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente > .client-alerta-mora{ margin:0 -14px !important; }
+/* v1515: sin cinta amarilla de atención en las tarjetas de cliente */
+html body :is(#screen-clientes#screen-clientes,#screen-busqueda#screen-busqueda) .card.client-row.client-row-cliente > .client-alerta-mora{ display:none !important; }
+/* v1518: visores de comprobantes sin esquinas redondeadas */
+html body .imagen-comprobante-card img, html body .img-scroll-comprobante, html body .img-scroll-comprobante img, html body #img-comp-cuota-overlay .icc-scroll, html body #img-comp-cuota-overlay .icc-scroll img, html body #recibo-termico-overlay .rt-vista img, html body #recibo-termico-overlay .rt-full img{ border-radius:0 !important; }
 </style>
 
 </head>
@@ -12228,8 +12276,8 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host
 </div>
 <nav class="bottom-nav">
   <a class="nav-item active" data-nav="inicio">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5"></path><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"></path></svg>
-    <span>Inicio</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3.5 21 11"></path><path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"></path><path d="M10 20.5v-5h4v5"></path></svg>
+    <span>Resumen</span>
   </a>
   <a class="nav-item" data-nav="clientes">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
@@ -12239,12 +12287,12 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host
   <a class="nav-item" id="nav-item-pagan-hoy" style="position:relative;">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><path d="m9 16 2 2 4-4"></path></svg>
     <span class="pagan-hoy-badge" id="pagan-hoy-badge" style="display:none; top:2px; right:6px;">0</span>
-    <span>Pagan Hoy</span>
+    <span>Pagan hoy</span>
   </a>
   
   <a class="nav-item" id="nav-item-cuotas-vencidas" style="position:relative;">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-    <span>Vencidas</span>
+    <span>Vencidos</span>
   </a>
   <a class="nav-item" id="nav-item-recordatorios" style="position:relative; display:none;">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
@@ -12252,8 +12300,8 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host
     <span>Recordatorios</span>
   </a>
   <a class="nav-item" id="nav-item-menu-lateral">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
-    <span>Menú</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"></line><circle cx="15" cy="8" r="2.2" fill="#fff"></circle><line x1="4" y1="16" x2="20" y2="16"></line><circle cx="9" cy="16" r="2.2" fill="#fff"></circle></svg>
+    <span>Ajustes</span>
   </a>
 </nav>
 
@@ -16534,9 +16582,17 @@ function construirBloqueTarjetaCliente(cliente, prestamosActivos) {
   bloque.className = "crn";
   const inhab = cliente.estadoCliente === "inhabilitado" ? '<span class="chip-inhabilitado">CON PÉRDIDA</span>' : "";
   const contador = prestamosActivos.length ? '<span class="crn-creditos" aria-label="' + prestamosActivos.length + ' préstamo(s) activo(s)">' + prestamosActivos.length + "</span>" : "";
-  const cab = '<div class="crn-fila-sup">' + (ruta ? '<div class="crn-ruta">' + ICO_PERSONA + "<span>" + esc(ruta) + '</span><i class="crn-punto"></i></div>' : "<div></div>") + contador + "</div>" + '<div class="crn-nombre">' + esc(cliente.nombre) + inhab + "</div>" + ((cliente.notas || "").trim() ? '<div class="crn-nota">' + esc((cliente.notas || "").trim()) + "</div>" : "") + htmlPagadorLista(cliente);
+  const esSoloInteres = prestamosActivos.length > 0 && prestamosActivos.every(p => p.soloInteres);
+  let pagadorPill = "";
+  try {
+    const hp = htmlPagadorLista(cliente);
+    const mp = hp.match(/<span class="pagador-pill[\s\S]*?<\/span>/);
+    if (mp) pagadorPill = mp[0];
+  } catch (e) {}
+  const notaTxt = (cliente.notas || "").trim();
+  const cab = '<div class="crn-fila-sup">' + (ruta ? '<div class="crn-ruta">' + ICO_PERSONA + "<span>" + esc(ruta) + '</span><i class="crn-punto"></i></div>' : "<div></div>") + contador + "</div>" + '<div class="crn-fila-nombre"><div class="crn-nombre">' + esc(cliente.nombre) + inhab + "</div>" + (esSoloInteres ? '<span class="crn-pill-si">Solo interés</span>' : "") + "</div>" + (notaTxt || pagadorPill ? '<div class="crn-fila-nota">' + (notaTxt ? '<div class="crn-nota">' + esc(notaTxt) + "</div>" : "") + pagadorPill + "</div>" : "");
   if (!prestamosActivos.length) {
-    bloque.innerHTML = '<div class="crn-izq">' + cab + '<div class="crn-linea">Teléfono: ' + esc(cliente.telefono || "—") + "</div>" + '<div class="crn-linea crn-linea-suave">Sin crédito activo</div></div>' + '<div class="crn-sep"></div>' + '<div class="crn-tile crn-tile-gris"><div class="crn-tile-main"><div class="crn-t-etq">Sin crédito activo</div></div></div>';
+    bloque.innerHTML = '<div class="crn-izq">' + cab + '<div class="crn-linea">Teléfono: ' + esc(cliente.telefono || "—") + "</div></div>" + '<div class="crn-pie crn-pie-gris"><span class="crn-pie-txt">Sin crédito activo</span></div>';
     return bloque;
   }
   const otorgado = prestamosActivos.reduce((t, p) => t + (Number(p.valor) || 0), 0);
@@ -16573,7 +16629,7 @@ function construirBloqueTarjetaCliente(cliente, prestamosActivos) {
       prestamoProx = p;
     }
   }));
-  let tile = '<div class="crn-tile crn-tile-gris"><div class="crn-tile-main"><div class="crn-t-etq">Sin cuotas pendientes</div></div></div>';
+  let tile = '<div class="crn-pie crn-pie-gris"><span class="crn-pie-txt">Sin cuotas pendientes</span></div>';
   if (proxima) {
     const [ay, am, ad] = String(proxima.fechaISO).slice(0, 10).split("-").map(Number);
     const f = new Date(ay, am - 1, ad);
@@ -16583,16 +16639,16 @@ function construirBloqueTarjetaCliente(cliente, prestamosActivos) {
     const fechaTxt = DIAS[f.getDay()] + " " + f.getDate() + " " + MESES[f.getMonth()];
     const monto = formatearPesos(cuotaRealPrestamo(prestamoProx));
     const frec = NOMBRES_FREC[prestamoProx.frecuencia] || prestamoProx.frecuencia || "";
-    const chip = frec ? '<div class="crn-chip">' + esc(frec) + "</div>" : "";
+    const chip = frec ? ' <i class="crn-dot"></i> ' + esc(frec) : "";
     if (dif <= 0) {
       const venc = dif < 0;
-      tile = '<div class="crn-tile ' + (venc ? "crn-tile-roja" : "crn-tile-ambar") + '" role="button" aria-label="Editar fecha de esta cuota">' + '<div class="crn-tile-top">' + (venc ? "Vencida: <b>" + fechaTxt + "</b>" : "Próxima: <b>Hoy</b>") + " " + ICO_WARN + "</div>" + '<div class="crn-tile-main"><div class="crn-t-etq">' + (venc ? "Vencida" : "Vence: <b>Hoy</b>") + " " + ICO_WARN + "</div>" + '<div class="crn-monto">' + monto + "</div>" + chip + "</div></div>";
+      tile = '<div class="crn-pie ' + (venc ? "crn-pie-roja" : "crn-pie-ambar") + '" role="button" aria-label="Editar fecha de esta cuota"><span class="crn-pie-txt">' + (venc ? "Vencida: <b>" + fechaTxt + "</b>" : "Vence: <b>Hoy</b>") + " " + ICO_WARN + chip + '</span><span class="crn-pie-monto">' + monto + "</span></div>";
     } else {
-      tile = '<div class="crn-tile crn-tile-gris" role="button" aria-label="Editar fecha de esta cuota"><div class="crn-tile-main">' + '<div class="crn-t-etq">Próxima:<br>' + (dif === 1 ? "Mañana" : fechaTxt) + "</div>" + '<div class="crn-monto">' + monto + "</div>" + chip + "</div></div>";
+      tile = '<div class="crn-pie crn-pie-gris" role="button" aria-label="Editar fecha de esta cuota"><span class="crn-pie-txt">Próxima cuota: ' + (dif === 1 ? "Mañana" : fechaTxt) + chip + '</span><span class="crn-pie-monto">' + monto + "</span></div>";
     }
   }
-  bloque.innerHTML = '<div class="crn-izq">' + cab + '<div class="crn-linea">Otorgado: ' + formatearPesos(otorgado) + "</div>" + '<div class="crn-linea">Saldo pendiente: <b>' + formatearPesos(saldo) + "</b></div>" + (variosCreditos && !soloInteres ? "" : '<div class="crn-linea crn-linea-cuotas">' + (soloInteres ? "Solo interés" : "<span>" + pagadas + " de " + total + ' cuotas</span><span class="crn-pct">' + (total ? Math.round(pagadas / total * 100) : 0) + "%</span>") + "</div>") + (soloInteres || variosCreditos ? "" : '<div class="crn-segs" aria-label="' + pagadas + " de " + total + ' cuotas pagadas">' + trozos + "</div>") + (variosCreditos && !soloInteres ? '<div class="crn-cr-lista">' + lineasCreditos + "</div>" : "") + "</div>" + '<div class="crn-sep"></div>' + tile;
-  const tileEl = bloque.querySelector('.crn-tile[role="button"]');
+  bloque.innerHTML = '<div class="crn-izq">' + cab + '<div class="crn-linea crn-linea-resumen">Otorgado: ' + formatearPesos(otorgado) + ' <i class="crn-dot"></i> Saldo pendiente: <b>' + formatearPesos(saldo) + "</b></div>" + (soloInteres || variosCreditos ? "" : '<div class="crn-linea crn-linea-cuotas"><span>' + pagadas + " de " + total + ' cuotas</span><span class="crn-pct">' + (total ? Math.round(pagadas / total * 100) : 0) + "%</span></div>") + (soloInteres || variosCreditos ? "" : '<div class="crn-segs" aria-label="' + pagadas + " de " + total + ' cuotas pagadas">' + trozos + "</div>") + (variosCreditos && !soloInteres ? '<div class="crn-cr-lista">' + lineasCreditos + "</div>" : "") + "</div>" + tile;
+  const tileEl = bloque.querySelector('.crn-pie[role="button"]');
   if (tileEl && prestamoProx) {
     tileEl.addEventListener("click", ev => {
       ev.stopPropagation();
@@ -19748,7 +19804,7 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
   gh.addColorStop(0, "#1A3556");
   gh.addColorStop(1, "#1A8A88");
   ctx.fillStyle = gh;
-  trazarRectEsquinasSuperiores(ctx, 0, 84, W, 86, 24);
+  trazarRectEsquinasSuperiores(ctx, 0, 84, W, 86, 0);
   ctx.fill();
   texto(comp ? "COMPROBANTE DE PAGO" : opc.historial ? "HISTORIAL DE PAGOS" : "PLAN DE PAGOS", W / 2, 128, "800 29px " + SANS, "#FFFFFF", "center");
   const codigo = String(opc.codigo || codigoResumenCredito(datos) || "").split("-").pop();
@@ -22782,7 +22838,7 @@ function aplicarDisenoClaroTarjeta(card, prestamo, numeroCredito) {
   }
   cab.querySelector(".lc-prox").textContent = prox;
   cab.querySelector(".lc-monto").textContent = formatearPesos(prestamo.valor || 0);
-  cab.querySelector(".lc-cuota").textContent = "Cuota " + formatearPesos(Math.round(cuotaValor));
+  cab.querySelector(".lc-cuota").textContent = (prestamo.soloInteres ? "Interés " : "Cuota ") + formatearPesos(Math.round(cuotaValor));
   cab.querySelector(".lc-pill").addEventListener("click", e => {
     e.stopPropagation();
     abrirTicketPrestamo(prestamo);
@@ -23563,7 +23619,7 @@ function mostrarGloboCuota(ancla, prestamo, numero) {
 }
 
 function dibujarCanvasPlanOceano(filas) {
-  const W = 340, S = 3, B = 2.5, R = 20, HC = 46, HT = 32, FUENTE = "Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+  const W = 340, S = 3, B = 2.5, R = 0, HC = 46, HT = 32, FUENTE = "Inter, -apple-system, BlinkMacSystemFont, sans-serif";
   const hFila = f => f.extra ? 56 : 40;
   const H = HC + HT + filas.reduce((a, f) => a + hFila(f), 0) + B;
   const cv = document.createElement("canvas");
@@ -23584,7 +23640,7 @@ function dibujarCanvasPlanOceano(filas) {
   ctx.fillStyle = "#4A56B0";
   ctx.fill();
   ctx.save();
-  ruta(B, B, W - 2 * B, H - 2 * B, R - B);
+  ruta(B, B, W - 2 * B, H - 2 * B, Math.max(R - B, 0));
   ctx.clip();
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, W, H);
@@ -24545,6 +24601,12 @@ function dibujarComprobanteTermico(datos) {
     }
     y += cmp ? 18 : 22;
   } else y += cmp ? 27 : 31;
+  if (creditoPagado) {
+    // v1517: cinta roja "CRÉDITO PAGADO" a todo lo ancho, entre el encabezado y la caja del abono
+    y += 2;
+    plano.push([ "cinta", y ]);
+    y += 32 + 10;
+  }
   if (cajaMonto) {
     y += cajaMonto.sub ? 4 : 0;
     let extraCaja = (cajaMonto.concepto ? 18 : 0) + (cajaMonto.descuento ? 15 : 0);
@@ -24627,7 +24689,6 @@ function dibujarComprobanteTermico(datos) {
     y += 38 + (cmp ? 14 : 16);
     plano.push([ "codtxt", y, datoBarras ]);
   }
-  if (creditoPagado) plano.unshift([ "sello", yFinFilas - 40 ]);
   const H = Math.ceil(y + (cmp ? 46 : 56));
   const canvas = document.createElement("canvas");
   const ctx = prepararCanvasNitido(canvas, W, H, 3);
@@ -24700,7 +24761,8 @@ function dibujarComprobanteTermico(datos) {
     ctx.closePath();
     ctx.fill();
   } else {
-    const RC = 14;
+    const RC = 0; // v1517: sin esquinas redondeadas
+    if (RC > 0) {
     ctx.beginPath();
     ctx.rect(0, 0, W, H);
     ctx.moveTo(RC, 0);
@@ -24713,6 +24775,7 @@ function dibujarComprobanteTermico(datos) {
     ctx.arcTo(W, 0, W - RC, 0, RC);
     ctx.closePath();
     ctx.fill("evenodd");
+    }
   }
   ctx.restore();
   const guiones = (yy, xMax) => {
@@ -25038,6 +25101,26 @@ function dibujarComprobanteTermico(datos) {
       T.filas.forEach((fila, i) => fila.forEach((txt, k) => celda(String(txt), k, top + rh * (i + 1) + 15, "10.5px " + SANS, T.rojas && T.rojas[i] && T.rojas[i][k] ? "#B71C1C" : T.verdes && T.verdes[i] && T.verdes[i][k] ? k === 3 ? "#0B4F1A" : "#1B7A2F" : T.azules && T.azules[i] && T.azules[i][k] ? "#1456B8" : null)));
       ctx.textAlign = "left";
       ctx.fillStyle = TINTA;
+    } else if (t === "cinta") {
+      ctx.save();
+      ctx.shadowColor = "rgba(90,0,0,0.28)";
+      ctx.shadowBlur = 5;
+      ctx.shadowOffsetY = 2;
+      ctx.fillStyle = "#B91C1C";
+      ctx.fillRect(0, yy, W, 32);
+      ctx.shadowColor = "transparent";
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      ctx.fillRect(0, yy + 3.5, W, 1.5);
+      ctx.fillRect(0, yy + 27, W, 1.5);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 16px " + SANS;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("CRÉDITO PAGADO", W / 2, yy + 16.5);
+      ctx.restore();
+      ctx.textAlign = "left";
     } else if (t === "sello") {
       dibujarSelloPagado(ctx, 194.2, yy, 133.9);
     } else if (t === "cont") {
@@ -27000,6 +27083,15 @@ function abrirAgregarAbono(prestamo, numeroCuotaPreseleccionada) {
   compartirAlGuardarAbono = true;
   toggleCompartirAbono.classList.add("on");
   toggleCompartirAbono.setAttribute("aria-checked", "true");
+  if (prestamo.soloInteres && !abrirSoloCapitalSI) {
+    selectAplicarAbono.value = "solo_interes";
+    if (cuotaInicialAbono) {
+      const yaAb = sumaAbonadaCuota(prestamo, cuotaInicialAbono.numero);
+      const intPend = Math.max(cuotaInicialAbono.interes - Math.min(yaAb, cuotaInicialAbono.interes), 0);
+      if (intPend > 0) inputValorAbono.value = formatearMiles(Math.round(intPend));
+    }
+    selectAplicarAbono.dispatchEvent(new Event("change"));
+  }
   if (abrirSoloCapitalSI) {
     selectAplicarAbono.value = "solo_capital";
     inputValorAbono.value = formatearMiles(Math.round(capitalPendienteSoloInteres(prestamo)));
@@ -36942,7 +37034,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1511"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1520"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
