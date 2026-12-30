@@ -8546,7 +8546,7 @@ html body .imagen-comprobante-card img, html body .img-scroll-comprobante, html 
 /* v1521: sin sistema buen/mal pagador */
 html body #detalle-pagador, html body .pagador-pill, html body .pagador-linea{ display:none !important; }
 /* v1529: colores más suaves en las tarjetas de la pantalla inicial */
-html body #screen-inicio .stat-card.tinte-indigo, html body #screen-inicio .stat-card.tinte-turquesa, html body #screen-inicio .stat-card.tinte-morado, html body #screen-inicio .stat-card.tinte-ambar, html body #screen-inicio .stat-card.tinte-verde, html body #screen-inicio .stat-card.tinte-rojo, html body #tarjeta-comparativo-ganancias, html body #tarjeta-medios-pago-inicio, html body #tarjeta-top-rutas-capital{ filter:saturate(.45) brightness(1.025) !important; }
+html body #screen-inicio .stat-card.tinte-indigo, html body #screen-inicio .stat-card.tinte-turquesa, html body #screen-inicio .stat-card.tinte-morado, html body #screen-inicio .stat-card.tinte-ambar, html body #screen-inicio .stat-card.tinte-verde, html body #screen-inicio .stat-card.tinte-rojo, html body #tarjeta-comparativo-ganancias, html body #tarjeta-medios-pago-inicio, html body #tarjeta-top-rutas-capital{ filter:saturate(.78) brightness(1.01) !important; }
 /* v1530: valor de la cuota/interés en rojo y más grueso (tarjeta Claro) */
 html body .card.loan-card-full.ltd-claro .lc-cuota .lc-cuota-valor{ color:#C62828 !important; font-weight:800 !important; }
 /* v1533: fecha de otorgamiento bajo el monto (tarjeta Claro) */
@@ -12340,7 +12340,7 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
 <nav class="bottom-nav">
   <a class="nav-item active" data-nav="inicio">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3.5 21 11"></path><path d="M5.5 9.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.5"></path><path d="M10 20.5v-5h4v5"></path></svg>
-    <span>Resumen</span>
+    <span>Inicio</span>
   </a>
   <a class="nav-item" data-nav="clientes">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
@@ -12579,11 +12579,11 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
 <div id="menu-mas-opciones-cliente-overlay" class="action-sheet-overlay" style="display:none;">
   <div class="action-sheet-wrap">
     <div class="action-sheet-card">
-      <div class="action-sheet-item" id="accion-ver-resumen-historico" style="display:none !important;">
+      <div class="action-sheet-item" id="accion-ver-resumen-historico">
         <div class="icon-container blue">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
         </div>
-        <span>Resumen Histórico</span>
+        <span>Total histórico</span>
       </div>
 
       
@@ -17898,10 +17898,10 @@ function abrirDetalleCliente(cliente) {
   document.getElementById("profile-card-cliente").classList.remove("expandido");
   document.getElementById("tarjeta-resumen-historico").style.display = "none";
   const btnToggleResumenHistorico = document.getElementById("btn-toggle-resumen-historico");
-  btnToggleResumenHistorico.setAttribute("aria-expanded", "true");
+  btnToggleResumenHistorico.setAttribute("aria-expanded", "false");
   const contenidoResumenHistorico = document.getElementById("resumen-historico-contenido");
-  contenidoResumenHistorico.classList.add("abierto");
-  contenidoResumenHistorico.style.maxHeight = "none";
+  contenidoResumenHistorico.classList.remove("abierto");
+  contenidoResumenHistorico.style.maxHeight = "0px";
   contenidoResumenHistorico.style.opacity = "";
   const detalleFemenino = clienteAvatarFemenino(cliente);
   detalleAvatar.innerHTML = htmlAvatarCliente(cliente) + '<span class="avatar-cambiar-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span>';
@@ -26209,10 +26209,9 @@ function actualizarResumenHistoricoCliente(clienteId) {
   }
   const tarjeta = document.getElementById("tarjeta-resumen-historico");
   if (tarjeta) {
-    tarjeta.style.display = prestamosCliente.length ? "" : "none";
     const cont = document.getElementById("resumen-historico-contenido");
     const btn = document.getElementById("btn-toggle-resumen-historico");
-    if (cont && btn && btn.getAttribute("aria-expanded") === "true") cont.style.maxHeight = "none";
+    if (cont && btn && btn.getAttribute("aria-expanded") === "true") cont.style.maxHeight = cont.scrollHeight + "px";
   }
 }
 
@@ -28102,6 +28101,11 @@ function cerrarResumenHistoricoSuave() {
 }
 
 document.getElementById("btn-mas-opciones-cliente").addEventListener("click", () => {
+  const tarjetaResumen = document.getElementById("tarjeta-resumen-historico");
+  if (getComputedStyle(tarjetaResumen).display !== "none") {
+    cerrarResumenHistoricoSuave();
+    return;
+  }
   menuMasOpcionesClienteOverlay.style.display = "flex";
   menuMasOpcionesClienteWrap.classList.remove("action-sheet-anim");
   void menuMasOpcionesClienteWrap.offsetWidth;
@@ -37345,7 +37349,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1541"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1543"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
