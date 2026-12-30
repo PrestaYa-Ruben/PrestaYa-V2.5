@@ -8558,6 +8558,18 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
 html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente.bloqueado{ background:#A9C3B7 !important; color:#F4F8F6 !important; }
 html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente.bloqueado .lbl{ color:#F4F8F6 !important; }
 html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-prestamo-cliente.bloqueado svg{ stroke:#F4F8F6 !important; }
+
+.rh-util-hero{ background:linear-gradient(180deg,#F1F8F3,#E7F3EA); border-radius:16px; padding:16px 14px; text-align:center; }
+.rh-util-label{ font-size:12.5px; font-weight:600; color:#4F6B58; }
+.rh-util-valor{ font-size:34px; font-weight:800; color:#1E7A3C; letter-spacing:-.8px; margin:4px 0 2px; }
+.rh-util-pend{ font-size:11.5px; font-weight:500; color:#7A8A80; }
+.rh-util-pend span{ font-weight:600; }
+#tarjeta-resumen-historico .resumen-historico-contenido.abierto{ padding-top:16px; }
+#tarjeta-resumen-historico .loan-divider{ margin:16px 0 !important; }
+#tarjeta-resumen-historico .loan-detail-grid{ margin-bottom:0; }
+[data-rh]{ cursor:pointer; -webkit-tap-highlight-color:rgba(27,42,94,.08); }
+[data-rh] .loan-detail-label::after{ content:" ⓘ"; font-size:11px; opacity:.55; }
+.rh-util-hero .rh-util-label::after{ content:" ⓘ"; font-size:12px; opacity:.55; }
 </style>
 
 </head>
@@ -9793,56 +9805,65 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
         <div class="icon-container blue">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
         </div>
-        <div class="section-title" style="margin:0; flex:1; text-align:left;">Resumen Histórico</div>
+        <div class="section-title" style="margin:0; flex:1; text-align:left;">Total histórico</div>
         <svg class="resumen-historico-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </button>
 
       <div class="resumen-historico-contenido" id="resumen-historico-contenido">
+      <div data-rh="cobrado" class="rh-util-hero">
+        <div class="rh-util-label">Interés cobrado (utilidad generada)</div>
+        <div class="rh-util-valor" id="resumen-utilidad-cobrada">$0</div>
+        <div class="rh-util-pend">Pendiente por cobrar: <span id="resumen-utilidad-pendiente">$0</span></div>
+      </div>
+      <div class="loan-detail-grid" style="margin-top:14px;">
+        <div data-rh="pagados" class="loan-detail-item">
+          <div class="loan-detail-label">Utilidad de créditos pagados</div>
+          <div class="loan-detail-value success" id="resumen-utilidad-pagados">$0</div>
+        </div>
+        <div data-rh="rent" class="loan-detail-item">
+          <div class="loan-detail-label">Rentabilidad</div>
+          <div class="loan-detail-value" id="resumen-rentabilidad">0%</div>
+        </div>
+      </div>
+      <div id="resumen-perdida-fila" class="loan-detail-grid" style="display:none; margin-top:10px;">
+        <div data-rh="perdido" class="loan-detail-item">
+          <div class="loan-detail-label">Capital perdido</div>
+          <div class="loan-detail-value danger" id="resumen-capital-perdido">$0</div>
+        </div>
+        <div data-rh="neta" class="loan-detail-item">
+          <div class="loan-detail-label">Utilidad neta</div>
+          <div class="loan-detail-value" id="resumen-utilidad-neta">$0</div>
+        </div>
+      </div>
+      <hr class="loan-divider">
       <div class="resumen-historico-grid">
-        <div class="resumen-historico-stat">
+        <div data-rh="realizados" class="resumen-historico-stat">
           <div class="value" id="resumen-creditos-realizados">0</div>
           <div class="label">Créditos realizados</div>
         </div>
-        <div class="resumen-historico-stat">
+        <div data-rh="finalizados" class="resumen-historico-stat">
           <div class="value" style="color:var(--success);" id="resumen-creditos-finalizados">0</div>
           <div class="label">Créditos finalizados</div>
         </div>
-        <div class="resumen-historico-stat">
+        <div data-rh="activos" class="resumen-historico-stat">
           <div class="value" style="color:var(--primary);" id="resumen-creditos-activos">0</div>
           <div class="label">Créditos activos</div>
         </div>
-        <div class="resumen-historico-stat">
+        <div data-rh="cuotas" class="resumen-historico-stat">
           <div class="value" id="resumen-cuotas-pagadas">0</div>
           <div class="label">Cuotas pagadas</div>
         </div>
       </div>
-
       <hr class="loan-divider">
       <div class="loan-detail-grid">
-        <div class="loan-detail-item">
+        <div data-rh="prestado" class="loan-detail-item">
           <div class="loan-detail-label">Total histórico prestado</div>
           <div class="loan-detail-value" id="resumen-total-prestado-historico">$0</div>
         </div>
-        <div class="loan-detail-item">
+        <div data-rh="recaudado" class="loan-detail-item">
           <div class="loan-detail-label">Total histórico recaudado</div>
           <div class="loan-detail-value success" id="resumen-total-recaudado">$0</div>
         </div>
-      </div>
-      <hr class="loan-divider">
-      <div class="loan-detail-grid">
-        <div class="loan-detail-item">
-          <div class="loan-detail-label">Cuotas con atraso</div>
-          <div class="loan-detail-value danger" id="resumen-cuotas-atraso">0</div>
-        </div>
-        <div class="loan-detail-item">
-          <div class="loan-detail-label">Días de mora acumulados</div>
-          <div class="loan-detail-value danger" id="resumen-dias-mora">0</div>
-        </div>
-      </div>
-      <hr class="loan-divider">
-      <div style="text-align:center;">
-        <div class="loan-detail-label" style="margin-bottom:8px;">Comportamiento de pago</div>
-        <span class="cuota-badge" id="resumen-comportamiento-badge" style="font-size:13px; padding:7px 16px;">Sin historial</span>
       </div>
       </div>
     </div>
@@ -17877,10 +17898,10 @@ function abrirDetalleCliente(cliente) {
   document.getElementById("profile-card-cliente").classList.remove("expandido");
   document.getElementById("tarjeta-resumen-historico").style.display = "none";
   const btnToggleResumenHistorico = document.getElementById("btn-toggle-resumen-historico");
-  btnToggleResumenHistorico.setAttribute("aria-expanded", "false");
+  btnToggleResumenHistorico.setAttribute("aria-expanded", "true");
   const contenidoResumenHistorico = document.getElementById("resumen-historico-contenido");
-  contenidoResumenHistorico.classList.remove("abierto");
-  contenidoResumenHistorico.style.maxHeight = "0px";
+  contenidoResumenHistorico.classList.add("abierto");
+  contenidoResumenHistorico.style.maxHeight = "none";
   contenidoResumenHistorico.style.opacity = "";
   const detalleFemenino = clienteAvatarFemenino(cliente);
   detalleAvatar.innerHTML = htmlAvatarCliente(cliente) + '<span class="avatar-cambiar-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></span>';
@@ -26152,59 +26173,83 @@ function actualizarResumenHistoricoCliente(clienteId) {
   const totalPrestadoHistorico = prestamosCliente.reduce((s, p) => s + valorPrestadoReal(p), 0);
   const totalRecaudadoHistorico = prestamosCliente.reduce((s, p) => s + totalAbonadoPrestamo(p), 0);
   let cuotasPagadasCount = 0;
-  let cuotasAtrasoCount = 0;
-  let diasMoraAcumulados = 0;
-  let cuotasPagadasATiempo = 0;
   prestamosCliente.forEach(prestamo => {
     (prestamo.plan || []).forEach(cuota => {
-      const pagada = estaCuotaPagada(prestamo, cuota.numero);
-      if (pagada) {
-        cuotasPagadasCount++;
-        const pagosDeEstaCuota = pagosDeCuota(prestamo, cuota.numero);
-        const fechaUltimoAbono = pagosDeEstaCuota.length > 0 ? pagosDeEstaCuota.reduce((ult, p) => new Date(p.fecha) > new Date(ult.fecha) ? p : ult).fecha : null;
-        if (fechaUltimoAbono) {
-          const diff = Math.round((new Date(fechaUltimoAbono) - new Date(cuota.fechaISO)) / (1e3 * 60 * 60 * 24));
-          if (diff > 0) diasMoraAcumulados += diff; else cuotasPagadasATiempo++;
-        }
-      } else if (cuotaVencida(prestamo, cuota)) {
-        cuotasAtrasoCount++;
-        diasMoraAcumulados += diasDeAtraso(cuota);
-      }
+      if (estaCuotaPagada(prestamo, cuota.numero)) cuotasPagadasCount++;
     });
   });
-  document.getElementById("resumen-creditos-realizados").textContent = prestamosCliente.length;
-  document.getElementById("resumen-creditos-finalizados").textContent = finalizados.length;
-  document.getElementById("resumen-creditos-activos").textContent = activosHist.length;
-  document.getElementById("resumen-cuotas-pagadas").textContent = cuotasPagadasCount;
-  document.getElementById("resumen-total-prestado-historico").textContent = formatearPesos(totalPrestadoHistorico);
-  document.getElementById("resumen-total-recaudado").textContent = formatearPesos(totalRecaudadoHistorico);
-  document.getElementById("resumen-cuotas-atraso").textContent = cuotasAtrasoCount;
-  document.getElementById("resumen-dias-mora").textContent = diasMoraAcumulados;
-  const badge = document.getElementById("resumen-comportamiento-badge");
-  badge.className = "cuota-badge";
-  if (cuotasPagadasCount === 0) {
-    badge.textContent = "Sin historial";
-    badge.classList.add("pendiente");
-  } else {
-    const ratioATiempo = cuotasPagadasATiempo / cuotasPagadasCount;
-    if (ratioATiempo >= .95 && diasMoraAcumulados === 0) {
-      badge.textContent = "Excelente";
-      badge.classList.add("pagada");
-    } else if (ratioATiempo >= .85) {
-      badge.textContent = "Muy bueno";
-      badge.classList.add("pagada");
-    } else if (ratioATiempo >= .7) {
-      badge.textContent = "Bueno";
-      badge.classList.add("abonada");
-    } else if (ratioATiempo >= .5) {
-      badge.textContent = "Regular";
-      badge.classList.add("pendiente");
-    } else {
-      badge.textContent = "Malo";
-      badge.classList.add("vencida");
+  let utilCobrada = 0, utilPagados = 0, utilPendiente = 0, capPerdido = 0;
+  prestamosCliente.forEach(p => {
+    const cobrado = interesCobradoPrestamo(p);
+    utilCobrada += cobrado;
+    if (p.estado === "finalizado" && !p.perdida) utilPagados += cobrado;
+    if (p.perdida) {
+      capPerdido += perdidaCapitalInteres(p).capital;
+    } else if (p.estado === "activo" && !cerradoSinCobro(p)) {
+      utilPendiente += Math.max(interesTotalPrestamo(p) - cobrado, 0);
     }
+  });
+  const rent = totalPrestadoHistorico > 0 ? utilCobrada / totalPrestadoHistorico * 100 : 0;
+  const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+  set("resumen-creditos-realizados", prestamosCliente.length);
+  set("resumen-creditos-finalizados", finalizados.length);
+  set("resumen-creditos-activos", activosHist.length);
+  set("resumen-cuotas-pagadas", cuotasPagadasCount);
+  set("resumen-total-prestado-historico", formatearPesos(totalPrestadoHistorico));
+  set("resumen-total-recaudado", formatearPesos(totalRecaudadoHistorico));
+  set("resumen-utilidad-cobrada", formatearPesos(utilCobrada));
+  set("resumen-utilidad-pendiente", formatearPesos(utilPendiente));
+  set("resumen-utilidad-pagados", formatearPesos(utilPagados));
+  set("resumen-rentabilidad", (Math.round(rent * 10) / 10).toString().replace(".", ",") + "%");
+  const filaPerd = document.getElementById("resumen-perdida-fila");
+  if (filaPerd) {
+    filaPerd.style.display = capPerdido > 0 ? "" : "none";
+    set("resumen-capital-perdido", formatearPesos(capPerdido));
+    set("resumen-utilidad-neta", formatearPesos(utilCobrada - capPerdido));
+  }
+  const tarjeta = document.getElementById("tarjeta-resumen-historico");
+  if (tarjeta) {
+    tarjeta.style.display = prestamosCliente.length ? "" : "none";
+    const cont = document.getElementById("resumen-historico-contenido");
+    const btn = document.getElementById("btn-toggle-resumen-historico");
+    if (cont && btn && btn.getAttribute("aria-expanded") === "true") cont.style.maxHeight = "none";
   }
 }
+
+const RH_INFO = {
+  cobrado: ["Interés cobrado (utilidad generada)", "resumen-utilidad-cobrada", "Es todo el interés que este cliente ya te ha pagado, sumando todos sus créditos (activos y pagados). Es dinero ganado de verdad, no incluye el capital que prestaste ni la mora.", "Debajo, \"Pendiente por cobrar\" es el interés que aún falta por pagar en sus créditos activos según el plan de cuotas. Todavía no es tuyo."],
+  pagados: ["Utilidad de créditos pagados", "resumen-utilidad-pagados", "Es el interés ganado solo en los créditos que ya se terminaron de pagar. Es la utilidad ya asegurada, sin riesgo de que el cliente deje de pagar.", "Si el cliente tiene créditos activos, su interés cobrado no entra aquí hasta que se cierren."],
+  rent: ["Rentabilidad", "resumen-rentabilidad", "Dice cuánto ganaste por cada $100 prestados. Se calcula así: interés cobrado ÷ total histórico prestado × 100.", "Ejemplo: si le prestaste $1.000.000 en total y has cobrado $200.000 de interés, la rentabilidad es 20%."],
+  perdido: ["Capital perdido", "resumen-capital-perdido", "Es la parte del dinero que prestaste y no vas a recuperar, de los créditos que cerraste con pérdida. Solo cuenta el capital; el interés que no se cobró no se suma aquí.", "Aparece solo si este cliente tiene algún crédito cerrado con pérdida."],
+  neta: ["Utilidad neta", "resumen-utilidad-neta", "Es lo que realmente te ha dejado este cliente: interés cobrado menos el capital perdido.", "Si es negativa, significa que hasta ahora has perdido más de lo que has ganado con este cliente."],
+  prestado: ["Total histórico prestado", "resumen-total-prestado-historico", "Es la suma del dinero que le has prestado a este cliente en todos sus créditos desde el primero. Si divides un crédito, el valor trasladado al crédito nuevo no se cuenta dos veces.", ""],
+  recaudado: ["Total histórico recaudado", "resumen-total-recaudado", "Es todo el dinero que este cliente te ha pagado en abonos: capital más interés. Es diferente de la utilidad, porque incluye lo que prestaste y te devolvió.", "Recaudado = capital recuperado + interés cobrado."],
+  realizados: ["Créditos realizados", "resumen-creditos-realizados", "Es el número total de créditos que le has dado a este cliente, sin importar si ya están pagados o siguen activos.", ""],
+  finalizados: ["Créditos finalizados", "resumen-creditos-finalizados", "Son los créditos que el cliente ya terminó de pagar por completo.", ""],
+  activos: ["Créditos activos", "resumen-creditos-activos", "Son los créditos que aún tienen saldo pendiente y siguen en curso.", ""],
+  cuotas: ["Cuotas pagadas", "resumen-cuotas-pagadas", "Es la cantidad de cuotas que el cliente ha pagado completas, sumando todos sus créditos.", ""]
+};
+
+document.getElementById("tarjeta-resumen-historico").addEventListener("click", e => {
+  const el = e.target.closest("[data-rh]");
+  if (!el) return;
+  const info = RH_INFO[el.getAttribute("data-rh")];
+  if (!info) return;
+  document.getElementById("rh-info-titulo").textContent = info[0];
+  const v = document.getElementById(info[1]);
+  document.getElementById("rh-info-valor").textContent = v ? v.textContent : "";
+  document.getElementById("rh-info-texto").textContent = info[2];
+  const ej = document.getElementById("rh-info-ejemplo");
+  ej.textContent = info[3];
+  ej.style.display = info[3] ? "" : "none";
+  document.getElementById("rh-info-overlay").style.display = "flex";
+});
+
+function cerrarInfoResumenHistorico() { document.getElementById("rh-info-overlay").style.display = "none"; }
+
+document.getElementById("rh-info-cerrar").addEventListener("click", cerrarInfoResumenHistorico);
+
+document.getElementById("rh-info-overlay").addEventListener("click", e => { if (e.target.id === "rh-info-overlay") cerrarInfoResumenHistorico(); });
 
 const screenDetallePrestamo = document.getElementById("screen-detalle-prestamo");
 
@@ -28057,11 +28102,6 @@ function cerrarResumenHistoricoSuave() {
 }
 
 document.getElementById("btn-mas-opciones-cliente").addEventListener("click", () => {
-  const tarjetaResumen = document.getElementById("tarjeta-resumen-historico");
-  if (getComputedStyle(tarjetaResumen).display !== "none") {
-    cerrarResumenHistoricoSuave();
-    return;
-  }
   menuMasOpcionesClienteOverlay.style.display = "flex";
   menuMasOpcionesClienteWrap.classList.remove("action-sheet-anim");
   void menuMasOpcionesClienteWrap.offsetWidth;
@@ -37305,7 +37345,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1539"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1541"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
@@ -38221,5 +38261,14 @@ if ("serviceWorker" in navigator) {
   iniciar();
 })();
 </script>
+<div id="rh-info-overlay" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(10,15,35,.45); align-items:flex-end; justify-content:center;">
+  <div id="rh-info-sheet" style="background:#fff; width:100%; max-width:520px; border-radius:22px 22px 0 0; padding:22px 20px calc(26px + env(safe-area-inset-bottom)); box-shadow:0 -8px 30px rgba(0,0,0,.2);">
+    <div id="rh-info-titulo" style="font-size:19px; font-weight:800; color:#0D1230; margin-bottom:4px;"></div>
+    <div id="rh-info-valor" style="font-size:24px; font-weight:800; color:#1E7A3C; margin-bottom:12px;"></div>
+    <div id="rh-info-texto" style="font-size:15px; line-height:1.5; color:#3A4160;"></div>
+    <div id="rh-info-ejemplo" style="font-size:13.5px; line-height:1.45; color:#6B7390; background:#F3F5FA; border-radius:12px; padding:10px 12px; margin-top:12px;"></div>
+    <button type="button" id="rh-info-cerrar" style="width:100%; height:48px; border:0; border-radius:14px; background:#1B2A5E; color:#fff; font:700 16px Inter,sans-serif; margin-top:16px;">Entendido</button>
+  </div>
+</div>
 </body>
 </html>
