@@ -8570,6 +8570,8 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
 [data-rh]{ cursor:pointer; -webkit-tap-highlight-color:rgba(27,42,94,.08); }
 [data-rh] .loan-detail-label::after{ content:" ⓘ"; font-size:11px; opacity:.55; }
 .rh-util-hero .rh-util-label::after{ content:" ⓘ"; font-size:12px; opacity:.55; }
+.btn-ver-mas-creditos{ display:block; width:100%; margin:6px 0 14px; height:50px; border-radius:14px; border:1.5px solid #CBD2E6; background:#fff; color:#1B2A5E; font:700 15px Inter,-apple-system,sans-serif; -webkit-tap-highlight-color:transparent; }
+.btn-ver-mas-creditos:active{ background:#EEF1FA; }
 </style>
 
 </head>
@@ -19832,6 +19834,7 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
     const nombreCorto = p => {
       if (esExtra(p)) return "Abono adicional";
       if (p.concepto === "pago_interes") return "Pago interés";
+      if (p.concepto === "interes_mora") return "Interés";
       if (p.aplicarA === "mora" || p.concepto === "recargo_prorroga") return "Prórroga";
       return { capital_interes: "Pagado", solo_interes: "Solo interés", solo_capital: "Abono a capital", abono: "Abono", capital: "Abono a capital" }[p.aplicarA] || "Pagado";
     };
@@ -19840,7 +19843,7 @@ function generarCanvasDetalleCredito(datos, plan, opc) {
       const abono = !mora && (p.aplicarA === "abono" || esExtra(p));
       const sinCuota = p.aplicarA === "mora" || esExtra(p) || p.cuota == null;
       const parcial = !sinCuota && !mora && !abono && (p.aplicarA === "capital_interes" || !p.aplicarA) && !estaCuotaPagada(pr, p.cuota);
-      filas.push({ izq: sinCuota ? (mora ? "Prórroga" : (p.cuota != null ? "Abono C." + p.cuota : "Abono")) : "Cuota " + p.cuota, fecha: fmt(aISO(p.fecha)), monto: formatearPesos(p.monto), pill: parcial ? "Abono parcial" : nombreCorto(p), tono: mora ? "rojo" : (abono || parcial) ? "azul" : "verde" });
+      filas.push({ izq: sinCuota ? (mora ? (p.concepto === "interes_mora" ? "Interés" : "Prórroga") : (p.cuota != null ? "Abono C." + p.cuota : "Abono")) : "Cuota " + p.cuota, fecha: fmt(aISO(p.fecha)), monto: formatearPesos(p.monto), pill: parcial ? "Abono parcial" : nombreCorto(p), tono: mora ? "rojo" : (abono || parcial) ? "azul" : "verde" });
       // v1371: abono parcial → línea con lo que falta de esa cuota
       if (!sinCuota && !mora && !opc.historial) {
         const cq = plan.find(c => c.numero === p.cuota);
@@ -20195,6 +20198,155 @@ function datosCabeceraTabla(prestamo, cliente, titulo) {
 }
 
 function generarCanvasHistorialCredito(prestamo, cliente) {
+  // v1547: diseño documento (hoja blanca) con la misma lógica de filas del historial de tarjetas
+  try {
+    return generarCanvasHistorialDocumento(prestamo, cliente);
+  } catch (err) {
+    console.warn("Historial: se usa el diseño anterior", err);
+    if (window.__logApp) window.__logApp("error", "Historial documento: " + (err && err.message));
+    return generarCanvasHistorialCreditoTarjetas(prestamo, cliente);
+  }
+}
+
+function generarCanvasHistorialDocumento(prestamo, cliente) {
+  const SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+  const NAVY = "#1E2A5C", TEAL = "#3F9256", INK = "#111418", GRIS = "#2A2F36", LINEA = "#5B6068";
+  const MESES = [ "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic" ];
+  const fmt = f => {
+    const d = new Date(f);
+    return isNaN(d) ? "" : String(d.getDate()).padStart(2, "0") + " " + MESES[d.getMonth()] + " " + d.getFullYear();
+  };
+  const aISO = f => { f = String(f || ""); return f.length === 10 ? f + "T00:00:00" : f; };
+  const cli = cliente || clientesGuardados.find(c => c.id === prestamo.clienteId) || {};
+  const nombre = cli.nombre || "Cliente";
+  const plan = prestamo.plan || [];
+  const nPagadas = plan.filter(c => estaCuotaPagada(prestamo, c.numero)).length;
+  const pagos = pagosDe(prestamo).slice().sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+  const esExtra = p => {
+    if (p.lote == null || p.aplicarA === "mora" || p.cuota == null) return false;
+    const h = pagos.filter(q => q.lote === p.lote && q.cuota != null && q.aplicarA !== "mora");
+    return p.cuota !== Math.min.apply(null, h.map(q => q.cuota)) && !estaCuotaPagada(prestamo, p.cuota);
+  };
+  const nombreCorto = p => {
+    if (esExtra(p)) return "Abono adicional";
+    if (p.concepto === "pago_interes") return "Pago interés";
+    if (p.concepto === "interes_mora") return "Interés";
+    if (p.aplicarA === "mora" || p.concepto === "recargo_prorroga") return "Prórroga";
+    return { capital_interes: "Pagada", solo_interes: "Solo interés", solo_capital: "Abono a capital", abono: "Abono", capital: "Abono a capital" }[p.aplicarA] || "Pagada";
+  };
+  const filas = [];
+  pagos.forEach(p => {
+    const mora = p.concepto === "recargo_prorroga" || p.aplicarA === "mora" && p.concepto !== "pago_interes";
+    const abono = !mora && (p.aplicarA === "abono" || esExtra(p));
+    const sinCuota = p.aplicarA === "mora" || esExtra(p) || p.cuota == null;
+    const parcial = !sinCuota && !mora && !abono && (p.aplicarA === "capital_interes" || !p.aplicarA) && !estaCuotaPagada(prestamo, p.cuota);
+    filas.push({
+      num: sinCuota ? (mora ? (p.concepto === "interes_mora" ? "Interés" : "Prórroga") : (p.cuota != null ? "Abono C." + p.cuota : "Abono")) : String(p.cuota),
+      fecha: fmt(aISO(p.fecha)),
+      monto: formatearPesos(p.monto),
+      medio: (typeof nombresMetodoPago !== "undefined" && nombresMetodoPago[p.metodoPago || "efectivo"]) || p.metodoPago || "Efectivo",
+      pill: parcial ? "Abono parcial" : nombreCorto(p),
+      tono: mora ? "rojo" : (abono || parcial) ? "azul" : "verde"
+    });
+  });
+  if (!filas.length) filas.push({ num: "—", fecha: "Sin pagos aún", monto: "—", medio: "—", pill: "Pendiente", tono: "gris" });
+  const valorCuota = plan[0] ? plan[0].total : (prestamo.cuotaMostrada || 0);
+  const info = [
+    [ "Fecha del crédito", prestamo.fecha ? fmt(prestamo.fecha + "T00:00:00") : "—" ],
+    [ "Cuotas pagadas", prestamo.soloInteres ? "Solo interés" : nPagadas + "/" + plan.length ],
+    [ "Frecuencia", NOMBRES_FRECUENCIA[prestamo.frecuencia] || prestamo.frecuencia || "—" ],
+    [ prestamo.soloInteres ? "Interés por período" : "Valor cuota", formatearPesos(valorCuota) ],
+    [ "Total prestado", formatearPesos(prestamo.valor) ]
+  ];
+  const codigo = String(prestamo.codigo || prestamo.id || "").split("-").pop();
+  const W = 640, M = 40, CW = W - M * 2;
+  const altoFila = 50, altoHead = 44;
+  const yTabla = 640;
+  const alto = yTabla + altoHead + filas.length * altoFila + 70;
+  const canvas = document.createElement("canvas");
+  const ctx = prepararCanvasNitido(canvas, W, alto, 3);
+  const texto = (t, x, y, fuente, color, align) => {
+    ctx.font = fuente; ctx.fillStyle = color; ctx.textAlign = align || "left"; ctx.fillText(t, x, y); ctx.textAlign = "left";
+  };
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, W, alto);
+  // logo + fecha
+  const nombreNeg = obtenerNombreNegocio();
+  const esPresta = nombreNeg === "PrestaYa";
+  const t1 = esPresta ? "Presta" : nombreNeg, t2 = esPresta ? "Ya" : "";
+  ctx.font = "800 44px " + SANS;
+  const w1 = ctx.measureText(t1).width;
+  texto(t1, M, 82, "800 44px " + SANS, NAVY);
+  if (t2) texto(t2, M + w1 - 2, 82, "800 44px " + SANS, TEAL);
+  texto(fmt(new Date()), W - M, 78, "400 19px " + SANS, INK, "right");
+  ctx.fillStyle = LINEA;
+  ctx.fillRect(M, 104, CW, 2.5);
+  // título
+  texto("Historial de pagos", M, 172, "800 38px " + SANS, INK);
+  // cliente
+  texto("Cliente", M, 232, "400 27px " + SANS, INK);
+  let nomTxt = nombre;
+  ctx.font = "400 19px " + SANS;
+  while (ctx.measureText(nomTxt).width > CW && nomTxt.length > 4) nomTxt = nomTxt.slice(0, -2);
+  if (nomTxt !== nombre) nomTxt += "…";
+  texto(nomTxt, M, 262, "400 19px " + SANS, GRIS);
+  texto("Crédito #" + codigo, M, 290, "400 19px " + SANS, GRIS);
+  // información del crédito
+  texto("Información del Crédito", M, 366, "400 27px " + SANS, INK);
+  info.forEach((f, i) => {
+    const y = 402 + i * 28;
+    texto(f[0], M, y, "400 18px " + SANS, GRIS);
+    texto(f[1], W - M, y, "400 18px " + SANS, INK, "right");
+  });
+  // detalle
+  texto("Detalle de pagos", M, 590, "800 28px " + SANS, INK);
+  const cols = [ .13, .21, .18, .22, .26 ];
+  const xs = [ 0 ]; cols.forEach((c, i) => xs.push(xs[i] + c * CW));
+  const heads = [ "#", "Fecha", "Valor", "Medio", "Estado" ];
+  const yH = yTabla - 6;
+  heads.forEach((h, i) => texto(h, M + xs[i] + 14, yH + 30 - 6, "800 17px " + SANS, INK));
+  const yT0 = yTabla + altoHead - 12;
+  const T = { verde: [ "#DDF3E4", "#1E7A45" ], azul: [ "#DCEAFB", "#1D4FA8" ], rojo: [ "#FBE0E0", "#B3261E" ], gris: [ "#FFFFFF", "#1F2F4D" ] };
+  ctx.strokeStyle = LINEA;
+  ctx.lineWidth = 1.4;
+  ctx.strokeRect(M, yT0, CW, filas.length * altoFila);
+  for (let i = 1; i < filas.length; i++) {
+    ctx.beginPath(); ctx.moveTo(M, yT0 + i * altoFila); ctx.lineTo(M + CW, yT0 + i * altoFila); ctx.stroke();
+  }
+  for (let j = 1; j < 5; j++) {
+    ctx.beginPath(); ctx.moveTo(M + xs[j], yT0); ctx.lineTo(M + xs[j], yT0 + filas.length * altoFila); ctx.stroke();
+  }
+  const tamAjustado = (t, peso, tam, anchoMax) => {
+    let f = tam;
+    ctx.font = peso + " " + f + "px " + SANS;
+    while (ctx.measureText(t).width > anchoMax && f > 10) { f -= 0.5; ctx.font = peso + " " + f + "px " + SANS; }
+    return f;
+  };
+  // un solo tamaño de letra por columna (el menor que haga caber todas las filas)
+  const campos = [ [ "num", 0, 19 ], [ "fecha", 1, 18 ], [ "monto", 2, 18 ], [ "medio", 3, 18 ] ];
+  const tam = {};
+  campos.forEach(c => {
+    tam[c[0]] = Math.min.apply(null, filas.map(f => tamAjustado(String(f[c[0]]), "400", c[2], cols[c[1]] * CW - 22)));
+  });
+  const tamPill = Math.min.apply(null, filas.map(f => tamAjustado(f.pill, "500", f.tono === "gris" ? 18 : 17, cols[4] * CW - 42)));
+  filas.forEach((f, i) => {
+    const y = yT0 + i * altoFila, ym = y + altoFila / 2 + 6;
+    campos.forEach(c => texto(String(f[c[0]]), M + xs[c[1]] + 14, ym, (c[0] === "num" ? "400 " + tamAjustado(String(f.num), "400", 19, cols[0] * CW - 22) + "px " + SANS : "400 " + tam[c[0]] + "px " + SANS), INK));
+    const tono = T[f.tono] || T.gris;
+    const fuentePill = "500 " + tamPill + "px " + SANS;
+    ctx.font = fuentePill;
+    const wP = ctx.measureText(f.pill).width + 22;
+    if (f.tono !== "gris") {
+      ctx.fillStyle = tono[0];
+      trazarRectRedondeado(ctx, M + xs[4] + 10, y + 9, wP, altoFila - 18, 9);
+      ctx.fill();
+    }
+    texto(f.pill, M + xs[4] + 21, ym, fuentePill, tono[1]);
+  });
+  return canvas;
+}
+
+function generarCanvasHistorialCreditoTarjetas(prestamo, cliente) {
   // v1369: mismo diseño nuevo que el Plan de Pagos
   return generarCanvasDetalleCredito({
     valor: prestamo.valor, fecha: prestamo.fecha, frecuencia: prestamo.frecuencia,
@@ -20214,6 +20366,7 @@ function generarCanvasHistorialCreditoViejo(prestamo, cliente) {
   const nombreCorto = p => {
     if (esExtra(p)) return "Abono adicional";
     if (p.concepto === "pago_interes") return "Pago interés";
+    if (p.concepto === "interes_mora") return "Interés";
     if (p.aplicarA === "mora" || p.concepto === "recargo_prorroga") return "Prórroga";
     return {
       capital_interes: "Cap. e Interés",
@@ -20440,8 +20593,158 @@ function generarCanvasComprobanteNuevo(prestamo, cliente) {
   }, prestamo.plan || [], { cliente: cliente, codigo: prestamo.codigo, prestamo: prestamo, comprobante: d });
 }
 
+function generarCanvasPlanDocumento(prestamo, cliente, op) {
+  op = op || {};
+  const SANS = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif";
+  const NAVY = "#1E2A5C", TEAL = "#3F9256", INK = "#111418", GRIS = "#2A2F36", LINEA = "#5B6068";
+  const MESES = [ "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic" ];
+  const fmt = f => {
+    const d = new Date(f);
+    return isNaN(d) ? "" : String(d.getDate()).padStart(2, "0") + " " + MESES[d.getMonth()] + " " + d.getFullYear();
+  };
+  const cli = cliente || clientesGuardados.find(c => c.id === prestamo.clienteId) || {};
+  const nombre = cli.nombre || "Cliente";
+  const plan = prestamo.plan || [];
+  const nPagadas = plan.filter(c => estaCuotaPagada(prestamo, c.numero)).length;
+  const filas = plan.map(c => {
+    const pag = estaCuotaPagada(prestamo, c.numero);
+    const venc = !pag && cuotaVencida(prestamo, c);
+    const abon = pag ? 0 : Math.min(c.total, sumaAbonadaCuota(prestamo, c.numero));
+    const resta = Math.max(0, Math.round(c.total - abon));
+    let extra = "";
+    if (pag && op.puntualidad) {
+      const pg = pagosDeCuota(prestamo, c.numero).filter(p => !isNaN(new Date(p.fecha)));
+      if (pg.length) {
+        const ult = pg.reduce((m, p) => new Date(p.fecha) > new Date(m.fecha) ? p : m, pg[0]);
+        const pu = calcularPuntualidadPago(c, ult);
+        const dm = fmt(ult.fecha).replace(/ \d{4}$/, "");
+        extra = "Pagó " + dm + (!pu ? "" : pu.tipo === "tarde" ? " · " + pu.dias + " d tarde" : pu.tipo === "anticipado" ? " · " + pu.dias + " d antes" : " · a tiempo");
+      }
+    }
+    return {
+      num: String(c.numero),
+      fecha: fmt(c.fechaISO),
+      monto: formatearPesos(abon > 0 ? resta : c.total),
+      extra: extra,
+      pill: pag ? "Pagada" : abon > 0 ? "Falta" : venc ? "Vencida" : "Por pagar",
+      tono: pag ? "verde" : abon > 0 ? "azul" : venc ? "rojo" : "gris"
+    };
+  });
+  if (!filas.length) filas.push({ num: "—", fecha: "Sin cuotas", monto: "—", extra: "", pill: "Pendiente", tono: "gris" });
+  const valorCuota = plan[0] ? plan[0].total : (prestamo.cuotaMostrada || 0);
+  const info = [
+    [ "Fecha del crédito", prestamo.fecha ? fmt(prestamo.fecha + "T00:00:00") : "—" ],
+    [ "Frecuencia", NOMBRES_FRECUENCIA[prestamo.frecuencia] || prestamo.frecuencia || "—" ],
+    [ "Total de cuotas", prestamo.soloInteres ? "Sin plazo" : String(plan.length) ],
+    [ prestamo.soloInteres ? "Interés por período" : "Valor cuota", formatearPesos(valorCuota) ],
+    [ "Total prestado", formatearPesos(prestamo.valor) ]
+  ];
+  if (!prestamo.soloInteres) info.splice(3, 0, [ "Cuotas pagadas", nPagadas + "/" + plan.length ]);
+  const codigo = String(prestamo.codigo || prestamo.id || "").split("-").pop();
+  const W = 640, M = 40, CW = W - M * 2;
+  const altoHead = 44;
+  const altoDe = f => f.extra ? 64 : 50;
+  const yInfo = 402, pasoInfo = 28;
+  const yDetalle = yInfo + info.length * pasoInfo + 52;
+  const yTabla = yDetalle + 50;
+  const hTabla = filas.reduce((a, f) => a + altoDe(f), 0);
+  const alto = yTabla + altoHead + hTabla + 70;
+  const canvas = document.createElement("canvas");
+  const ctx = prepararCanvasNitido(canvas, W, alto, 3);
+  const texto = (t, x, y, fuente, color, align) => {
+    ctx.font = fuente; ctx.fillStyle = color; ctx.textAlign = align || "left"; ctx.fillText(t, x, y); ctx.textAlign = "left";
+  };
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, W, alto);
+  const nombreNeg = obtenerNombreNegocio();
+  const esPresta = nombreNeg === "PrestaYa";
+  const t1 = esPresta ? "Presta" : nombreNeg, t2 = esPresta ? "Ya" : "";
+  ctx.font = "800 44px " + SANS;
+  const w1 = ctx.measureText(t1).width;
+  texto(t1, M, 82, "800 44px " + SANS, NAVY);
+  if (t2) texto(t2, M + w1 - 2, 82, "800 44px " + SANS, TEAL);
+  texto(fmt(new Date()), W - M, 78, "400 19px " + SANS, INK, "right");
+  ctx.fillStyle = LINEA;
+  ctx.fillRect(M, 104, CW, 2.5);
+  texto("Plan de pago", M, 172, "800 38px " + SANS, INK);
+  texto("Cliente", M, 232, "400 27px " + SANS, INK);
+  let nomTxt = nombre;
+  ctx.font = "400 19px " + SANS;
+  while (ctx.measureText(nomTxt).width > CW && nomTxt.length > 4) nomTxt = nomTxt.slice(0, -2);
+  if (nomTxt !== nombre) nomTxt += "…";
+  texto(nomTxt, M, 262, "400 19px " + SANS, GRIS);
+  if (codigo) texto("Crédito #" + codigo, M, 290, "400 19px " + SANS, GRIS);
+  texto("Información del Crédito", M, 366, "400 27px " + SANS, INK);
+  info.forEach((f, i) => {
+    const y = yInfo + i * pasoInfo;
+    texto(f[0], M, y, "400 18px " + SANS, GRIS);
+    texto(f[1], W - M, y, "400 18px " + SANS, INK, "right");
+  });
+  texto("Detalle de cuotas", M, yDetalle, "800 28px " + SANS, INK);
+  const cols = [ .14, .31, .27, .28 ];
+  const xs = [ 0 ]; cols.forEach((c, i) => xs.push(xs[i] + c * CW));
+  const heads = [ "#", "Vence", "Valor", "Estado" ];
+  heads.forEach((h, i) => texto(h, M + xs[i] + 14, yTabla + 18, "800 17px " + SANS, INK));
+  const yT0 = yTabla + altoHead - 18;
+  const T = { verde: [ "#DDF3E4", "#1E7A45" ], azul: [ "#DCEAFB", "#1D4FA8" ], rojo: [ "#FBE0E0", "#B3261E" ], gris: [ "#FFFFFF", "#1F2F4D" ] };
+  ctx.strokeStyle = LINEA;
+  ctx.lineWidth = 1.4;
+  ctx.strokeRect(M, yT0, CW, hTabla);
+  let yy = yT0;
+  filas.forEach((f, i) => {
+    if (i > 0) { ctx.beginPath(); ctx.moveTo(M, yy); ctx.lineTo(M + CW, yy); ctx.stroke(); }
+    yy += altoDe(f);
+  });
+  for (let j = 1; j < 4; j++) {
+    ctx.beginPath(); ctx.moveTo(M + xs[j], yT0); ctx.lineTo(M + xs[j], yT0 + hTabla); ctx.stroke();
+  }
+  const tamAjustado = (t, peso, tam, anchoMax) => {
+    let f = tam;
+    ctx.font = peso + " " + f + "px " + SANS;
+    while (ctx.measureText(t).width > anchoMax && f > 10) { f -= 0.5; ctx.font = peso + " " + f + "px " + SANS; }
+    return f;
+  };
+  const campos = [ [ "num", 0, 19 ], [ "fecha", 1, 18 ], [ "monto", 2, 18 ] ];
+  const tam = {};
+  campos.forEach(c => {
+    tam[c[0]] = Math.min.apply(null, filas.map(f => tamAjustado(String(f[c[0]]), "400", c[2], cols[c[1]] * CW - 22)));
+  });
+  const tamPill = Math.min.apply(null, filas.map(f => tamAjustado(f.pill, "500", f.tono === "gris" ? 18 : 17, cols[3] * CW - 42)));
+  yy = yT0;
+  filas.forEach(f => {
+    const h = altoDe(f), y = yy, ym = y + (f.extra ? 25 : h / 2) + 6;
+    campos.forEach(c => texto(String(f[c[0]]), M + xs[c[1]] + 14, c[0] === "fecha" ? ym : y + h / 2 + 6, "400 " + tam[c[0]] + "px " + SANS, INK));
+    if (f.extra) {
+      const tarde = /tarde/.test(f.extra);
+      texto(f.extra, M + xs[1] + 14, y + 49, "500 13px " + SANS, tarde ? "#B3261E" : "#1E7A45");
+    }
+    const tono = T[f.tono] || T.gris;
+    const fuentePill = "500 " + tamPill + "px " + SANS;
+    ctx.font = fuentePill;
+    const wP = ctx.measureText(f.pill).width + 22;
+    if (f.tono !== "gris") {
+      ctx.fillStyle = tono[0];
+      trazarRectRedondeado(ctx, M + xs[3] + 10, y + h / 2 - (50 - 18) / 2, wP, 50 - 18, 9);
+      ctx.fill();
+    }
+    texto(f.pill, M + xs[3] + 21, y + h / 2 + 6, fuentePill, tono[1]);
+    yy += h;
+  });
+  return canvas;
+}
+
 function generarCanvasCronograma(prestamo, cliente) {
-  // v1367: mismo diseño nuevo de Plan de Pagos para créditos guardados
+  try {
+    return generarCanvasPlanDocumento(prestamo, cliente);
+  } catch (err) {
+    console.warn("[Plan de pago]", err);
+    if (window.__logApp) try { window.__logApp("plan-documento", err); } catch (e) {}
+    return generarCanvasCronogramaTarjetas(prestamo, cliente);
+  }
+}
+
+function generarCanvasCronogramaTarjetas(prestamo, cliente) {
+  // v1367: diseño anterior de Plan de Pagos (respaldo)
   return generarCanvasDetalleCredito({
     valor: prestamo.valor, fecha: prestamo.fecha, frecuencia: prestamo.frecuencia,
     soloInteres: !!prestamo.soloInteres
@@ -23963,7 +24266,12 @@ function abrirPlanPagoOceano(prestamo) {
     e.stopPropagation();
     let canvas = null;
     try {
-      canvas = dibujarCanvasPlanOceano(datosImg);
+      try {
+        canvas = generarCanvasPlanDocumento(prestamo, clientesGuardados.find(c => c.id === prestamo.clienteId), { puntualidad: true });
+      } catch (err0) {
+        console.warn("[Plan de pago documento]", err0);
+        canvas = dibujarCanvasPlanOceano(datosImg);
+      }
     } catch (err) {
       console.warn("[Plan de pago]", err);
     }
@@ -26056,6 +26364,15 @@ function renderizarPrestamosCliente(clienteId) {
   } else {
     let prestamosOrdenados = prestamosFiltrados.slice().sort((a, b) => (b.fecha || "").localeCompare(a.fecha || "") || b.id - a.id);
     if (ordenInvertidoHistorialCreditos) prestamosOrdenados = prestamosOrdenados.reverse();
+    // v1546: en "Créditos pagados" se muestran 5 y un botón "Ver más" suma otros 5
+    const LOTE_PAGADOS = 5;
+    if (filtroEstadoHistorialCreditos !== "finalizado" || !window.__limPagados || window.__limPagados.clienteId !== clienteId) {
+      window.__limPagados = { clienteId: clienteId, n: LOTE_PAGADOS };
+    }
+    const totalFiltrados = prestamosOrdenados.length;
+    if (filtroEstadoHistorialCreditos === "finalizado" && totalFiltrados > window.__limPagados.n) {
+      prestamosOrdenados = prestamosOrdenados.slice(0, window.__limPagados.n);
+    }
     prestamosOrdenados.forEach(prestamo => {
       const disenoTarjeta = obtenerDisenoTarjetaCredito();
       aplicarDisenoCreditosCliente();
@@ -26066,6 +26383,20 @@ function renderizarPrestamosCliente(clienteId) {
       card.addEventListener("click", () => abrirDetallePrestamo(prestamo));
       listaContenedor.appendChild(card);
     });
+    if (filtroEstadoHistorialCreditos === "finalizado" && totalFiltrados > prestamosOrdenados.length) {
+      const resto = totalFiltrados - prestamosOrdenados.length;
+      const mas = document.createElement("button");
+      mas.type = "button";
+      mas.className = "btn-ver-mas-creditos";
+      mas.textContent = "Ver más (" + Math.min(resto, LOTE_PAGADOS) + " de " + resto + " restantes)";
+      mas.addEventListener("click", () => {
+        window.__limPagados.n += LOTE_PAGADOS;
+        const y = window.scrollY;
+        renderizarPrestamosCliente(clienteId);
+        window.scrollTo(0, y);
+      });
+      listaContenedor.appendChild(mas);
+    }
   }
   actualizarResumenHistoricoCliente(clienteId);
 }
@@ -37431,7 +37762,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1545"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1551"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
