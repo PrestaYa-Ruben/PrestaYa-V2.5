@@ -8574,6 +8574,68 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
 
 </head>
 <body>
+<script>
+/* v1544: registro de errores y de toques sin respuesta (se ve en Ajustes > Registro de errores) */
+(function(){
+  var KEY="prestaya_registro_errores", MAX=60;
+  function leer(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; } }
+  function estado(){
+    try{
+      var sc=[].slice.call(document.querySelectorAll("[id^=screen-]")).filter(function(e){return getComputedStyle(e).display!=="none";}).map(function(e){return e.id.replace("screen-","");});
+      var ov=[].slice.call(document.querySelectorAll("[id$=-overlay]")).filter(function(e){var c=getComputedStyle(e);return c.display!=="none"&&c.position==="fixed"&&c.pointerEvents!=="none"&&parseFloat(c.opacity)>0.05;}).map(function(e){return e.id;});
+      return "pantallas:"+sc.join("+")+" | capas:"+(ov.join("+")||"ninguna");
+    }catch(e){ return "?"; }
+  }
+  function log(tipo,msg){
+    try{
+      var l=leer(); l.push({t:new Date().toISOString(),tipo:tipo,msg:String(msg).slice(0,400),est:estado()});
+      if(l.length>MAX) l=l.slice(-MAX);
+      localStorage.setItem(KEY,JSON.stringify(l));
+    }catch(e){}
+  }
+  window.__logApp=log;
+  window.addEventListener("error",function(e){ if(e&&e.message) log("error",e.message+" ("+String(e.filename||"").split("/").pop()+":"+e.lineno+")"); });
+  window.addEventListener("unhandledrejection",function(e){ log("promesa",(e.reason&&e.reason.message)||e.reason); });
+  /* toque sobre tarjeta de cliente/crédito que no genera clic */
+  var dw=null, hubo=0;
+  document.addEventListener("click",function(){ hubo=Date.now(); },true);
+  document.addEventListener("pointerdown",function(e){
+    var t=e.target&&e.target.closest&&e.target.closest(".loan-card-clickable,.card.client-row");
+    dw=t?{x:e.clientX,y:e.clientY,t:Date.now(),el:t.className.split(" ").slice(0,3).join(".")}:null;
+  },true);
+  document.addEventListener("pointerup",function(e){
+    if(!dw) return; var d=dw; dw=null;
+    if(Math.abs(e.clientX-d.x)>10||Math.abs(e.clientY-d.y)>10||Date.now()-d.t>600) return;
+    setTimeout(function(){ if(hubo<d.t) log("toque","la tarjeta ("+d.el+") recibió el toque pero no hubo clic"); },400);
+  },true);
+  document.addEventListener("DOMContentLoaded",function(){
+    function abrir(){
+      var l=leer().slice().reverse();
+      var texto="PrestaYa "+((document.querySelector("meta[name=app-version]")||{}).content||"v1544")+"\n"+navigator.userAgent+"\n\n"+(l.length?l.map(function(x){return x.t.replace("T"," ").slice(0,19)+" ["+x.tipo+"] "+x.msg+"\n   "+x.est;}).join("\n"):"Sin errores registrados.");
+      var ov=document.createElement("div");
+      ov.id="registro-errores-overlay";
+      ov.style.cssText="position:fixed;inset:0;z-index:100000;background:rgba(10,15,35,.5);display:flex;align-items:flex-end;justify-content:center;";
+      ov.innerHTML='<div style="background:#fff;width:100%;max-width:520px;max-height:85vh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));">'+
+        '<div style="font:800 19px Inter,sans-serif;color:#0D1230;margin-bottom:8px;">Registro de errores</div>'+
+        '<textarea readonly style="flex:1;min-height:200px;border:1px solid #D9DEEA;border-radius:12px;padding:10px;font:12px/1.4 ui-monospace,Menlo,monospace;color:#2A3150;"></textarea>'+
+        '<div style="display:flex;gap:8px;margin-top:12px;"><button type="button" data-a="copiar" style="flex:1;height:46px;border:0;border-radius:12px;background:#1B2A5E;color:#fff;font:700 15px Inter,sans-serif;">Copiar</button>'+
+        '<button type="button" data-a="borrar" style="flex:1;height:46px;border:1px solid #D9DEEA;border-radius:12px;background:#fff;color:#C62828;font:700 15px Inter,sans-serif;">Borrar</button>'+
+        '<button type="button" data-a="cerrar" style="flex:1;height:46px;border:1px solid #D9DEEA;border-radius:12px;background:#fff;color:#0D1230;font:700 15px Inter,sans-serif;">Cerrar</button></div></div>';
+      var ta=ov.querySelector("textarea"); ta.value=texto;
+      ov.addEventListener("click",function(e){
+        var a=e.target.getAttribute&&e.target.getAttribute("data-a");
+        if(e.target===ov||a==="cerrar"){ ov.remove(); }
+        else if(a==="borrar"){ try{localStorage.removeItem(KEY);}catch(x){} ta.value="Sin errores registrados."; }
+        else if(a==="copiar"){ ta.select(); try{ navigator.clipboard.writeText(ta.value); }catch(x){ document.execCommand("copy"); } e.target.textContent="Copiado"; }
+      });
+      document.body.appendChild(ov);
+    }
+    var it=document.getElementById("item-registro-errores");
+    if(it){ it.addEventListener("click",abrir); it.addEventListener("keydown",function(e){ if(e.key==="Enter") abrir(); }); }
+  });
+})();
+</script>
+
 
 
 <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true" focusable="false">
@@ -11751,6 +11813,16 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
       <div class="info">
         <div class="title">Diagnóstico de rendimiento</div>
         <div class="subtitle">Mide qué tan rápido va la app en este teléfono</div>
+      </div>
+      <div class="trailing chevron">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </div>
+    </div>
+    <div class="card settings-item" id="item-registro-errores" role="button" tabindex="0">
+      <div class="icon-container blue"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="14" y2="17"></line></svg></div>
+      <div class="info">
+        <div class="title">Registro de errores</div>
+        <div class="subtitle">Para enviarme si la app se traba</div>
       </div>
       <div class="trailing chevron">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -37349,7 +37421,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1543"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1544"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
