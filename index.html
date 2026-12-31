@@ -8635,6 +8635,15 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
   });
 })();
 </script>
+<div id="rh-info-overlay" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(10,15,35,.45); align-items:flex-end; justify-content:center;">
+  <div id="rh-info-sheet" style="background:#fff; width:100%; max-width:520px; border-radius:22px 22px 0 0; padding:22px 20px calc(26px + env(safe-area-inset-bottom)); box-shadow:0 -8px 30px rgba(0,0,0,.2);">
+    <div id="rh-info-titulo" style="font-size:19px; font-weight:800; color:#0D1230; margin-bottom:4px;"></div>
+    <div id="rh-info-valor" style="font-size:24px; font-weight:800; color:#1E7A3C; margin-bottom:12px;"></div>
+    <div id="rh-info-texto" style="font-size:15px; line-height:1.5; color:#3A4160;"></div>
+    <div id="rh-info-ejemplo" style="font-size:13.5px; line-height:1.45; color:#6B7390; background:#F3F5FA; border-radius:12px; padding:10px 12px; margin-top:12px;"></div>
+    <button type="button" id="rh-info-cerrar" style="width:100%; height:48px; border:0; border-radius:14px; background:#1B2A5E; color:#fff; font:700 16px Inter,sans-serif; margin-top:16px;">Entendido</button>
+  </div>
+</div>
 
 
 
@@ -26301,7 +26310,8 @@ const RH_INFO = {
   cuotas: ["Cuotas pagadas", "resumen-cuotas-pagadas", "Es la cantidad de cuotas que el cliente ha pagado completas, sumando todos sus créditos.", ""]
 };
 
-document.getElementById("tarjeta-resumen-historico").addEventListener("click", e => {
+document.addEventListener("click", e => {
+  if (!e.target.closest || !e.target.closest("#tarjeta-resumen-historico")) return;
   const el = e.target.closest("[data-rh]");
   if (!el) return;
   const info = RH_INFO[el.getAttribute("data-rh")];
@@ -26316,11 +26326,11 @@ document.getElementById("tarjeta-resumen-historico").addEventListener("click", e
   document.getElementById("rh-info-overlay").style.display = "flex";
 });
 
-function cerrarInfoResumenHistorico() { document.getElementById("rh-info-overlay").style.display = "none"; }
+function cerrarInfoResumenHistorico() { const o = document.getElementById("rh-info-overlay"); if (o) o.style.display = "none"; }
 
-document.getElementById("rh-info-cerrar").addEventListener("click", cerrarInfoResumenHistorico);
+document.addEventListener("click", e => { if (e.target && e.target.id === "rh-info-cerrar") cerrarInfoResumenHistorico(); });
 
-document.getElementById("rh-info-overlay").addEventListener("click", e => { if (e.target.id === "rh-info-overlay") cerrarInfoResumenHistorico(); });
+document.addEventListener("click", e => { if (e.target && e.target.id === "rh-info-overlay") cerrarInfoResumenHistorico(); });
 
 const screenDetallePrestamo = document.getElementById("screen-detalle-prestamo");
 
@@ -37421,7 +37431,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1544"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1545"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
@@ -38337,14 +38347,5 @@ if ("serviceWorker" in navigator) {
   iniciar();
 })();
 </script>
-<div id="rh-info-overlay" style="display:none; position:fixed; inset:0; z-index:99999; background:rgba(10,15,35,.45); align-items:flex-end; justify-content:center;">
-  <div id="rh-info-sheet" style="background:#fff; width:100%; max-width:520px; border-radius:22px 22px 0 0; padding:22px 20px calc(26px + env(safe-area-inset-bottom)); box-shadow:0 -8px 30px rgba(0,0,0,.2);">
-    <div id="rh-info-titulo" style="font-size:19px; font-weight:800; color:#0D1230; margin-bottom:4px;"></div>
-    <div id="rh-info-valor" style="font-size:24px; font-weight:800; color:#1E7A3C; margin-bottom:12px;"></div>
-    <div id="rh-info-texto" style="font-size:15px; line-height:1.5; color:#3A4160;"></div>
-    <div id="rh-info-ejemplo" style="font-size:13.5px; line-height:1.45; color:#6B7390; background:#F3F5FA; border-radius:12px; padding:10px 12px; margin-top:12px;"></div>
-    <button type="button" id="rh-info-cerrar" style="width:100%; height:48px; border:0; border-radius:14px; background:#1B2A5E; color:#fff; font:700 16px Inter,sans-serif; margin-top:16px;">Entendido</button>
-  </div>
-</div>
 </body>
 </html>
