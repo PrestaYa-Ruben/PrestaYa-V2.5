@@ -8596,6 +8596,23 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
 #cl-lectura-overlay .cl-pill.ve{ background:#FBE0E0; color:#B3261E; }
 #cl-lectura-overlay .cl-pill.pe{ background:#EEF0F4; color:#3B4656; }
 #cl-lectura-overlay .cl-vacio{ padding:14px; text-align:center; color:var(--text-secondary); font-size:14px; }
+
+/* v1553: buscar recibo */
+#buscar-recibo-overlay{ position:fixed; inset:0; z-index:9500; background:rgba(15,23,42,.35); display:flex; align-items:flex-start; justify-content:center; padding:calc(env(safe-area-inset-top,0px) + 60px) 14px 14px; }
+#buscar-recibo-overlay .br-caja{ width:100%; max-width:420px; max-height:78vh; overflow-y:auto; background:var(--surface); border-radius:18px; padding:16px; box-shadow:0 18px 50px rgba(0,0,0,.28); display:flex; flex-direction:column; gap:10px; }
+#buscar-recibo-overlay .br-tit{ font-size:19px; font-weight:800; color:var(--text); }
+#buscar-recibo-overlay .br-sub{ font-size:13px; color:var(--text-secondary); margin-top:-6px; }
+#buscar-recibo-overlay .br-form{ display:flex; gap:8px; }
+#buscar-recibo-overlay .br-input{ flex:1; min-width:0; font-size:20px; letter-spacing:2px; font-weight:700; padding:11px 12px; border:1.5px solid var(--border); border-radius:12px; background:var(--background); color:var(--text); }
+#buscar-recibo-overlay .br-buscar{ border:0; background:var(--primary); color:#fff; font-weight:800; font-size:15px; padding:0 18px; border-radius:12px; }
+#buscar-recibo-overlay .br-cerrar{ border:0; background:var(--primary-light); color:var(--primary); font-weight:700; font-size:15px; padding:11px; border-radius:12px; }
+#buscar-recibo-overlay .br-vacio{ text-align:center; color:var(--text-secondary); font-size:14px; padding:10px 0; }
+#buscar-recibo-overlay .br-aviso{ font-size:13px; color:#8A5A00; background:#FFF4D6; border-radius:10px; padding:8px 10px; }
+#buscar-recibo-overlay .br-item{ display:grid; grid-template-columns:1fr auto; gap:2px 10px; text-align:left; width:100%; border:1px solid var(--border); background:var(--background); border-radius:12px; padding:10px 12px; margin-top:2px; color:var(--text); }
+#buscar-recibo-overlay .br-n{ font-size:12px; font-weight:800; color:var(--primary); grid-column:1; }
+#buscar-recibo-overlay .br-c{ font-size:16px; font-weight:800; grid-column:1; }
+#buscar-recibo-overlay .br-d{ font-size:13px; color:var(--text-secondary); grid-column:1; }
+#buscar-recibo-overlay .br-m{ grid-column:2; grid-row:1 / span 3; align-self:center; font-size:16px; font-weight:800; }
 </style>
 
 </head>
@@ -9282,6 +9299,7 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
     <div style="display:flex; align-items:center; gap:8px;">
       
       <button class="refrescar-btn btn-sim-header" type="button" aria-label="Simulador de crédito" title="Simulador de crédito"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="8.01" y2="10"></line><line x1="12" y1="10" x2="12.01" y2="10"></line><line x1="16" y1="10" x2="16.01" y2="10"></line><line x1="8" y1="14" x2="8.01" y2="14"></line><line x1="12" y1="14" x2="12.01" y2="14"></line><line x1="16" y1="14" x2="16.01" y2="14"></line><line x1="8" y1="18" x2="8.01" y2="18"></line><line x1="12" y1="18" x2="16" y2="18"></line></svg></button>
+      <button class="refrescar-btn" id="btn-buscar-recibo" type="button" aria-label="Buscar recibo" title="Buscar recibo"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"></path><circle cx="11" cy="10" r="2.6"></circle><path d="M13 12l2.5 2.5"></path></svg></button>
       <button class="refrescar-btn" id="btn-refrescar-clientes" aria-label="Refrescar lista">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
       </button>
@@ -24793,8 +24811,8 @@ function datosComprobanteDePagos(prestamo, partes, opciones) {
   };
 }
 
-function generarCanvasReciboTermico(prestamo) {
-  return dibujarComprobanteTermico(datosComprobanteDePagos(prestamo, null));
+function generarCanvasReciboTermico(prestamo, partes) {
+  return dibujarComprobanteTermico(datosComprobanteDePagos(prestamo, partes && partes.length ? partes : null));
 }
 
 const SELLO_VEC = {
@@ -26016,7 +26034,7 @@ function generarCanvasReciboTermicoAnterior(prestamo) {
   return canvas;
 }
 
-async function abrirReciboTermico(prestamo) {
+async function abrirReciboTermico(prestamo, partes) {
   try {
     if (document.fonts && document.fonts.load) {
       await Promise.race([ Promise.all([ document.fonts.load("14px 'Courier Prime'"), document.fonts.load("bold 30px 'Courier Prime'") ]), new Promise(r => setTimeout(r, 1500)) ]);
@@ -26024,7 +26042,7 @@ async function abrirReciboTermico(prestamo) {
   } catch (e) {}
   let canvas;
   try {
-    canvas = generarCanvasReciboTermico(prestamo);
+    canvas = generarCanvasReciboTermico(prestamo, partes);
   } catch (err) {
     console.warn("[Recibo térmico]", err);
     return;
@@ -30890,6 +30908,105 @@ function abrirCreditoCerradoLectura(cliente) {
   document.addEventListener("keydown", tecla);
   ov.querySelector(".cl-x").addEventListener("click", cerrar);
 }
+
+// v1553: Buscar recibo por número (solo lectura). El número del recibo se calcula del id del pago/lote, igual que en el comprobante.
+function numeroReciboDePago(p) {
+  const idRef = Number(p && (p.lote || p.id));
+  return idRef ? String(Math.floor(idRef / 1e3) % 1e6).padStart(6, "0") : "";
+}
+
+function buscarRecibosPorNumero(texto) {
+  const dig = String(texto || "").replace(/\D/g, "");
+  if (!dig || dig.length > 6) return [];
+  const buscado = dig.padStart(6, "0");
+  const out = [];
+  prestamosGuardados.forEach(pr => {
+    const vistos = new Set();
+    (pr.pagos || []).forEach(p => {
+      if (!p || !p.fecha || numeroReciboDePago(p) !== buscado) return;
+      const clave = String(p.lote || p.id);
+      if (vistos.has(clave)) return;
+      vistos.add(clave);
+      const partes = p.lote ? pr.pagos.filter(q => q && q.fecha && q.lote === p.lote) : [ p ];
+      out.push({ prestamo: pr, partes: partes, numero: buscado });
+    });
+  });
+  out.sort((a, b) => new Date(b.partes[b.partes.length - 1].fecha) - new Date(a.partes[a.partes.length - 1].fecha));
+  return out;
+}
+
+function abrirBuscarRecibo() {
+  let ov = document.getElementById("buscar-recibo-overlay");
+  if (ov) ov.remove();
+  ov = document.createElement("div");
+  ov.id = "buscar-recibo-overlay";
+  ov.innerHTML = '<div class="br-caja" role="dialog" aria-modal="true" aria-label="Buscar recibo"><div class="br-tit">Buscar recibo</div><div class="br-sub">Escribe el número que aparece en el recibo (RECIBO No.)</div><form class="br-form" autocomplete="off"><input class="br-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Ej: 728281" aria-label="Número de recibo"><button class="br-buscar" type="submit">Buscar</button></form><div class="br-res"></div><button type="button" class="br-cerrar">Cerrar</button></div>';
+  document.body.appendChild(ov);
+  const inp = ov.querySelector(".br-input"), res = ov.querySelector(".br-res");
+  const MES = [ "Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic" ];
+  const fmt = f => {
+    const d = new Date(f);
+    return isNaN(d) ? "—" : d.getDate() + " " + MES[d.getMonth()] + " " + d.getFullYear();
+  };
+  const esc = t => escaparHtml(String(t == null ? "" : t));
+  const concepto = partes => {
+    const q = partes[partes.length - 1];
+    if (q.concepto === "interes_mora") return "Interés por mora";
+    if (q.concepto === "recargo_prorroga" || q.aplicarA === "mora" && q.concepto !== "pago_interes") return "Prórroga";
+    if (q.concepto === "pago_interes") return "Pago interés";
+    const base = { solo_interes: "Solo interés", solo_capital: "Abono a capital", capital: "Abono a capital", abono: "Abono" }[q.aplicarA] || "";
+    const nC = partes.map(x => x.cuota).filter(n => n !== undefined && n !== null);
+    const c = nC.length ? (Math.min.apply(null, nC) === Math.max.apply(null, nC) ? "Cuota " + nC[0] : "Cuotas " + Math.min.apply(null, nC) + "-" + Math.max.apply(null, nC)) : "";
+    return [ c, base ].filter(Boolean).join(" · ") || "Pago";
+  };
+  let lista = [];
+  const buscar = () => {
+    const q = inp.value.replace(/\D/g, "");
+    if (!q) {
+      res.innerHTML = '<div class="br-vacio">Escribe el número del recibo.</div>';
+      return;
+    }
+    lista = buscarRecibosPorNumero(q);
+    if (!lista.length) {
+      res.innerHTML = '<div class="br-vacio">No se encontró el recibo ' + esc(q.padStart(6, "0")) + ".</div>";
+      return;
+    }
+    res.innerHTML = (lista.length > 1 ? '<div class="br-aviso">Hay ' + lista.length + " recibos con ese número. Elige el correcto:</div>" : "") + lista.map((r, i) => {
+      const cli = clientesGuardados.find(c => c.id === r.prestamo.clienteId) || {};
+      const ult = r.partes[r.partes.length - 1];
+      const monto = r.partes.reduce((a, x) => a + (Number(x.monto) || 0), 0);
+      return '<button type="button" class="br-item" data-i="' + i + '"><span class="br-n">Recibo ' + esc(r.numero) + '</span><span class="br-c">' + esc(cli.nombre || "Cliente") + '</span><span class="br-d">' + esc(concepto(r.partes)) + " · " + fmt(ult.fecha) + '</span><span class="br-m">' + formatearPesos(monto) + "</span></button>";
+    }).join("");
+  };
+  ov.querySelector(".br-form").addEventListener("submit", e => {
+    e.preventDefault();
+    buscar();
+    inp.blur();
+  });
+  inp.addEventListener("input", () => {
+    inp.value = inp.value.replace(/\D/g, "").slice(0, 6);
+  });
+  res.addEventListener("click", e => {
+    const b = e.target.closest(".br-item");
+    if (!b) return;
+    const r = lista[Number(b.dataset.i)];
+    if (r) abrirReciboTermico(r.prestamo, r.partes);
+  });
+  const cerrar = () => ov.remove();
+  ov.querySelector(".br-cerrar").addEventListener("click", cerrar);
+  ov.addEventListener("click", e => {
+    if (e.target === ov) cerrar();
+  });
+  setTimeout(() => {
+    try {
+      inp.focus();
+    } catch (e) {}
+  }, 150);
+}
+
+document.addEventListener("click", e => {
+  if (e.target.closest && e.target.closest("#btn-buscar-recibo")) abrirBuscarRecibo();
+});
 
 function actualizarBotonCierrePerdida() {
   const bq = document.getElementById("btn-fila-cerrar-perdida"), bl = document.getElementById("bloque-cierre-perdida"), ay = document.getElementById("txt-ayuda-cierre-perdida");
@@ -37864,7 +37981,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1552"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1553"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
