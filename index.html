@@ -8613,6 +8613,21 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
 #buscar-recibo-overlay .br-c{ font-size:16px; font-weight:800; grid-column:1; }
 #buscar-recibo-overlay .br-d{ font-size:13px; color:var(--text-secondary); grid-column:1; }
 #buscar-recibo-overlay .br-m{ grid-column:2; grid-row:1 / span 3; align-self:center; font-size:16px; font-weight:800; }
+
+#cierre-perdida-overlay .cp-fecha{ width:100%; box-sizing:border-box; border:1.5px solid #D5DBE8; border-radius:12px; padding:10px 12px; font:600 16px Inter,sans-serif; background:#fff; color:#18202F; min-height:46px; }
+#cierre-perdida-overlay .cp-hint{ font-size:12.5px; color:#5B6678; margin:6px 2px 8px; min-height:16px; }
+#cierre-perdida-overlay .cp-hint.err{ color:#B42318; font-weight:600; }
+#cierre-perdida-overlay .cp-acc-col{ flex-direction:column; }
+#cierre-perdida-overlay .cp-acc-col .cp-ok{ flex:none; width:100%; background:#1E2A5C; }
+
+/* v1558: Resumen con 6 periodos */
+#screen-resumen .rs-tabs{ display:grid; grid-template-columns:repeat(3,1fr); }
+#screen-resumen .rs-tab{ font-size:13px; padding:0 2px; white-space:nowrap; }
+#screen-resumen .rs-custom{ display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; background:#F1F6FB; border-radius:12px; padding:10px; margin:0 0 8px; }
+#screen-resumen .rs-custom label{ display:flex; flex-direction:column; gap:4px; font:700 12px Inter,system-ui,sans-serif; color:#4A5D73; }
+#screen-resumen .rs-custom input{ width:100%; box-sizing:border-box; min-height:44px; border:1.5px solid #C9D6E3; border-radius:10px; padding:8px 10px; font:600 15px Inter,system-ui,sans-serif; background:#fff; color:#18202F; }
+#screen-resumen .rs-custom-err{ grid-column:1 / -1; color:#B42318; font:600 12.5px Inter,system-ui,sans-serif; min-height:0; }
+#screen-resumen .rs-custom-err:empty{ display:none; }
 </style>
 
 </head>
@@ -9256,6 +9271,13 @@ html body.dis-claro #screen-detalle-cliente #tabs-historial-creditos #btn-nuevo-
       <button type="button" class="rs-tab" data-rs="semana">De la semana</button>
       <button type="button" class="rs-tab" data-rs="mes">Del mes</button>
       <button type="button" class="rs-tab" data-rs="anio">Del año</button>
+      <button type="button" class="rs-tab" data-rs="anioAnterior">Año anterior</button>
+      <button type="button" class="rs-tab" data-rs="personalizado">Personalizado</button>
+    </div>
+    <div class="rs-custom" id="rs-custom" style="display:none;">
+      <label>Desde<input type="date" id="rs-desde"></label>
+      <label>Hasta<input type="date" id="rs-hasta"></label>
+      <div class="rs-custom-err" id="rs-custom-err"></div>
     </div>
     <div class="rs-periodo" id="rs-periodo"></div>
     <div class="rs-hero">
@@ -23056,6 +23078,21 @@ function calcularRangoFechas(clave) {
       fin: finDelDia(new Date(hoy.getFullYear(), hoy.getMonth() + 1, 0))
     };
   }
+  if (clave === "anioAnterior") {
+    return {
+      inicio: new Date(hoy.getFullYear() - 1, 0, 1),
+      fin: finDelDia(new Date(hoy.getFullYear() - 1, 11, 31))
+    };
+  }
+  if (clave === "personalizado") {
+    // v1558: periodo elegido por el usuario en Resumen
+    const pr = window.resumenRangoPersonalizado || {};
+    const a = String(pr.desde || "").split("-").map(Number), b = String(pr.hasta || "").split("-").map(Number);
+    if (a.length === 3 && b.length === 3 && !a.concat(b).some(isNaN)) {
+      return { inicio: new Date(a[0], a[1] - 1, a[2]), fin: finDelDia(new Date(b[0], b[1] - 1, b[2])) };
+    }
+    return { inicio: new Date(hoy), fin: finDelDia(hoy) };
+  }
   if (clave === "mesAnterior") {
     const inicio = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1);
     const ultimoDia = new Date(hoy.getFullYear(), hoy.getMonth(), 0);
@@ -28518,7 +28555,7 @@ document.getElementById("btn-mas-opciones-prestamo").addEventListener("click", (
     const pp = prestamoEnDetalle;
     const hay = !!pp && (pp.perdida || saldoPendientePrestamo(pp) > 0);
     bp.style.display = hay ? "" : "none";
-    tp.textContent = pp && pp.perdida ? "Reabrir crédito" : "Cerrar con pérdida";
+    tp.textContent = pp && pp.perdida ? "Fecha de cierre / Reabrir" : "Cerrar con pérdida";
   })();
   menuMasOpcionesPrestamoOverlay.style.display = "flex";
   menuMasOpcionesPrestamoWrap.classList.remove("action-sheet-anim");
@@ -30797,18 +30834,109 @@ function cambiarEstadoClientePorPerdida(clienteId) {
   refrescarTrasCambioEstadoCliente();
 }
 
+// v1557: fecha de cierre elegible al cerrar con pérdida y editable después (solo cambia la fecha; ningún monto se recalcula)
+function fechaLocalYMD(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+function limitesFechaCierre(p) {
+  let min = p.fecha ? String(p.fecha).slice(0, 10) : "";
+  (p.pagos || []).forEach(q => {
+    const d = new Date(q && q.fecha);
+    if (!isNaN(d)) {
+      const y = fechaLocalYMD(d);
+      if (y > min) min = y;
+    }
+  });
+  return { min: min, max: fechaLocalYMD(new Date()) };
+}
+
+function isoDeFechaCierre(ymd) {
+  if (ymd === fechaLocalYMD(new Date())) return (new Date).toISOString();
+  const a = ymd.split("-").map(Number);
+  return new Date(a[0], a[1] - 1, a[2], 12, 0, 0).toISOString();
+}
+
+function validarFechaCierre(p, ymd) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ymd || "")) return "Elige la fecha de cierre";
+  const l = limitesFechaCierre(p);
+  if (ymd > l.max) return "La fecha de cierre no puede ser futura";
+  if (l.min && ymd < l.min) return "No puede ser anterior al último pago (" + l.min.split("-").reverse().join("/") + ")";
+  return "";
+}
+
+function mesAnioDeYMD(ymd) {
+  const M = [ "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre" ];
+  const a = String(ymd).split("-").map(Number);
+  return M[a[1] - 1] + " " + a[0];
+}
+
+function enlazarHintFechaCierre(ov, p) {
+  const inp = ov.querySelector("#cp-fecha"), hint = ov.querySelector("#cp-hint");
+  if (!inp || !hint) return;
+  const act = () => {
+    const err = validarFechaCierre(p, inp.value);
+    hint.className = "cp-hint" + (err ? " err" : "");
+    hint.textContent = err || "Aparecerá en el Resumen de " + mesAnioDeYMD(inp.value);
+  };
+  inp.addEventListener("input", act);
+  inp.addEventListener("change", act);
+  act();
+}
+
 function abrirCierrePerdida() {
   const p = prestamoEnDetalle;
   if (!p) return;
   if (p.perdida) {
-    mostrarConfirmacion("Reabrir crédito", "El crédito volverá a estar activo con su saldo pendiente de " + formatearPesos(p.perdida.saldo || 0) + ". Los pagos no cambian.", "Reabrir", () => {
-      const original = prestamosGuardados.find(x => x.id === p.id) || p;
-      delete original.perdida;
-      delete original.fechaFinalizacion;
-      original.estado = "activo";
-      cambiarEstadoClientePorPerdida(original.clienteId);
-      refrescarTrasCierrePerdida(original);
-      mostrarMensajeToast("Crédito reabierto");
+    const previoC = document.getElementById("cierre-perdida-overlay");
+    if (previoC) previoC.remove();
+    const ovC = document.createElement("div");
+    ovC.id = "cierre-perdida-overlay";
+    const fActual = fechaLocalYMD(new Date(p.perdida.fecha));
+    const limC = limitesFechaCierre(p);
+    ovC.innerHTML = '<div class="cp-hoja"><div class="cp-titulo">Crédito cerrado con pérdida</div><div class="cp-res"><div><span>Saldo dado de baja</span><b class="rojo">' + formatearPesos(p.perdida.saldo || 0) + '</b></div><div><span>Cerrado el</span><b>' + fActual.split("-").reverse().join("/") + '</b></div></div><label class="cp-lbl">Fecha de cierre</label><input type="date" class="cp-fecha" id="cp-fecha" value="' + fActual + '" min="' + limC.min + '" max="' + limC.max + '"><div class="cp-hint" id="cp-hint"></div><div class="cp-acc cp-acc-col"><button type="button" class="cp-ok cp-guardar-fecha">Guardar fecha</button><div class="cp-acc"><button type="button" class="cp-cancelar cp-reabrir">Reabrir crédito</button><button type="button" class="cp-cancelar cp-x">Cancelar</button></div></div></div>';
+    document.body.appendChild(ovC);
+    enlazarHintFechaCierre(ovC, p);
+    const cerrarC = () => ovC.remove();
+    ovC.addEventListener("click", e => {
+      if (e.target === ovC) cerrarC();
+    });
+    ovC.querySelector(".cp-x").addEventListener("click", cerrarC);
+    ovC.querySelector(".cp-reabrir").addEventListener("click", () => {
+      cerrarC();
+      mostrarConfirmacion("Reabrir crédito", "El crédito volverá a estar activo con su saldo pendiente de " + formatearPesos(p.perdida.saldo || 0) + ". Los pagos no cambian.", "Reabrir", () => {
+        const original = prestamosGuardados.find(x => x.id === p.id) || p;
+        delete original.perdida;
+        delete original.fechaFinalizacion;
+        original.estado = "activo";
+        cambiarEstadoClientePorPerdida(original.clienteId);
+        refrescarTrasCierrePerdida(original);
+        mostrarMensajeToast("Crédito reabierto");
+      });
+    });
+    ovC.querySelector(".cp-guardar-fecha").addEventListener("click", () => {
+      const nueva = ovC.querySelector("#cp-fecha").value;
+      const err = validarFechaCierre(p, nueva);
+      if (err) {
+        mostrarMensajeToast(err);
+        return;
+      }
+      if (nueva === fActual) {
+        cerrarC();
+        mostrarMensajeToast("La fecha no cambió");
+        return;
+      }
+      cerrarC();
+      const mesAntes = mesAnioDeYMD(fActual), mesNuevo = mesAnioDeYMD(nueva);
+      const msg = mesAntes !== mesNuevo ? "La pérdida pasará del Resumen de " + mesAntes + " al de " + mesNuevo + ". Si ya entregaste cuentas de esos meses, sus cifras cambiarán. Los montos no se modifican." : "Se cambiará la fecha de cierre a " + nueva.split("-").reverse().join("/") + ". Los montos no se modifican.";
+      mostrarConfirmacion("Cambiar fecha de cierre", msg, "Cambiar fecha", () => {
+        const original = prestamosGuardados.find(x => x.id === p.id) || p;
+        const iso = isoDeFechaCierre(nueva);
+        original.perdida.fecha = iso;
+        original.fechaFinalizacion = iso;
+        refrescarTrasCierrePerdida(original);
+        mostrarMensajeToast("Fecha de cierre actualizada");
+      });
     });
     return;
   }
@@ -30822,16 +30950,22 @@ function abrirCierrePerdida() {
   if (previo) previo.remove();
   const ov = document.createElement("div");
   ov.id = "cierre-perdida-overlay";
-  ov.innerHTML = '<div class="cp-hoja"><div class="cp-titulo">Cerrar con pérdida</div>' + '<div class="cp-res"><div><span>Pagó</span><b>' + formatearPesos(pagado) + "</b></div>" + '<div><span>Saldo que se da de baja</span><b class="rojo">' + formatearPesos(saldo) + "</b></div></div>" + '<div class="cp-aviso">Se conservan todos los pagos y el historial. El saldo deja de contar como pendiente y el crédito queda en Pagados con etiqueta roja. Puedes reabrirlo después.</div>' + '<label class="cp-lbl">Nota (opcional)</label><textarea class="cp-nota" id="cp-nota" rows="2" placeholder="Ej: Cliente no volvió a pagar"></textarea>' + '<div class="cp-acc"><button type="button" class="cp-cancelar">Cancelar</button><button type="button" class="cp-ok">Cerrar crédito</button></div></div>';
+  ov.innerHTML = '<div class="cp-hoja"><div class="cp-titulo">Cerrar con pérdida</div>' + '<div class="cp-res"><div><span>Pagó</span><b>' + formatearPesos(pagado) + "</b></div>" + '<div><span>Saldo que se da de baja</span><b class="rojo">' + formatearPesos(saldo) + "</b></div></div>" + '<div class="cp-aviso">Se conservan todos los pagos y el historial. El saldo deja de contar como pendiente y el crédito queda en Pagados con etiqueta roja. Puedes reabrirlo después.</div>' + '<label class="cp-lbl">Fecha de cierre</label><input type="date" class="cp-fecha" id="cp-fecha" value="' + limitesFechaCierre(p).max + '" min="' + limitesFechaCierre(p).min + '" max="' + limitesFechaCierre(p).max + '"><div class="cp-hint" id="cp-hint"></div>' + '<label class="cp-lbl">Nota (opcional)</label><textarea class="cp-nota" id="cp-nota" rows="2" placeholder="Ej: Cliente no volvió a pagar"></textarea>' + '<div class="cp-acc"><button type="button" class="cp-cancelar">Cancelar</button><button type="button" class="cp-ok">Cerrar crédito</button></div></div>';
   document.body.appendChild(ov);
+  enlazarHintFechaCierre(ov, p);
   const cerrar = () => ov.remove();
   ov.addEventListener("click", e => {
     if (e.target === ov) cerrar();
   });
   ov.querySelector(".cp-cancelar").addEventListener("click", cerrar);
   ov.querySelector(".cp-ok").addEventListener("click", () => {
+    const errF = validarFechaCierre(p, ov.querySelector("#cp-fecha").value);
+    if (errF) {
+      mostrarMensajeToast(errF);
+      return;
+    }
     const original = prestamosGuardados.find(x => x.id === p.id) || p;
-    const ahora = (new Date).toISOString();
+    const ahora = isoDeFechaCierre(ov.querySelector("#cp-fecha").value);
     original.perdida = { fecha: ahora, saldo: saldo, nota: (document.getElementById("cp-nota").value || "").trim() };
     original.estado = "finalizado";
     original.fechaFinalizacion = ahora;
@@ -31013,7 +31147,7 @@ function actualizarBotonCierrePerdida() {
   if (!bq || !bl) return;
   const pp = prestamoEnDetalle;
   bl.style.display = pp && (pp.perdida || saldoPendientePrestamo(pp) > 0 || pp.estado === "activo" && saldoPendientePrestamo(pp) > 0) ? "" : "none";
-  bq.textContent = pp && pp.perdida ? "Reabrir crédito" : "Cerrar con pérdida";
+  bq.textContent = pp && pp.perdida ? "Fecha de cierre / Reabrir" : "Cerrar con pérdida";
   if (typeof window.__ponerAyudaI === "function") window.__ponerAyudaI(bq, pp && pp.perdida ? "reabrir" : "perdida");
   const bdv = document.getElementById("btn-dividir-credito");
   const verDiv = !!pp && esPrestamoSoloInteres(pp) && pp.estado === "activo" && !cerradoSinCobro(pp) && capitalPendienteSoloInteres(pp) > 1;
@@ -31032,7 +31166,7 @@ function actualizarBotonCierrePerdida() {
   const bpv = document.getElementById("btn-cerrar-perdida-visible"), filaRP = document.getElementById("fila-refi-perdida");
   if (bpv) {
     bpv.style.display = verPerd ? "" : "none";
-    bpv.textContent = pp && pp.perdida ? "Reabrir crédito" : "Cerrar con pérdida";
+    bpv.textContent = pp && pp.perdida ? "Fecha de cierre / Reabrir" : "Cerrar con pérdida";
     if (typeof window.__ponerAyudaI === "function") window.__ponerAyudaI(bpv, pp && pp.perdida ? "reabrir" : "perdida");
   }
   if (filaRP) filaRP.style.display = verRf || verPerd ? "flex" : "none";
@@ -34240,7 +34374,7 @@ function actualizarResumen() {
   set("rs-prestado", formatearPesos(Math.round(d.prestadoPeriodo)));
   set("rs-prestado-n", d.numPrestamosPeriodo + (d.numPrestamosPeriodo === 1 ? " préstamo" : " préstamos"));
   set("rs-utilidad", formatearPesos(Math.round(d.utilidadGenerada)));
-  set("rs-periodo", clave === "hoy" ? formatearFechaCorta(rango.inicio) : (clave === "mes" || clave === "anio") ? formatearFechaCorta(rango.inicio) + " — " + formatearFechaCorta(new Date()) + " (hoy)" : formatearFechaCorta(rango.inicio) + " — " + formatearFechaCorta(rango.fin));
+  set("rs-periodo", clave === "anioAnterior" ? "Año " + rango.inicio.getFullYear() + ": " + formatearFechaCorta(rango.inicio) + " — " + formatearFechaCorta(rango.fin) : clave === "personalizado" ? formatearFechaCorta(rango.inicio) + " — " + formatearFechaCorta(rango.fin) : clave === "hoy" ? formatearFechaCorta(rango.inicio) : (clave === "mes" || clave === "anio") ? formatearFechaCorta(rango.inicio) + " — " + formatearFechaCorta(new Date()) + " (hoy)" : formatearFechaCorta(rango.inicio) + " — " + formatearFechaCorta(rango.fin));
   let nPor = 0, totPor = 0, nVen = 0, totVen = 0;
   prestamosGuardados.forEach(p => {
     if (p.estado !== "activo" || p.perdida || !clienteEstaActivo(p.clienteId) || cerradoSinCobro(p)) return;
@@ -34448,8 +34582,47 @@ document.getElementById("btn-cerrar-resumen").addEventListener("click", () => {
 document.querySelectorAll("#rs-tabs .rs-tab").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll("#rs-tabs .rs-tab").forEach(x => x.classList.toggle("activo", x === b));
   resumenPeriodoActivo = b.dataset.rs;
+  const pnl = document.getElementById("rs-custom");
+  if (pnl) pnl.style.display = resumenPeriodoActivo === "personalizado" ? "grid" : "none";
+  if (resumenPeriodoActivo === "personalizado") prepararRangoPersonalizadoResumen();
   actualizarResumen();
 }));
+
+// v1558: Resumen con "Año anterior" y "Personalizado" (desde/hasta). Solo consulta: no guarda nada.
+function prepararRangoPersonalizadoResumen() {
+  const d = document.getElementById("rs-desde"), h = document.getElementById("rs-hasta");
+  if (!d || !h) return;
+  if (!window.resumenRangoPersonalizado) {
+    const hoy = new Date();
+    window.resumenRangoPersonalizado = { desde: fechaLocalYMD(new Date(hoy.getFullYear(), hoy.getMonth(), 1)), hasta: fechaLocalYMD(hoy) };
+  }
+  d.value = window.resumenRangoPersonalizado.desde;
+  h.value = window.resumenRangoPersonalizado.hasta;
+  document.getElementById("rs-custom-err").textContent = "";
+}
+
+function aplicarRangoPersonalizadoResumen() {
+  const d = document.getElementById("rs-desde"), h = document.getElementById("rs-hasta"), er = document.getElementById("rs-custom-err");
+  if (!d.value || !h.value) {
+    er.textContent = "Elige las dos fechas";
+    return;
+  }
+  if (d.value > h.value) {
+    er.textContent = "La fecha inicial no puede ser posterior a la final";
+    return;
+  }
+  er.textContent = "";
+  window.resumenRangoPersonalizado = { desde: d.value, hasta: h.value };
+  if (resumenPeriodoActivo === "personalizado") actualizarResumen();
+}
+
+["rs-desde", "rs-hasta"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener("change", aplicarRangoPersonalizadoResumen);
+    el.addEventListener("input", aplicarRangoPersonalizadoResumen);
+  }
+});
 
 document.getElementById("btn-cerrar-caja").addEventListener("click", () => {
   screenCaja.style.display = "none";
@@ -37981,7 +38154,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1556"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1558"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
