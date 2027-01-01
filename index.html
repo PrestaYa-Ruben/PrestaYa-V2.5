@@ -7799,9 +7799,9 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#cl-lectura-overl
 #screen-simular-credito .sim-ab-fila span{ font-size:13px; color:var(--text-secondary); }
 html body #screen-inicio #tabs-rango-fechas{ gap:9px !important; }
 html body #screen-inicio #tabs-rango-fechas .tab-button{ padding:10px 19px !important; font-size:16px !important; }
-html body .loan-progress-trozo.capital, html body:not(.mo-x) .loan-progress-trozo.capital, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#cl-lectura-overlay) .card.loan-card-full:not(.ltd) .loan-progress-trozo.capital, html body:not(.mo-x) :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#cl-lectura-overlay) .card.loan-card-full:not(.ltd) .loan-progress-trozo.capital{ background:linear-gradient(180deg,#4DA3FF,#1E7CF2) !important; color:#fff !important; font-size:9.5px !important; cursor:pointer; box-shadow:none !important; border-color:#1766C8 !important; }
+html body .loan-progress-trozo.capital, html body:not(.mo-x) .loan-progress-trozo.capital, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#cl-lectura-overlay) .card.loan-card-full:not(.ltd) .loan-progress-trozo.capital, html body:not(.mo-x) :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#cl-lectura-overlay) .card.loan-card-full:not(.ltd) .loan-progress-trozo.capital{ background:linear-gradient(180deg,#8CC4F8,#62A8EE) !important; color:#0B2A55 !important; font-weight:800 !important; font-size:9.5px !important; cursor:pointer; box-shadow:none !important; border-color:#4F9BE6 !important; }
 .loan-progress-trozo.capital[data-capital]{ cursor:pointer; -webkit-tap-highlight-color:transparent; }
-html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#cl-lectura-overlay) .card.loan-card-full.ltd.ltd-oceano .lto-seg.capital{ background:linear-gradient(180deg,#4DA3FF,#1E7CF2) !important; border:1.5px solid #1766C8 !important; color:#fff !important; box-shadow:none !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#cl-lectura-overlay) .card.loan-card-full.ltd.ltd-oceano .lto-seg.capital{ background:linear-gradient(180deg,#8CC4F8,#62A8EE) !important; border:1.5px solid #4F9BE6 !important; color:#0B2A55 !important; font-weight:800 !important; box-shadow:none !important; }
 #screen-agregar-abono #resumen-final-abono{ display:none !important; }
 #vista-previa-abono-overlay{ -webkit-backdrop-filter:blur(14px) saturate(1.1) !important; backdrop-filter:blur(14px) saturate(1.1) !important; z-index:100000; }
 html.vp-abono-congelado, body.vp-abono-congelado{ overflow:hidden !important; overscroll-behavior:none; }
@@ -8428,7 +8428,7 @@ html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.pagado{ background:#2D6A4F !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.vencido{ background:#E0675F !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo.parcial:not(.pagado){ background:linear-gradient(90deg,#7DB9F5 var(--pp),#F3E2BC var(--pp)) !important; color:#0B2A55 !important; font-weight:800 !important; }
-html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo[data-capital]{ background:#3B6FD6 !important; }
+html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-trozo[data-capital]{ background:linear-gradient(180deg,#8CC4F8,#62A8EE) !important; color:#0B2A55 !important; font-weight:800 !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-progress-fill{ display:none !important; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note{ margin:0 !important; background:#F3F5F4 !important; border:1.5px dashed #C9D0CD !important; border-radius:10px !important; padding:6px 12px !important; min-height:0 !important; display:flex; align-items:center; justify-content:space-between; gap:8px; box-shadow:none !important; position:relative; }
 html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note:not(.loan-note-editando) .loan-note-icono, html body :is(#screen-detalle-cliente,#diseno-tarjeta-opciones,#sim-tarjeta-host,body) .card.loan-card-full.ltd-claro .loan-note:not(.loan-note-editando) .loan-note-titulo{ display:none !important; }
@@ -37981,7 +37981,7 @@ if ("serviceWorker" in navigator) {
     L.push("Instalada (pantalla de inicio): " + (navigator.standalone || window.matchMedia && matchMedia("(display-mode: standalone)").matches ? "sí" : "no"));
     L.push("Trabajador offline: " + (navigator.serviceWorker && navigator.serviceWorker.controller ? "activo" : "no activo"));
     L.push(window.__espejoInfo || "Copia interna: no disponible");
-    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1555"));
+    L.push("Versión: " + ((document.querySelector('meta[name="app-version"]') || {}).content || "v1556"));
     pintar(L.join("\n"));
   }
   it.addEventListener("click", correr);
